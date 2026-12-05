@@ -64,7 +64,7 @@ export default function DOLExamples() {
             </h1>
           </div>
           <p className="text-xl max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-            Examples showcasing DOL v0.8.2 capabilities through a biological systems module.
+            Examples showcasing DOL v0.8.3 capabilities through a biological systems module.
           </p>
         </div>
       </section>
@@ -76,7 +76,7 @@ export default function DOLExamples() {
             Biology Module
           </h2>
           <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
-            A complete DOL v0.8.2 showcase modeling biological systems from molecular to ecosystem scales.
+            A complete DOL v0.8.3 showcase modeling biological systems from molecular to ecosystem scales.
             Located in the DOL repository at <code className="text-xs px-2 py-1 rounded" style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--glow-cyan)' }}>examples/stdlib/biology/</code>
           </p>
           <p className="mb-6 text-sm" style={{ color: 'var(--soft-gray)' }}>

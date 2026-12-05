@@ -29,6 +29,7 @@ const year2Milestones: Milestone[] = [
 const year25Milestones: Milestone[] = [
   { name: 'DOL v0.8 "Clarity" MVS (gen, rule, Vec, docs)', status: 'complete', metric: 'shipped' },
   { name: 'DOL v0.8.2: VUDO VM host ABI (Spirit Hosting H0)', status: 'complete', metric: '15 host functions' },
+  { name: 'DOL v0.8.3: host_network_recv, loops, strings/u64, lists, tuples, lambdas (HIR to WASM)', status: 'complete', metric: 'Spirits receive on the mesh; W0 local half complete (#45 merged; O6/O8 signed+conserved via #6)' },
   { name: 'WASM Compiler Pipeline', status: 'complete', metric: '~0.2ms compile' },
   { name: 'Live Browser Editor', status: 'complete', metric: 'vudo.univrs.io/editor' },
   { name: 'Execution Simulation', status: 'complete', metric: 'real-time output' },
@@ -221,7 +222,7 @@ export default function Roadmap() {
                   <p className="text-sm text-univrs-text-secondary">
                     <strong className="text-univrs-text-primary">Delivered:</strong> DOL v0.8 "Clarity" with MVS (Minimal Viable Syntax): gen, rule, Vec, docs.
                     WASM compiler in browser (DOL 0.8.0 build), live editor at vudo.univrs.io/editor, interactive REPL tutorials at learn.univrs.io.
-                    v0.8.2 (November 2026) links DOL-compiled WASM against the VUDO VM host ABI.
+                    v0.8.3 (December 2026) adds host_network_recv (Spirits receive on the mesh), loops, strings and u64, lists, tuples and lambdas on the HIR to WASM path.
                   </p>
                 </div>
               </div>
@@ -292,7 +293,7 @@ export default function Roadmap() {
               <div className="text-3xl mb-3">🔬</div>
               <h3 className="text-lg font-normal text-univrs-text-primary mb-2">Tested Technology</h3>
               <p className="text-sm text-univrs-text-muted">
-                2,512 passing tests (cli, serde and wasm features, including doctests) across lexer, parser, HIR, validation, and codegen. v0.8.2 is pre-1.0 software.
+                2,512 passing tests (cli, serde and wasm features, including doctests) across lexer, parser, HIR, validation, and codegen. v0.8.3 is pre-1.0 software.
               </p>
             </div>
             <div className="card">
@@ -323,8 +324,8 @@ export default function Roadmap() {
                   <div className="text-sm text-univrs-text-muted">DOL Tests Passing (incl. doctests)</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-4xl font-light text-univrs-secondary-400 mb-2">v0.8.2</div>
-                  <div className="text-sm text-univrs-text-muted">DOL + WASM + VUDO VM Host ABI</div>
+                  <div className="text-4xl font-light text-univrs-secondary-400 mb-2">v0.8.3</div>
+                  <div className="text-sm text-univrs-text-muted">DOL + WASM + mesh recv, loops, lists, lambdas</div>
                 </div>
                 <div className="text-center">
                   <div className="text-4xl font-light text-univrs-primary-400 mb-2">15</div>

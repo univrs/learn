@@ -24,7 +24,7 @@ export default function DOLReference() {
     <>
       <Helmet>
         <title>DOL Reference | Univrs Learn</title>
-        <meta name="description" content="Syntax reference for the Design Ontology Language (DOL) v0.8.2." />
+        <meta name="description" content="Syntax reference for the Design Ontology Language (DOL) v0.8.3." />
       </Helmet>
 
       {/* Hero */}
@@ -42,7 +42,7 @@ export default function DOLReference() {
             </h1>
           </div>
           <p className="text-xl max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-            Syntax, keywords, and CLI reference for DOL v0.8.2. There is no formal language specification yet; the lexer and parser source in univrs/dol are the reference.
+            Syntax, keywords, and CLI reference for DOL v0.8.3. There is no formal language specification yet; the lexer and parser source in univrs/dol are the reference.
           </p>
         </div>
       </section>
