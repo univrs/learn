@@ -1,0 +1,93 @@
+---
+title: "Why Identity"
+description: "Principals, accounts and Spirits; the hole that was closed; the five ideas behind invariants P1 to P7"
+track: "identity"
+tutorial: 1
+duration: "15 min"
+level: "beginner"
+concepts:
+  - "Principal vs Spirit"
+  - "The summon oracle"
+  - "Invariants P1 to P7"
+---
+
+import { Callout } from '@/components/ui/Callout'
+
+# Why Identity
+
+## Learning Objectives
+
+By the end of this lesson, you will:
+
+- Know why a deterministic Spirit still needs identity
+- Understand the hole in the first version of imagine.univrs.io, and how it was closed
+- Be able to state the five ideas (RFC 0005 invariants P1 to P7) in plain words
+
+## Verifiable is not the same as authorised
+
+Univrs runs **Spirits**: small deterministic programs (worlds) that run the same way in your browser and on the Nexus network. The same Spirit with the same input always reaches the same state, and any node can re-run it and check.
+
+Determinism lets us verify *what happened*. It says nothing about *who* asked for it, *who owns* the result, or *who may publish* the next version. As soon as people can sign in, own Spirits, publish to a marketplace and spend credits, every one of those actions needs an answer to "who did this, and were they allowed to?"
+
+## Principals, accounts and Spirits
+
+RFC 0005 separates things that are easy to blur together:
+
+| Term | Meaning |
+|---|---|
+| **Person** | A human. Never directly represented |
+| **Principal** | An entity to which actions are attributed. In beta, a human account identified by a random `user_id` |
+| **Credential** | Proof that a principal controls something: a verified mailbox (email code), later a passkey, a principal key or a recovery code |
+| **Session** | Short-lived, revocable, server-side proof of recent sign-in |
+| **Spirit / Sprout** | A deterministic world instance. A Sprout is the Spirit born from a 32-byte seed |
+
+Your account is a principal. Your email is a credential you prove control of. Your Spirit is something your account *owns*. None of these is the others.
+
+## The hole that was closed
+
+The first version of imagine.univrs.io got this wrong in an instructive way. It turned an email address straight into a Spirit and handed back the Spirit's secret seed, with no check that you owned the address. Anyone could:
+
+- **squat**: grow and claim the Spirit for somebody else's email before they did, and
+- **de-anonymise**: guess which email belonged to a shared Spirit page by trying candidate addresses.
+
+<Callout type="info" title="No real users were affected">
+The only addresses involved were the operator's own. But it showed that identity has to come first. RFC 0005 is the design that closes that hole and gives the ecosystem one consistent answer to "who".
+</Callout>
+
+One secret (`SPIRIT_SECRET`) did several jobs at once in that version. That is the other half of the lesson, and it became idea 4 below.
+
+## Five ideas to remember
+
+These are the RFC's invariants in everyday language. Everything else follows from them.
+
+| # | Idea | Why it matters |
+|---|---|---|
+| 1 | **Your account, your email and your Spirit are three different things.** A Spirit is never an identity (P1). | Losing or sharing a Spirit link never gives anyone your account. |
+| 2 | **Watching is not owning.** Witnessing a Spirit's birth proves it grew correctly, not who owns it (P4). | Nobody can "squat" your Spirit by witnessing it first. |
+| 3 | **Your email never goes anywhere public** (P3). | Spirit pages, network records and logs carry only opaque IDs and public keys. |
+| 4 | **Every secret has exactly one job** (P7). | A leak of one key damages one thing, and keys that must rotate can rotate. |
+| 5 | **Authority can only shrink as it is passed on** (P5), **and recovery never rewrites history** (P6). | Delegating to a Spirit can never grant more than you have; recovering an account never changes who signed what. |
+
+## The invariants, as the RFC states them
+
+For reference, the seven invariants from [RFC 0005 §3](https://github.com/univrs/dol/blob/main/worlds/RFC/0005-principal-identity.md#3-invariants-beta):
+
+- **P1: A Spirit is never a principal.** Nothing derived from a Spirit, seed, `sprout_id` or state hash may be used as, or accepted in place of, a principal identifier or credential.
+- **P2: A signature proves key control, not authorization.** Every verifier evaluates authorization (audience, time window, revocation, capability) separately from signature validity.
+- **P3: No PII in durable public objects.** Email addresses, phone numbers, `user_id` and contact plaintext never appear in any content-addressed, signed, gossiped or logged object.
+- **P4: Witness ≠ owner.** Witnessing a birth never creates, implies or transfers ownership. Ownership arises only from a claim after credential verification.
+- **P5: Authority only attenuates.** A delegated or invoked capability never exceeds its parent in any dimension (resources, commands, fuel, host capabilities, expiry, audience).
+- **P6: Recovery never rewrites authorship.** Account recovery and namespace-key rotation never invalidate or re-attribute signatures made before them.
+- **P7: One secret, one purpose.** Each secret and each domain tag serves exactly one purpose. A secret that can never rotate never protects anything that must be rotatable.
+
+<Callout type="tip" title="P2 in practice">
+If you have signed a Spirit package with `vudo`, you have already met P2: the Ed25519 signature proves the package came from that key and was not altered. It does not, on its own, say the key's holder was allowed to publish under that name.
+</Callout>
+
+## Key Takeaways
+
+1. Determinism gives integrity, not authority. Identity is the missing half.
+2. The original flow returned an email-derived seed without checking ownership; that is closed.
+3. Account ≠ email ≠ Spirit; watching is not owning; email stays private; one secret, one job; authority only shrinks.
+
+Continue to [How sign-in works](/tutorials/identity/002-sign-in).

@@ -227,6 +227,39 @@
             "duration": "30 min"
           }
         ]
+      },
+      "identity": {
+        "label": "Identity",
+        "description": "How Univrs knows who: principals, sign-in, your lasting Spirit, and the road ahead (RFC 0005)",
+        "duration": "1 hour",
+        "level": "beginner",
+        "icon": "BookOpen",
+        "items": [
+          {
+            "slug": "001-why-identity",
+            "title": "Why Identity",
+            "description": "Principals, accounts and Spirits; the hole that was closed; the five ideas",
+            "duration": "15 min"
+          },
+          {
+            "slug": "002-sign-in",
+            "title": "How Sign-in Works",
+            "description": "Email codes, sessions, what is stored and how, one-job secrets",
+            "duration": "15 min"
+          },
+          {
+            "slug": "003-spirit-born",
+            "title": "Your Spirit Is Born",
+            "description": "Seeds after verification, sprout_id, witnessing, verify it yourself",
+            "duration": "20 min"
+          },
+          {
+            "slug": "004-road-ahead",
+            "title": "The Road Ahead",
+            "description": "Phases 1b to 5 for authors, node operators and the marketplace; honest limits",
+            "duration": "15 min"
+          }
+        ]
       }
     }
   }

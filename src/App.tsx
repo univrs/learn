@@ -11,6 +11,7 @@ import Roadmap from './pages/Roadmap'
 import EnergyCalculator from './pages/tools/energy-calculator'
 import NetworkTopologyAnalyzer from './pages/tools/network-analyzer'
 import ThermodynamicsIndex from './pages/docs/foundations/thermodynamics/index'
+import IdentityTrack from './pages/tutorials/identity'
 
 function App() {
   return (
@@ -26,6 +27,7 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/developers" element={<Developers />} />
           <Route path="/roadmap" element={<Roadmap />} />
+          <Route path="/tutorials/identity/*" element={<IdentityTrack />} />
           <Route path="/tools/energy-calculator" element={<EnergyCalculator />} />
           <Route path="/tools/network-analyzer" element={<NetworkTopologyAnalyzer />} />
         </Routes>

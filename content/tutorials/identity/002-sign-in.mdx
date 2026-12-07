@@ -1,0 +1,111 @@
+---
+title: "How Sign-in Works"
+description: "The email code flow, sessions you control, what imagine stores and how, and why every secret has one job"
+track: "identity"
+tutorial: 2
+duration: "15 min"
+level: "beginner"
+concepts:
+  - "Email one-time codes"
+  - "Server-side sessions"
+  - "contact_id and encrypted contacts"
+  - "One secret, one purpose"
+---
+
+import { Callout } from '@/components/ui/Callout'
+
+# How Sign-in Works
+
+## Learning Objectives
+
+By the end of this lesson, you will:
+
+- Walk through the email sign-in flow step by step
+- Know how sessions are issued, limited and revoked
+- Know what imagine.univrs.io stores about you, and what a stolen copy of its database would reveal
+- Know which secret does which job
+
+## The flow
+
+Phase 1a (live 2026-12-07) signs you in with a code sent to your email. There are four parties: your browser, imagine.univrs.io, your mailbox and the Nexus network.
+
+| # | From → to | What happens |
+|---|---|---|
+| 1 | Browser → imagine | "My email is ..." plus a Cloudflare Turnstile token (the bot check) |
+| 2 | imagine | Computes `contact_id`, a keyed hash of the email |
+| 3 | imagine → mailbox | A 6-digit code, valid for 10 minutes, single use |
+| 4 | imagine → browser | "Check your email": the same reply for new and existing addresses |
+| 5 | Browser → imagine | "The code is ..." |
+| 6 | imagine | Checks the code and counts failures per `contact_id` |
+| 7 | imagine → browser | A session cookie (`__Host-univrs_session`) |
+| 8 | imagine | Derives your lasting seed from the now-verified email |
+| 9 | Browser | Grows your Spirit from the seed (360 ticks) |
+| 10 | Browser → imagine | "Please witness" with a single-use ticket |
+| 11 | imagine → Nexus | Runs the same Spirit package with the same seed |
+| 12 | Nexus → imagine | Final state hash |
+| 13 | imagine → browser | *Witnessed: identical* (browser hash = network hash) |
+
+Steps 8 to 13 are the subject of [lesson 3](/tutorials/identity/003-spirit-born).
+
+## The rules around the code
+
+- **One code, one use, ten minutes.** The 6-digit code comes from `spirit@mail.univrs.io` (sent via Resend), expires in 10 minutes and works once.
+- **Guessing protection.** Each address allows 20 wrong codes in total. Asking for a new code does **not** reset the count, and the count exists before an account does, so a brand-new signup cannot be brute-forced either.
+- **No account probing.** The response to "send me a code" is identical whether or not the email already has an account.
+- **Bots are screened first.** Turnstile (the "guardian") is checked before any work is done, and if the rate limiter is unavailable, requests are refused, not waved through.
+
+<Callout type="warning" title="Email is low assurance">
+RFC 0005 labels email sign-in as low assurance on purpose: whoever controls your mailbox can sign in as you. It is acceptable for creating an account, viewing your own Spirits and claiming, but it must not be the only gate for valuable actions such as publishing Spirits or binding author keys. Passkeys (Phase 2) are how that dependence goes away.
+</Callout>
+
+## Sessions you control
+
+Signing in creates a **server-side** session in a locked-down cookie: `__Host-univrs_session`, HttpOnly, SameSite.
+
+- It lasts at most **30 days**, and ends after **7 idle days**.
+- It can be revoked **one device at a time** or **everywhere at once**.
+- The database stores only a hash of the session ID, so a copy of the database cannot be replayed as a cookie.
+
+## What we keep, and how
+
+The database is designed so that a full copy of it, in the wrong hands, reveals as little as possible.
+
+| What | How it is stored | What a stolen database copy reveals |
+|---|---|---|
+| Your email | Encrypted with a key unique to you, which is itself encrypted ("wrapped") by `CONTACT_ENC_KEY` | Ciphertext only |
+| Looking up your email | `contact_id`: a keyed hash (HMAC) of the normalised address under `CONTACT_LOOKUP_KEY_V1` | Not reversible without the key |
+| Your sign-in codes | A keyed hash under `OTP_PEPPER`, never the code itself | Nothing usable |
+| Your session | Only a hash of the session ID | Cannot be replayed as a cookie |
+| Your account | A random `user_id`, not derived from anything about you | Nothing |
+| Your Spirit | `sprout_id` (a hash of its seed), state hash, visibility | No email, no account |
+
+<Callout type="info" title="Built for erasure, not yet self-service">
+Because each email is encrypted under a key unique to you, destroying that key makes the stored email permanently unreadable ("crypto-shredding"), and the rows are deleted too. That is the storage design. **Self-service account deletion is not built yet**: the button and flow are still to come.
+</Callout>
+
+## Every secret has one job
+
+This is idea 4 (invariant P7) made concrete.
+
+| Secret | Its one job |
+|---|---|
+| `SPROUT_SEED_KEY_V1` | Turn a **verified** email into a lasting Spirit seed. Permanent (rotating it would change every lasting Spirit), backed up offline, and used by exactly one module |
+| `WITNESS_KEY` | Sign single-use witness tickets |
+| `CONTACT_LOOKUP_KEY_V1` | Make `contact_id` lookup hashes |
+| `CONTACT_ENC_KEY` | Wrap each user's personal encryption key |
+| `OTP_PEPPER` | Hash sign-in codes |
+| `TURNSTILE_SECRET` | Verify the bot check |
+| `RESEND_API_KEY` | Send sign-in email |
+| `NEXUS_AUTH` | Let imagine ask the network to witness |
+
+The old single `SPIRIT_SECRET`, which did several of these jobs at once, has been retired and deleted.
+
+## Key Takeaways
+
+1. A 6-digit code, 10 minutes, single use; 20 wrong guesses per address ever, counted even before an account exists.
+2. The "send me a code" reply never reveals whether an account exists.
+3. Sessions are server-side, hashed at rest, capped at 30 days (7 idle) and revocable per device or everywhere.
+4. A stolen database copy yields ciphertext and keyed hashes, not emails, codes or usable sessions.
+5. Eight secrets, eight jobs; the multi-purpose `SPIRIT_SECRET` is gone.
+
+Continue to [Your Spirit is born](/tutorials/identity/003-spirit-born).

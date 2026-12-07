@@ -1,0 +1,152 @@
+---
+title: "Your Spirit Is Born"
+description: "Seeds only after verification, sprout_id, witnessing as identical, watching is not owning, and verifying the derivations yourself"
+track: "identity"
+tutorial: 3
+duration: "20 min"
+level: "beginner"
+concepts:
+  - "Anonymous vs lasting Spirits"
+  - "sprout_id"
+  - "Witnessing"
+  - "RFC 0005 Appendix A test vectors"
+---
+
+import { Callout } from '@/components/ui/Callout'
+
+# Your Spirit Is Born
+
+## Learning Objectives
+
+By the end of this lesson, you will:
+
+- Know the two ways a Spirit is born on imagine.univrs.io, and why the order matters
+- Know what a `sprout_id` is and why it is safe to share
+- Understand what witnessing proves, and what it does not
+- Reproduce `contact_id`, a lasting seed and `sprout_id` from the RFC's test vectors yourself
+
+## Two kinds of birth
+
+**Anonymous birth (Phase 0).** Before you prove anything, a Spirit is born from a **random** seed with no link to any email. Nothing about your email can be learned from it.
+
+**Your lasting Spirit (Phase 1a).** Once your email is verified, and only then, your lasting Spirit is grown from a seed derived from that email. The same verified email always grows the same Spirit.
+
+<Callout type="security" title="Why the order closes the hole">
+The original flow handed out the email-derived seed to anyone who typed an email. Now the seed is only produced *after* you prove you own the address, so the old "type an email, get its Spirit" oracle stays closed: nobody can squat your Spirit or test candidate emails against a shared page.
+</Callout>
+
+The derivation is a keyed hash: `HMAC-SHA256(SPROUT_SEED_KEY_V1, "imagine.spirit.v1:" ‖ norm_v1(email))`. Here `norm_v1` is exactly "trim, then lowercase, then UTF-8", with no other folding, and it is frozen forever. `SPROUT_SEED_KEY_V1` is permanent because rotating it would change every lasting Spirit, so it has exactly one job and is used by exactly one module.
+
+## `sprout_id`: the public handle
+
+A seed is secret for an unshared Spirit. To refer to a Spirit in public without revealing its seed, imagine uses its `sprout_id`:
+
+```
+sprout_id = SHA-256("univrs.sprout.id.v1" ‖ 0x00 ‖ seed[32 bytes])
+```
+
+It is 64 lowercase hex characters, the same shape as a seed, so routes never accept both in one position. New share links use `/sprout/<sprout_id>`. Spirit pages, network records and logs carry only opaque IDs such as `sprout_id` and public keys: no email and no account (idea 3).
+
+Your Spirits page, `/me`, lists the Spirits you own. Each is `private`, `unlisted` (reachable by link) or `public` (listed).
+
+## Witnessing: how the network vouches for a Spirit
+
+A Spirit is a deterministic program. Your browser grows it locally from its seed (360 ticks). Then imagine asks a Nexus node to run **the same published package** (`sprout@0.1.0`, pinned by its content hash) with **the same seed**. If both runs end in the same state hash, the page says *Witnessed by the network: identical*.
+
+To ask for this, the browser needs a **witness ticket**: single use, time limited, bound to one Spirit and signed with the dedicated `WITNESS_KEY`. A ticket works once, for one Spirit, before it expires.
+
+The first real end-to-end sign-in was verified in production on 2026-12-07: account created, email stored encrypted, session issued, lasting Spirit grown from the email and witnessed by the network as **identical**.
+
+## Watching is not owning
+
+Witnessing proves the Spirit grew honestly, from that seed, under that exact code. It does **not** prove who owns it (idea 2, invariant P4). Ownership comes only from a **claim** after you verify your email.
+
+| | Witnessing | Owning |
+|---|---|---|
+| Proves | This seed + this package → this state hash | This account may manage this Spirit |
+| Needs | A single-use witness ticket | A verified email (a claim) |
+| Creates ownership? | **Never** | Yes |
+
+<Callout type="warning" title="Anonymous Spirits cannot be claimed yet">
+Phase 0 births are not tied to anyone. The safe way to claim one later (the proposed "claim handle") is still an open decision (RFC 0005 §18, O7), so no claim of anonymous Spirits is built.
+</Callout>
+
+## Verify it yourself
+
+Every derivation has byte-exact test vectors in [RFC 0005, Appendix A](https://github.com/univrs/dol/blob/main/worlds/RFC/0005-principal-identity.md#appendix-a-test-vectors-phase-01): email normalisation, `contact_id`, the lasting seed, `sprout_id`, witness tickets, sign-in code hashes and session hashes. Any implementation, in any language, must reproduce them exactly.
+
+The snippet below uses only WebCrypto, so it runs unchanged in Node 20+ (`node verify.mjs`) or a browser console. It uses the RFC's **test-only** keys: bytes `0x00`–`0x1f` for `CONTACT_LOOKUP_KEY_V1` and bytes `0x60`–`0x7f` for `SPROUT_SEED_KEY_V1`.
+
+```js
+// verify.mjs: reproduce RFC 0005 Appendix A vectors with WebCrypto.
+const enc = new TextEncoder();
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+const unhex = (h) => Uint8Array.from(h.match(/../g), (b) => parseInt(b, 16));
+const range = (from, n) => Uint8Array.from({ length: n }, (_, i) => from + i);
+const concat = (...parts) => {
+  const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+};
+const ZERO = new Uint8Array([0]);
+
+async function hmac(keyBytes, msg) {
+  const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+  return new Uint8Array(await crypto.subtle.sign("HMAC", key, msg));
+}
+const sha256 = async (msg) => new Uint8Array(await crypto.subtle.digest("SHA-256", msg));
+
+// norm_v1: ECMAScript trim() then toLowerCase(), then UTF-8. No NFC.
+const normV1 = (email) => enc.encode(email.trim().toLowerCase());
+
+// TEST-ONLY keys from Appendix A. Never deploy these.
+const CONTACT_LOOKUP_KEY_V1 = range(0x00, 32); // 000102...1f
+const SPROUT_SEED_KEY_V1 = range(0x60, 32);    // 606162...7f
+
+const email = " A@B.com ";
+
+// A.2 contact_id = HMAC(CONTACT_LOOKUP_KEY_V1, "univrs.contact.v1" 0x00 "email" 0x00 norm_v1(email))
+const contactId = await hmac(CONTACT_LOOKUP_KEY_V1,
+  concat(enc.encode("univrs.contact.v1"), ZERO, enc.encode("email"), ZERO, normV1(email)));
+
+// A.3 lasting seed = HMAC(SPROUT_SEED_KEY_V1, "imagine.spirit.v1:" norm_v1(email))  (legacy colon form)
+const seed = await hmac(SPROUT_SEED_KEY_V1, concat(enc.encode("imagine.spirit.v1:"), normV1(email)));
+
+// A.3 sprout_id = SHA-256("univrs.sprout.id.v1" 0x00 seed[32])
+const sproutId = async (s) => sha256(concat(enc.encode("univrs.sprout.id.v1"), ZERO, s));
+
+console.log("contact_id         ", hex(contactId));
+console.log("seed (email)       ", hex(seed));
+console.log("sprout_id (email)  ", hex(await sproutId(seed)));
+console.log("sprout_id (anon)   ", hex(await sproutId(unhex("000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"))));
+```
+
+Expected output, byte for byte the values in Appendix A (A.2 and A.3):
+
+```
+contact_id          1c829a696a4b14213bbaa130b6df078ea6dcf7ac6b90793afee104540aabfbd6
+seed (email)        cfbd0b27f46a5a1e269c9b8efbedd9308b1d53d77c3bde050b8cc57eeb915f9c
+sprout_id (email)   ba618fd50653948a122cfdbbcbad710ec26de467c3279725f92f9362aafd8230
+sprout_id (anon)    1337e753ac76f5ca60069a8f1c33a2796aa4d191cdd3518d68bc07169b1cd26c
+```
+
+<Callout type="tip" title="Try the edge cases">
+Change `email` to `"\u00a0Bob@X.io\ufeff"` (a no-break space and a byte-order mark around it) and `norm_v1` gives `bob@x.io` (A.1). `norm_v1` does not apply Unicode NFC, so `"\u00c9LODIE@Exemple.FR"` (composed) and `"E\u0301LODIE@Exemple.FR"` (decomposed) look identical but normalise to different bytes, and therefore to different `contact_id`s. Non-JavaScript implementations must reproduce JavaScript's exact `trim()` set; for example Python's `str.strip()` does not remove U+FEFF.
+</Callout>
+
+<Callout type="important" title="Test-only keys">
+The keys above are published test vectors. They must never be deployed. The real `SPROUT_SEED_KEY_V1` is 32 random bytes held only in the Worker's secret storage, with an offline backup.
+</Callout>
+
+The sprout world itself lives in [`worlds/spirits/sprout/`](https://github.com/univrs/dol/tree/main/worlds/spirits/sprout) in univrs/dol and is rebuilt and checked in CI.
+
+## Key Takeaways
+
+1. Anonymous births use a random seed; your lasting seed is derived from your email only after you verify it.
+2. `sprout_id` is a hash of the seed: a safe public handle that reveals neither seed nor email.
+3. Witnessing means the browser and the network reached the same state hash from the same package and seed.
+4. Watching is not owning: ownership only comes from a claim after verification.
+5. You can check every derivation yourself against RFC 0005 Appendix A.
+
+Continue to [The road ahead](/tutorials/identity/004-road-ahead).
