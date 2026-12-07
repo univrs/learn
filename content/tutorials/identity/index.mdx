@@ -1,0 +1,46 @@
+---
+title: "Identity"
+description: "How Univrs knows who: principals, sign-in, your lasting Spirit, and the road ahead (RFC 0005)"
+track: "identity"
+duration: "1 hour"
+level: "beginner"
+prerequisites:
+  - "None. Helpful: Spirit Development track"
+concepts:
+  - "Principals, accounts and Spirits"
+  - "Email sign-in and sessions"
+  - "Witnessing vs owning"
+  - "Phases 1b to 5"
+---
+
+import { Callout } from '@/components/ui/Callout'
+
+# The Seed of Identity
+
+Spirits tell us *what* happened: the same Spirit with the same input always reaches the same state, and any node can re-run it and check. Identity tells us *who* asked for it, *who owns* the result and *who may publish* the next version.
+
+This track is a plain-language guide to Univrs identity: what is live today, how it works, and why it is the foundation for the whole ecosystem.
+
+<Callout type="important" title="Source of truth">
+This track follows the [identity guide](https://github.com/univrs/dol/blob/main/worlds/identity/README.md) in univrs/dol, whose normative source is [RFC 0005: Principal Identity, Credentials & Delegated Authority](https://github.com/univrs/dol/blob/main/worlds/RFC/0005-principal-identity.md). Where this track and the RFC disagree, the RFC wins.
+</Callout>
+
+## Status
+
+Phases 0 and 1a are live on [imagine.univrs.io](https://imagine.univrs.io):
+
+- **Phase 0** (live 2026-12-06) closed the hole: anonymous birth, key separation, single-use witness tickets, fail-closed limits.
+- **Phase 1a** (live 2026-12-07) added email sign-in, sessions, your lasting Spirit and your Spirits page (`/me`).
+
+Everything from Phase 1b onwards is design, not code. Lesson 4 says exactly what is and is not built.
+
+## Lessons
+
+1. [Why identity](/tutorials/identity/001-why-identity): principals, accounts and Spirits, the hole that was closed, and the five ideas (invariants P1 to P7)
+2. [How sign-in works](/tutorials/identity/002-sign-in): the email code flow, sessions, what is stored and how, and one-job secrets
+3. [Your Spirit is born](/tutorials/identity/003-spirit-born): seeds only after verification, `sprout_id`, witnessing, and how to verify the derivations yourself
+4. [The road ahead](/tutorials/identity/004-road-ahead): Phases 1b to 5 for Spirit authors, node operators and the marketplace, and the honest limits
+
+## Presenting this
+
+A screen-shareable, slide-style version for community meetings lives at [/tutorials/identity/present](/tutorials/identity/present).

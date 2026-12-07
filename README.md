@@ -62,6 +62,9 @@ Learn DOL from first principles (source: `src/content/tutorials/dol/`, rendered 
 ### DOL REPL Tutorial - `/dol/repl`
 Interactive exploration of expressions, functions and genes.
 
+### Identity (Beginner, 1 hour) - `/tutorials/identity`
+How Univrs knows who, following RFC 0005 (source: `content/tutorials/identity/`, rendered at `/tutorials/identity/<slug>`): why identity, how sign-in works, your Spirit is born, the road ahead. Community meeting slides at `/tutorials/identity/present`.
+
 ### Unpublished drafts
 
 The following tracks exist as MDX source in this repo but are **not rendered on the site** (no route loads them):

@@ -1,0 +1,103 @@
+---
+title: "The Road Ahead"
+description: "Phases 1b to 5 and what each means for Spirit authors, node operators and the marketplace, plus the honest limits today"
+track: "identity"
+tutorial: 4
+duration: "15 min"
+level: "beginner"
+concepts:
+  - "One principal across the ecosystem"
+  - "Phases 1b to 5"
+  - "Namespaces and signed assertions"
+  - "Honest limits"
+---
+
+import { Callout } from '@/components/ui/Callout'
+
+# The Road Ahead
+
+## Learning Objectives
+
+By the end of this lesson, you will:
+
+- See how one principal (your `user_id`) becomes the anchor for the whole ecosystem
+- Know what each later phase adds, and what it means for you
+- Know what it means for Spirit authors, node operators and the marketplace
+- Know exactly what is **not** built today
+
+<Callout type="important" title="Design, not code">
+Everything in this lesson after Phase 1a is the plan set out in RFC 0005. Phases 0 and 1a are live; Phase 1b and everything after it are not built yet.
+</Callout>
+
+## One principal, the whole ecosystem
+
+imagine.univrs.io is the first place the design runs, but RFC 0005 defines identity for every surface: imagine, VUDO, Nexus and the Spirit marketplace. Each later phase builds on the same principal: the `user_id` you now have.
+
+| Relation | To | Where |
+|---|---|---|
+| Your principal **owns** | Spirits | imagine.univrs.io |
+| Your principal **binds** | Author keys | `vudo sign` / `vudo publish` |
+| Author keys **publish to** | Namespaces | Spirit marketplace |
+| Your principal **delegates capabilities to** | Spirits acting for you (only ever less authority) | Wherever Spirits run |
+| Your principal **spends and earns** | Credits and receipts | Nexus |
+| Your principal **joins** | Commons membership | Governance |
+
+## The phases
+
+| Phase | What it adds | What it means for you |
+|---|---|---|
+| **0**, live | Anonymous birth, key separation, witness tickets, fail-closed limits | The hole is closed |
+| **1a**, live | Email sign-in, sessions, lasting Spirit, `/me` | You have an account and a Spirit that is yours |
+| **1b**, next | Change email with a 72-hour undo, two recovery addresses, consent records, step-up for sensitive actions | You can't be locked out, and a stolen session can't quietly take your account |
+| **2** | Passkeys, recovery codes, an optional personal signing key | Sign in without email; strong authentication for anything valuable |
+| **3** | Signed identity assertions, per-service pseudonyms, offline verification, capabilities and delegation | Nexus nodes can check "who and what is allowed" without calling imagine; services can't correlate you |
+| **4** | Namespaces, signed name records, a transparency log, yanking, build provenance, entitlements | Publishing `name@version` on the marketplace is owned, auditable and recoverable |
+| **5** | Commons membership, threshold governance | Nodes and members join a commons under rules the community controls |
+
+## For Spirit authors (vudo)
+
+Today a package is signed by an Ed25519 author key, and the network already refuses a name record that points at a different package.
+
+Phase 4 ties author keys to a **namespace** owned by a principal. A lost or stolen key can then be rotated without losing your name, and old signatures stay valid (idea 5, invariant P6). In the RFC's words, a namespace is "the authority to publish `name@version`; outlives any one key". A bound `name@version` becomes immutable: a second hash for the same `name@version` is treated as evidence of compromise, not an update.
+
+## For node operators (Nexus)
+
+Today writes are gated by a shared login. Phase 3 replaces that with short-lived signed assertions (`aud`, `exp` of 15 minutes or less, replay protection), so a node can verify a request **offline**, without calling imagine. Phase 5 adds signed membership for nodes themselves.
+
+## For Spirits acting on your behalf
+
+Capabilities can only be narrowed as they are delegated (idea 5, invariant P5). The fuel rule from RFC 0004, "a run's budget is the smaller of the request and the signed limit", is the first instance of this rule; Phase 3 generalises it to resources, commands, fuel, host capabilities, expiry and audience.
+
+## For the marketplace
+
+Phase 4 makes publishing owned, auditable and recoverable: namespaces, signed name records, a transparency log, yanking, build provenance and entitlements. RFC 0005 is explicit that public content-addressed wasm cannot be copy-protected: entitlements gate execution and hosting on commons nodes and access to paid services, not possession of bytes.
+
+## Privacy by construction
+
+No email, phone or `user_id` ever enters a signed, content-addressed, gossiped or logged object (idea 3, invariant P3). Public objects carry only `sprout_id`, per-service pseudonyms, namespace IDs and public keys.
+
+## Honest limits
+
+- **Email is the only sign-in method today.** Whoever controls your mailbox can sign in as you. Passkeys (Phase 2) remove that dependence for anything valuable.
+- **Phase 1b is not built yet.** There is no self-service email change or recovery address until it ships.
+- **No self-service account deletion yet.** The storage is built for it (crypto-shredding), but the button and flow are still to come.
+- **Anonymous Spirits cannot be claimed yet.** Phase 0 births are not tied to anyone, and the safe way to claim one later (the "claim handle") is still an open decision (RFC §18, O7).
+- **Network name records are not signed yet.** A tampered record can block a lookup but cannot swap in a different package. Signed records arrive in Phase 4.
+- **One operator today.** All Nexus nodes are currently run by one party. Commons governance (Phase 5) is what changes that.
+
+## Where to go next
+
+- The plain-language guide this track follows: [worlds/identity/README.md](https://github.com/univrs/dol/blob/main/worlds/identity/README.md)
+- The full design and threat model: [RFC 0005](https://github.com/univrs/dol/blob/main/worlds/RFC/0005-principal-identity.md)
+- The developer path for Spirits: [RFC 0004](https://github.com/univrs/dol/blob/main/worlds/RFC/0004-spirit-developer-path.md)
+- Try it: [imagine.univrs.io](https://imagine.univrs.io)
+- Present it: [community meeting slides](/tutorials/identity/present)
+
+## Key Takeaways
+
+1. One principal, your `user_id`, anchors Spirits, author keys, namespaces, delegation, credits and membership.
+2. Phase 1b (recovery and email change) is next; passkeys, assertions, namespaces and commons follow.
+3. Authors gain rotatable namespaces; nodes gain offline-verifiable assertions; delegation only ever narrows.
+4. Email-only sign-in, no self-service deletion, no anonymous claims and unsigned name records are today's limits.
+
+Back to the [Identity track overview](/tutorials/identity).
