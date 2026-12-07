@@ -51,6 +51,27 @@ test.describe('Identity track', () => {
     }
   });
 
+  // RFC 0005 0.1.3 / imagine #15: Phase 1b is live. No page may still call it unbuilt.
+  test('Phase 1b is described as live, never as unbuilt', async ({ page }) => {
+    await page.goto('/tutorials/identity');
+    await expect(page.getByText(/Phases 0, 1a and 1b are live/)).toBeVisible();
+    for (const path of ['/tutorials/identity', '/tutorials/identity/002-sign-in', '/tutorials/identity/004-road-ahead']) {
+      await page.goto(path);
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+      const text = await page.locator('article').innerText();
+      expect(text, path).not.toMatch(/Phase 1b is not built|1b and everything after it are not built|account deletion is not built|No self-service account deletion/i);
+    }
+  });
+
+  // RFC 0005 §10.2 (Phase 4): until signed name records exist, an author can rebind name@version.
+  test('lesson 4 does not claim name@version is already immutable', async ({ page }) => {
+    await page.goto('/tutorials/identity/004-road-ahead');
+    await expect(page.getByRole('heading', { level: 1, name: 'The Road Ahead' })).toBeVisible();
+    const text = await page.locator('article').innerText();
+    expect(text).not.toMatch(/already refuses a name record/);
+    expect(text).toMatch(/nothing yet stops an author from binding one `?name@version`? to two different/i);
+  });
+
   test('unknown lesson slug redirects to the track overview', async ({ page }) => {
     await page.goto('/tutorials/identity/999-nope');
     await expect(page).toHaveURL(/\/tutorials\/identity$/);

@@ -125,7 +125,7 @@ const slides: Slide[] = [
         ]}
       />
     ),
-    notes: 'First real sign-in verified in production 2026-12-07.',
+    notes: 'The identity guide reports the first real sign-in in production on 2026-12-07.',
   },
   {
     title: 'The sign-in flow',
@@ -178,7 +178,7 @@ const slides: Slide[] = [
     body: (
       <Rows
         rows={[
-          ['1b', 'email change with 72 h undo, recovery addresses, consent'],
+          ['1b (live)', 'step-up, email change with 72 h undo, recovery addresses, consent, account deletion'],
           ['2', 'passkeys, recovery codes'],
           ['3', 'signed assertions, pseudonyms, capabilities'],
           ['4', 'namespaces, signed names, transparency log'],
@@ -193,7 +193,7 @@ const slides: Slide[] = [
       <Bullets
         items={[
           'Email is the only sign-in today; passkeys come in Phase 2',
-          'No self-service account deletion yet',
+          'An author can still rebind one name@version to another build (until Phase 4)',
           'Anonymous Spirits can’t be claimed yet (open decision O7)',
           'Network name records aren’t signed yet (can block, can’t swap)',
           'One operator runs all nodes today',
