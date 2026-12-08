@@ -1,13 +1,13 @@
 ---
 title: "The Road Ahead"
-description: "Phases 1b to 5 and what each means for Spirit authors, node operators and the marketplace, plus the honest limits today"
+description: "Phase 1b, now live, then Phases 2 to 5 and what each means for Spirit authors, node operators and the marketplace, plus the honest limits today"
 track: "identity"
 tutorial: 4
 duration: "15 min"
 level: "beginner"
 concepts:
   - "One principal across the ecosystem"
-  - "Phases 1b to 5"
+  - "Phase 1b live; Phases 2 to 5 ahead"
   - "Namespaces and signed assertions"
   - "Honest limits"
 ---
@@ -21,12 +21,13 @@ import { Callout } from '@/components/ui/Callout'
 By the end of this lesson, you will:
 
 - See how one principal (your `user_id`) becomes the anchor for the whole ecosystem
+- Know what Phase 1b gives you today
 - Know what each later phase adds, and what it means for you
 - Know what it means for Spirit authors, node operators and the marketplace
 - Know exactly what is **not** built today
 
 <Callout type="important" title="Design, not code">
-Everything in this lesson after Phase 1a is the plan set out in RFC 0005. Phases 0 and 1a are live; Phase 1b and everything after it are not built yet.
+Everything in this lesson after Phase 1b is the plan set out in RFC 0005. Phases 0, 1a and 1b are live; Phase 2 and everything after it are not built yet.
 </Callout>
 
 ## One principal, the whole ecosystem
@@ -42,13 +43,24 @@ imagine.univrs.io is the first place the design runs, but RFC 0005 defines ident
 | Your principal **spends and earns** | Credits and receipts | Nexus |
 | Your principal **joins** | Commons membership | Governance |
 
+## Phase 1b: stay in control of your account (live 2026-12-07)
+
+Phase 1b shipped with the decisions recorded in RFC 0005 0.1.3:
+
+- **Step-up.** Sensitive actions (changing your email, adding a recovery address, deleting your account) need a fresh code from the **last hour** (RFC 0005 ID-T18).
+- **Change your email.** With your signed-in session and a code sent to the **new** address. Your **old** address is told, and gets a **72-hour undo** link that reverts the change and signs out every session created after it. Your account and your Spirits stay the same: an email change never grows or claims a new lasting Spirit.
+- **Two recovery addresses.** Each is verified by code and signs in to the same account. Like an email change, adding one never grows or claims a new lasting Spirit.
+- **Consent you can see.** Signing in records two consents, `terms` and `transactional` (we may email you codes and account notices), under the wording version `imagine.signin.terms.v1`. The newsletter is a separate, unticked box, recorded as `newsletter` (`imagine.newsletter.v1`) only if you tick it.
+- **Lockout protection.** Someone guessing codes for one of your addresses can lock it. A successful sign-in through **any** of your account's addresses clears the locks on all of them.
+- **Delete your account yourself.** Your stored email becomes permanently unreadable and is deleted, your email-derived seed is wiped, and your Spirits are released, unclaimed and private. If you later sign in again with the same email, a new account begins and your lasting Spirit grows again, because the same verified email always derives the same seed.
+
 ## The phases
 
 | Phase | What it adds | What it means for you |
 |---|---|---|
 | **0**, live | Anonymous birth, key separation, witness tickets, fail-closed limits | The hole is closed |
 | **1a**, live | Email sign-in, sessions, lasting Spirit, `/me` | You have an account and a Spirit that is yours |
-| **1b**, next | Change email with a 72-hour undo, two recovery addresses, consent records, step-up for sensitive actions | You can't be locked out, and a stolen session can't quietly take your account |
+| **1b**, live | Step-up, change email with a 72-hour undo, two recovery addresses, consent records, lockout protection, account deletion | You can't be locked out, and a stolen session can't quietly take your account |
 | **2** | Passkeys, recovery codes, an optional personal signing key | Sign in without email; strong authentication for anything valuable |
 | **3** | Signed identity assertions, per-service pseudonyms, offline verification, capabilities and delegation | Nexus nodes can check "who and what is allowed" without calling imagine; services can't correlate you |
 | **4** | Namespaces, signed name records, a transparency log, yanking, build provenance, entitlements | Publishing `name@version` on the marketplace is owned, auditable and recoverable |
@@ -56,7 +68,7 @@ imagine.univrs.io is the first place the design runs, but RFC 0005 defines ident
 
 ## For Spirit authors (vudo)
 
-Today a package is signed by an Ed25519 author key, and the network already refuses a name record that points at a different package.
+Today a package is signed by an Ed25519 author key. A node refuses a package whose signed manifest does not match the name it was looked up by, so a forged name record can block a lookup but cannot swap in someone else's Spirit. But nothing yet stops an author from binding one `name@version` to two different builds.
 
 Phase 4 ties author keys to a **namespace** owned by a principal. A lost or stolen key can then be rotated without losing your name, and old signatures stay valid (idea 5, invariant P6). In the RFC's words, a namespace is "the authority to publish `name@version`; outlives any one key". A bound `name@version` becomes immutable: a second hash for the same `name@version` is treated as evidence of compromise, not an update.
 
@@ -79,10 +91,8 @@ No email, phone or `user_id` ever enters a signed, content-addressed, gossiped o
 ## Honest limits
 
 - **Email is the only sign-in method today.** Whoever controls your mailbox can sign in as you. Passkeys (Phase 2) remove that dependence for anything valuable.
-- **Phase 1b is not built yet.** There is no self-service email change or recovery address until it ships.
-- **No self-service account deletion yet.** The storage is built for it (crypto-shredding), but the button and flow are still to come.
 - **Anonymous Spirits cannot be claimed yet.** Phase 0 births are not tied to anyone, and the safe way to claim one later (the "claim handle") is still an open decision (RFC §18, O7).
-- **Network name records are not signed yet.** A tampered record can block a lookup but cannot swap in a different package. Signed records arrive in Phase 4.
+- **Network name records are not signed yet.** A tampered record can block a lookup but cannot swap in a different package, and an author can still rebind one `name@version` to a different build. Signed records, and immutable versions, arrive in Phase 4.
 - **One operator today.** All Nexus nodes are currently run by one party. Commons governance (Phase 5) is what changes that.
 
 ## Where to go next
@@ -96,8 +106,8 @@ No email, phone or `user_id` ever enters a signed, content-addressed, gossiped o
 ## Key Takeaways
 
 1. One principal, your `user_id`, anchors Spirits, author keys, namespaces, delegation, credits and membership.
-2. Phase 1b (recovery and email change) is next; passkeys, assertions, namespaces and commons follow.
+2. Phase 1b (step-up, email change with undo, recovery addresses, consent, deletion) is live; passkeys, assertions, namespaces and commons follow.
 3. Authors gain rotatable namespaces; nodes gain offline-verifiable assertions; delegation only ever narrows.
-4. Email-only sign-in, no self-service deletion, no anonymous claims and unsigned name records are today's limits.
+4. Email-only sign-in, no anonymous claims and unsigned (still rebindable) name records are today's limits.
 
 Back to the [Identity track overview](/tutorials/identity).

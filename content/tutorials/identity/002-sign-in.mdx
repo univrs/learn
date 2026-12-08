@@ -79,8 +79,8 @@ The database is designed so that a full copy of it, in the wrong hands, reveals 
 | Your account | A random `user_id`, not derived from anything about you | Nothing |
 | Your Spirit | `sprout_id` (a hash of its seed), state hash, visibility | No email, no account |
 
-<Callout type="info" title="Built for erasure, not yet self-service">
-Because each email is encrypted under a key unique to you, destroying that key makes the stored email permanently unreadable ("crypto-shredding"), and the rows are deleted too. That is the storage design. **Self-service account deletion is not built yet**: the button and flow are still to come.
+<Callout type="info" title="Built for erasure, and you can erase">
+Because each email is encrypted under a key unique to you, destroying that key makes the stored email permanently unreadable ("crypto-shredding"), and the rows are deleted too. Since Phase 1b (live 2026-12-07) you can **delete your account yourself**, after a fresh code (step-up). Your email-derived seed is wiped and your Spirits are released, unclaimed and private (RFC 0005 0.1.3). [Lesson 4](/tutorials/identity/004-road-ahead) has the rest of Phase 1b.
 </Callout>
 
 ## Every secret has one job
