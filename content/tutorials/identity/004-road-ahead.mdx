@@ -45,14 +45,14 @@ imagine.univrs.io is the first place the design runs, but RFC 0005 defines ident
 
 ## Phase 1b: stay in control of your account (live 2026-12-07)
 
-Phase 1b shipped with the decisions recorded in RFC 0005 0.1.3:
+Phase 1b shipped with the decisions recorded in RFC 0005 0.1.3 and 0.1.4:
 
 - **Step-up.** Sensitive actions (changing your email, adding a recovery address, deleting your account) need a fresh code from the **last hour** (RFC 0005 ID-T18).
 - **Change your email.** With your signed-in session and a code sent to the **new** address. Your **old** address is told, and gets a **72-hour undo** link that reverts the change and signs out every session created after it. Your account and your Spirits stay the same: an email change never grows or claims a new lasting Spirit.
 - **Two recovery addresses.** Each is verified by code and signs in to the same account. Like an email change, adding one never grows or claims a new lasting Spirit.
 - **Consent you can see.** Signing in records two consents, `terms` and `transactional` (we may email you codes and account notices), under the wording version `imagine.signin.terms.v1`. The newsletter is a separate, unticked box, recorded as `newsletter` (`imagine.newsletter.v1`) only if you tick it.
-- **Lockout protection.** Someone guessing codes for one of your addresses can lock it. A successful sign-in through **any** of your account's addresses clears the locks on all of them.
-- **Delete your account yourself.** Your stored email becomes permanently unreadable and is deleted, your email-derived seed is wiped, and your Spirits are released, unclaimed and private. If you later sign in again with the same email, a new account begins and your lasting Spirit grows again, because the same verified email always derives the same seed.
+- **Lockout protection.** A code only works in the browser that asked for it, so nobody else can guess it or replace it with a new one. Someone guessing codes for one of your addresses can lock it for unknown browsers, but browsers you have signed in on before (known devices) keep working, and you are emailed when a lock happens. A successful sign-in through **any** of your account's addresses clears the locks on all of them.
+- **Delete your account yourself.** Your stored email becomes permanently unreadable and is deleted, the Spirit grown from your email is deleted entirely (seed, ID and witness record, since even its ID could be recomputed from your email by whoever holds the seed key), and Spirits born anonymously are released, unclaimed and private. If you later sign in again with the same email, a new account begins and the identical Spirit regrows and is witnessed afresh, because the same verified email always derives the same seed.
 
 ## The phases
 

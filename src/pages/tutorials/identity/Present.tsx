@@ -149,7 +149,7 @@ const slides: Slide[] = [
     body: (
       <Rows
         rows={[
-          ['Emails', 'encrypted, one key per person (built for crypto-shredding on deletion)'],
+          ['Emails', 'encrypted, one key per person (crypto-shredded on deletion)'],
           ['Lookups', 'keyed hashes'],
           ['Codes and sessions', 'hashed only'],
           ['Account IDs', 'random'],
