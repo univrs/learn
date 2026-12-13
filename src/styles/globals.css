@@ -55,23 +55,23 @@
 
 /* Light theme override — warm paper */
 [data-theme="light"] {
-    --void: #faf8f0;
-    --deep-earth: #f4efe2;
+    --void: #fdfdfd;
+    --deep-earth: #f7f7f7;
     --forest-floor: #ffffff;
-    --moss: #e7dec6;
-    --bark: #d8cba4;
+    --moss: #f3f3f3;
+    --bark: #e6e6e6;
 
-    --glow-cyan: #7a6a32;
-    --glow-cyan-dim: #7a6a3230;
-    --glow-gold: #a08530;
-    --glow-gold-dim: #a0853030;
-    --spore-purple: #b9a06c;
-    --mycelium-white: #221d12;
-    --soft-gray: #6b6353;
+    --glow-cyan: #5f4100;
+    --glow-cyan-dim: #5f410026;
+    --glow-gold: #4d3202;
+    --glow-gold-dim: #4d320226;
+    --spore-purple: #503f22;
+    --mycelium-white: #06070a;
+    --soft-gray: #3d3f43;
 
-    --text-secondary: #4a4232;
-    --border-subtle: rgba(122, 106, 50, 0.3);
-    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
+    --text-secondary: #2c2e31;
+    --border-subtle: #dedede;
+    --shadow-card: 0 2px 2px #0000000a, 0 8px 16px -4px #0000000a;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -391,3 +391,12 @@ article .btn-secondary,
     text-decoration: none !important;
     border: 1px solid var(--border-subtle) !important;
 }
+
+/* Light mode: darken stock Tailwind accent text (made for dark backgrounds) to >= 7:1,
+   keeping each hue's meaning, and lighten the one translucent-black code box. */
+[data-theme="light"] .text-red-400 { color: #8f2a1a; }
+[data-theme="light"] .text-green-400 { color: #2b5e2b; }
+[data-theme="light"] .text-yellow-400 { color: #5e4a00; }
+[data-theme="light"] .text-cyan-400 { color: #0b5563; }
+[data-theme="light"] .text-purple-400 { color: #5b3a8c; }
+[data-theme="light"] .bg-black\/40 { background-color: rgba(0, 0, 0, 0.05); }

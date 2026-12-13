@@ -12,7 +12,8 @@
     "deploy": "npm run build && gh-pages -d dist",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
-    "test:e2e:headed": "playwright test --headed"
+    "test:e2e:headed": "playwright test --headed",
+    "test:light": "node --test tests/light-mode-contrast.test.mjs"
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.1",
