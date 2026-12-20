@@ -434,7 +434,7 @@ export default function EnergyCalculator() {
                           ? 'var(--glow-cyan)'
                           : results.closure.selfSufficiencyPercent >= 70
                           ? 'var(--glow-gold)'
-                          : '#34466B',
+                          : 'var(--nx-tint)',
                       }}
                     />
                   </div>
@@ -582,7 +582,7 @@ function EnergyFlowDiagram({ breakdown }: EnergyFlowDiagramProps) {
               y={y}
               width="50"
               height={barHeight}
-              fill="#C9B37E"
+              fill="var(--nx-champagne)"
               rx="4"
             />
 

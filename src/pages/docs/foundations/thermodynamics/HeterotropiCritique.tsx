@@ -52,7 +52,7 @@ export default function HeterotropiCritique() {
                             <span
                                 className="text-sm px-3 py-1 rounded-full"
                                 style={{
-                                    backgroundColor: "rgba(201, 179, 126, 0.15)",
+                                    backgroundColor: "rgb(var(--nx-champagne-rgb) / 0.15)",
                                     color: "var(--glow-gold)",
                                 }}
                             >

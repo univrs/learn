@@ -8,7 +8,7 @@ const pillars = [
     description: 'Specification-first development. Write specs first, generate tests, implement with confidence. 2,512 tests passing (v0.8.3).',
     href: '/dol',
     icon: FileCode,
-    gradient: 'linear-gradient(135deg, var(--glow-cyan), #7D6530)',
+    gradient: 'linear-gradient(135deg, var(--glow-cyan), var(--nx-accent))',
     features: ['Genes & Traits', 'Constraints', 'Systems', 'Exegesis'],
   },
   {
@@ -17,7 +17,7 @@ const pillars = [
     description: 'Multi-target compilation. Bridge high-level intent to low-level execution across languages and platforms.',
     href: '/llvm',
     icon: Cpu,
-    gradient: 'linear-gradient(135deg, var(--glow-gold), #7D6530)',
+    gradient: 'linear-gradient(135deg, var(--glow-gold), var(--nx-accent))',
     features: ['MCP Server', 'Claude Flow', 'Multi-language', 'Optimization'],
   },
   {
@@ -26,7 +26,7 @@ const pillars = [
     description: 'Modular, discoverable, composable. Build AI agents and systems with capability modules that work together.',
     href: '/skills',
     icon: Puzzle,
-    gradient: 'linear-gradient(135deg, var(--spore-purple), #7D6530)',
+    gradient: 'linear-gradient(135deg, var(--spore-purple), var(--nx-accent))',
     features: ['SKILL.md Spec', 'Catalog', 'Composable', 'AI-Ready'],
   },
 ]
@@ -67,7 +67,7 @@ export default function Pillars() {
                 className="w-12 h-12 rounded-xl flex items-center justify-center mb-6"
                 style={{ background: pillar.gradient }}
               >
-                <pillar.icon className="w-6 h-6 text-white" />
+                <pillar.icon className="w-6 h-6 text-[var(--nx-ground)]" />
               </div>
 
               {/* Content */}

@@ -118,7 +118,7 @@ export default function DOLRepl({
         <div className="flex items-center gap-3">
           <div className="flex gap-1.5">
             <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#ff5f56' }} />
-            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#0B1F44' }} />
+            <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--nx-ink)' }} />
             <div className="w-3 h-3 rounded-full" style={{ backgroundColor: '#27c93f' }} />
           </div>
           <span

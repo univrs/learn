@@ -85,7 +85,7 @@ export default function SkillsCatalog() {
                   className="px-3 py-1.5 rounded-lg text-sm transition-colors"
                   style={{
                     backgroundColor: filter === cat ? 'var(--spore-purple)' : 'var(--bg-tertiary)',
-                    color: filter === cat ? 'white' : 'var(--soft-gray)',
+                    color: filter === cat ? 'var(--nx-ground)' : 'var(--soft-gray)',
                   }}
                 >
                   {cat}
@@ -108,7 +108,7 @@ export default function SkillsCatalog() {
                   </h3>
                   <span
                     className="text-xs px-2 py-1 rounded"
-                    style={{ backgroundColor: 'rgba(201, 179, 126, 0.2)', color: 'var(--spore-purple)' }}
+                    style={{ backgroundColor: 'rgb(var(--nx-champagne-rgb) / 0.2)', color: 'var(--spore-purple)' }}
                   >
                     {skill.category}
                   </span>

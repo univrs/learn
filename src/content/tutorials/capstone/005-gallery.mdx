@@ -132,15 +132,15 @@ Now create the HTML view that displays the gallery:
   <title>Lion & Swan Gallery</title>
   <style>
     :root {
-      --void: #F8F7F2;
-      --deep-earth: #F8F7F2;
-      --forest-floor: #F8F7F2;
-      --glow-cyan: #7D6530;
-      --glow-gold: #7D6530;
-      --spore-purple: #7D6530;
-      --mycelium-white: #0B1F44;
-      --soft-gray: #6B7280;
-      --border-subtle: rgba(201, 179, 126, 0.45);
+      --void: var(--nx-ground);
+      --deep-earth: var(--nx-ground);
+      --forest-floor: var(--nx-ground);
+      --glow-cyan: var(--nx-accent);
+      --glow-gold: var(--nx-accent);
+      --spore-purple: var(--nx-accent);
+      --mycelium-white: var(--nx-ink);
+      --soft-gray: var(--nx-slate);
+      --border-subtle: rgb(var(--nx-champagne-rgb) / 0.45);
     }
 
     * {
@@ -292,7 +292,7 @@ Now create the HTML view that displays the gallery:
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(248, 247, 242, 0.9);
+      background: rgb(var(--nx-ground-rgb) / 0.9);
       display: none;
       align-items: center;
       justify-content: center;

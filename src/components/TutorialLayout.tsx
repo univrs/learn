@@ -101,9 +101,9 @@ export default function TutorialLayout({
         <main className="flex-1 overflow-y-auto">
           {/* Lesson header */}
           <div
-            className="sticky top-0 z-10 backdrop-blur-xl"
+            className="sticky top-0 z-10"
             style={{
-              backgroundColor: 'rgba(248, 247, 242, 0.95)',
+              backgroundColor: 'var(--nx-ground)',
               borderBottom: '1px solid var(--border-subtle)'
             }}
           >
