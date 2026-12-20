@@ -1,4 +1,4 @@
-// lesson: planned = 2
+// lesson: needs 0.8.4 = 2
 // 0 = negative, 1 = zero, 2 = small, 3 = medium, 4 = large
 pub fun categorize(n: i64) -> i64 {
   match n {

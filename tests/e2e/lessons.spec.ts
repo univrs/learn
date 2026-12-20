@@ -27,8 +27,8 @@ test('a lesson sample runs, and an edited one runs again', async ({ page }) => {
 });
 
 test('a planned sample says so and has no Run button', async ({ page }) => {
-  await page.goto('/dol/tutorials/007-error-handling');
-  const planned = page.locator('.dol-repl', { hasText: 'Not in DOL yet' }).first();
-  await expect(planned).toContainText('Some(x)');
+  await page.goto('/dol/tutorials/005-collections');
+  const planned = page.locator('.dol-repl', { hasText: 'Map.new()' });
+  await expect(planned).toContainText('Not in DOL yet');
   await expect(planned.getByRole('button')).toHaveCount(0);
 });

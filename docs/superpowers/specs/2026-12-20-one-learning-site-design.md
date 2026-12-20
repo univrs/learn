@@ -137,7 +137,7 @@ If 0.8.4 is late, stage 3 ships with today's `--template world` and says that it
 
 1. Adding a pull request workflow to this repo. CI files are ask-first.
 2. Deleting the 57 unused files in step 6, after review.
-3. **Decided 2026-12-20:** matching on `Some`/`None` and `Ok`/`Err`, and the `?` operator, ship sooner than 0.9.0 if possible. The DOL session is proposing 0.8.5; samples stay "planned" until that release is confirmed. The Error Handling lesson now starts with what works today. Still open: `Map`, or-patterns and string patterns.
+3. **Decided 2026-12-20:** matching on `Some`/`None` and `Ok`/`Err`, and the `?` operator, ship sooner than 0.9.0 if possible. They go into 0.8.5. The Error Handling lesson now starts with what works today. Still open: `Map`, or-patterns and string patterns.
 
 ## Left to the builder
 
