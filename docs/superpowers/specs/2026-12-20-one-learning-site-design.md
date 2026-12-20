@@ -122,7 +122,7 @@ Another test fails if a path lesson contains a raw `dol` code block or names an 
 | 4 | Stage 3, with DOL-only worlds from `vudo new --template dol-world` | vudo work after DOL 0.8.4 |
 | 5 | Stages 4 to 6; redirects; links from nexus and imagine | 3 |
 | 6 | Delete the unused files | 3, 5 |
-| 7 | Lessons for number types, casts and imports | The DOL release after 0.8.5 that adds them |
+| 7 | Lessons for number types, casts and imports | DOL 0.8.6 |
 | 8 | 0.9.0 lessons: arrays, records, the cube in DOL | DOL 0.9.0 |
 
 If 0.8.4 is late, stage 3 ships with today's `--template world` and says that its behaviour is written in Rust.
