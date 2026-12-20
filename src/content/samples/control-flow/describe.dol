@@ -1,4 +1,4 @@
-// lesson: needs 0.8.4
+// lesson: runs = positive
 pub fun describe_number(n: i64) -> string {
   if n < 0 {
     "negative"

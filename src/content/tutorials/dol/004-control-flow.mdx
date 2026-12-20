@@ -19,7 +19,7 @@ Unlike many languages, `if` in DOL is an **expression** that returns a value:
 
 <Dol src="control-flow/max" />
 
-Returning text from an `if` needs the next release:
+An `if` can return text too:
 
 <Dol src="control-flow/describe" />
 
@@ -43,15 +43,13 @@ Extract values while matching. This doesn't work yet:
 
 ### Match Arms with Guards
 
-A guard adds a condition to a match arm.
-
-> **Don't use guards in DOL 0.8.3.** The program runs, but it always takes the first arm that has a guard, so the answer can be wrong. DOL 0.8.4 fixes this. Until then, use `if` and `else if`.
-
-<Dol src="control-flow/categorize" />
-
-This is how it will look with guards:
+A guard adds a condition to a match arm:
 
 <Dol src="control-flow/guards" />
+
+The same choice written with `if` and `else if`:
+
+<Dol src="control-flow/categorize" />
 
 ## For Loops
 
@@ -107,7 +105,7 @@ The `?` operator for early returns is covered in [Error Handling](/dol/tutorials
 
 - `if/else` are expressions that return values
 - `match` compares a value with literal patterns, and `_` matches anything
-- Guards give wrong answers in DOL 0.8.3, so use `if` and `else if`
+- Guards (`x if x < 0 =>`) add a condition to an arm
 - Tuple, struct, variant, text and or-patterns can't run yet
 - `for` goes through a list or a range, `while` loops on a condition, and `loop` runs until `break`
 

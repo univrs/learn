@@ -41,8 +41,9 @@ test('a trap is an error', async () => {
 });
 
 test('a compiler "success" that is not a valid module is an error', async () => {
-  // dol 0.8.3 bug B6. When a release fixes it, use another invalid module here.
-  const r = await runDol(dol, 'fun main() -> i64 { if 1 > 2 { return 1 } else { return 2 } }');
+  // A stand-in for a compiler bug: success, but the bytes are not WebAssembly.
+  const broken = { ...dol, compile_to_wasm: () => ({ success: true, bytecode: [0, 97, 115, 109, 9] }) };
+  const r = await runDol(broken, 'fun main() -> i64 { 1 }');
   assert.equal(r.status, 'error');
   assert.equal(r.stage, 'compile');
 });
