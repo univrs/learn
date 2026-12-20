@@ -141,12 +141,13 @@ function NetworkCanvas({
       const y = node.y * height;
       const radius = Math.max(2, 6 - Math.log10(nodes.length) * 1.5);
 
-      // Darker navy = more tightly clustered
-      const alpha = 0.45 + node.localClustering * 0.55;
+      // Meaning kept from the original: cyan = small-world, gold otherwise; lightness = local clustering
+      const hue = isSmallWorld ? 160 : 40;
+      const lightness = 22 + node.localClustering * 23;
 
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(11, 31, 68, ${alpha})`;
+      ctx.fillStyle = `hsl(${hue}, 100%, ${lightness}%)`;
       ctx.fill();
     }
 
