@@ -4,6 +4,11 @@ export default {
     theme: {
         extend: {
             colors: {
+                red: { 300: "#A12C2C", 400: "#A12C2C", 500: "#A12C2C" },
+                green: { 300: "#1E6B47", 400: "#1E6B47", 500: "#1E6B47" },
+                yellow: { 300: "#8A5A00", 400: "#8A5A00", 500: "#8A5A00" },
+                cyan: { 300: "#0B5563", 400: "#0B5563", 500: "#0B5563" },
+                purple: { 300: "#34466B", 400: "#34466B", 500: "#34466B" },
                 // Univrs Brand Colors - Now using CSS variables for theme switching
                 univrs: {
                     // Primary (cyan/teal)
@@ -33,9 +38,9 @@ export default {
                 },
             },
             fontFamily: {
-                sans: ["Cormorant Garamond", "Iowan Old Style", "Garamond", "serif"],
-                mono: ["JetBrains Mono", "Fira Code", "monospace"],
-                display: ["Cinzel Decorative", "Cinzel", "serif"],
+                sans: ["Inter", "system-ui", "sans-serif"],
+                mono: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
+                display: ['"Cormorant Garamond"', "Georgia", "serif"],
             },
             typography: () => ({
                 DEFAULT: {
@@ -45,18 +50,17 @@ export default {
                             color: "var(--glow-cyan)",
                             "&:hover": {
                                 color: "var(--glow-cyan)",
-                                textShadow: "var(--glow-sm)",
-                            },
+                                                            },
                         },
                         "h1, h2, h3": {
-                            fontFamily: '"Cinzel Decorative", "Cinzel", serif',
-                            color: "var(--glow-cyan)",
-                            fontWeight: "400",
+                            fontFamily: '"Cormorant Garamond", Georgia, serif',
+                            color: "var(--navy)",
+                            fontWeight: "600",
                         },
                         h4: {
-                            fontFamily: '"Cinzel", "Cormorant Garamond", serif',
-                            color: "var(--spore-purple)",
-                            fontWeight: "400",
+                            fontFamily: '"Cormorant Garamond", Georgia, serif',
+                            color: "var(--navy)",
+                            fontWeight: "600",
                         },
                         code: {
                             color: "var(--spore-purple)",
@@ -72,11 +76,10 @@ export default {
                             content: '""',
                         },
                         pre: {
-                            /* code blocks stay dark in both themes */
-                            backgroundColor: "#0c0c0a",
-                            color: "#d4cab0",
+                            backgroundColor: "#0B1F44",
+                            color: "#F8F7F2",
                             borderRadius: "0.5rem",
-                            border: "1px solid rgba(232, 194, 90, 0.22)",
+                            border: "1px solid #E6DFCB",
                         },
                         blockquote: {
                             borderLeftColor: "var(--glow-cyan)",
@@ -108,8 +111,7 @@ export default {
             backgroundImage: {
                 "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
                 "gradient-conic": "conic-gradient(var(--tw-gradient-stops))",
-                "univrs-gradient":
-                    "linear-gradient(135deg, var(--glow-cyan) 0%, var(--spore-purple) 100%)",
+                "univrs-gradient": "none",
             },
             borderColor: {
                 "white/5": "var(--border-subtle)",

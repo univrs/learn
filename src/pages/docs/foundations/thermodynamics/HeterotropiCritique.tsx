@@ -52,7 +52,7 @@ export default function HeterotropiCritique() {
                             <span
                                 className="text-sm px-3 py-1 rounded-full"
                                 style={{
-                                    backgroundColor: "rgba(232, 194, 90, 0.15)",
+                                    backgroundColor: "rgba(201, 179, 126, 0.15)",
                                     color: "var(--glow-gold)",
                                 }}
                             >
@@ -271,7 +271,7 @@ export default function HeterotropiCritique() {
                                 <div
                                     className="p-4 rounded-lg flex items-start gap-3"
                                     style={{
-                                        backgroundColor: "rgba(232, 194, 90, 0.1)",
+                                        backgroundColor: "var(--bg-secondary)",
                                         border: "1px solid var(--glow-gold)",
                                     }}
                                 >

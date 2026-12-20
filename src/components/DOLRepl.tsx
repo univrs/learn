@@ -5,7 +5,7 @@ import { cn } from '../lib/utils'
 import '../styles/repl.css'
 
 // Theme type for Shiki 0.14.x
-type ShikiTheme = 'github-dark' | 'github-light'
+type ShikiTheme = 'github-light'
 
 // ============================================================================
 // Types
@@ -573,7 +573,7 @@ export default function DOLRepl({
     let mounted = true
 
     getHighlighter({
-      themes: ['github-dark', 'github-light'],
+      themes: ['github-light'],
       langs: ['typescript'] // Use TypeScript as base, closest to DOL
     }).then((hl) => {
       if (mounted) {
@@ -597,7 +597,7 @@ export default function DOLRepl({
     try {
       // Apply custom DOL highlighting on top of TypeScript base
       // Code surfaces stay dark in both site themes, so always use the dark token set
-      const theme: ShikiTheme = 'github-dark'
+      const theme: ShikiTheme = 'github-light'
 
       const html = highlighter.codeToHtml(code, {
         lang: 'typescript',

@@ -183,65 +183,23 @@ learn/
 └── package.json
 ```
 
-## Implemented Design System (Matching univrs.io)
+## Implemented Design System (matches nexus.univrs.io)
 
-### CSS Variables - Theme System
-The site uses CSS variables that automatically switch between dark and light modes via `data-theme` attribute on `<html>`.
+One theme: ivory ground, navy ink, champagne accent. No dark mode, glows, gradients or background canvas.
 
-```css
-/* Dark Theme (default) - Forest Depths Palette */
-:root {
-  --void: #0a0d0b;           /* Deepest background */
-  --deep-earth: #0f1411;     /* Secondary background */
-  --forest-floor: #141a16;   /* Card backgrounds */
-  --moss: #1a221d;           /* Elevated surfaces */
-  --bark: #232d27;           /* Borders, scrollbar */
+| Role | Value |
+|---|---|
+| Ground / panel / hover | `#F8F7F2` / `#FBFAF6` / `#F3EFE4` |
+| Rules | `#E6DFCB`, strong `#DDD3B8` |
+| Ink | `#0B1F44`, tint `#34466B` (use the tint for text on a champagne wash) |
+| Accent | `#C9B37E`; as readable text `#7D6530` |
+| Secondary text | `#6B7280` (on ivory or panel only) |
+| OK / warn / error | `#1E6B47` / `#8A5A00` / `#A12C2C` |
 
-  /* Bioluminescent Accents */
-  --glow-cyan: #00ffd5;      /* Primary accent */
-  --glow-cyan-dim: #00ffd540;
-  --glow-gold: #ffd700;      /* Secondary accent */
-  --spore-purple: #b088f9;   /* Tertiary accent */
-  --mycelium-white: #e8f4ec; /* Primary text */
-  --soft-gray: #8a9a8f;      /* Muted text */
-
-  /* Semantic */
-  --text-primary: var(--mycelium-white);
-  --text-secondary: var(--soft-gray);
-  --bg-primary: var(--void);
-  --bg-secondary: var(--deep-earth);
-  --bg-card: var(--forest-floor);
-  --border-subtle: #2a3a30;
-}
-
-/* Light Theme - Inverted */
-[data-theme="light"] {
-  --void: #f8faf9;
-  --deep-earth: #f0f4f2;
-  --forest-floor: #e8eeeb;
-  --glow-cyan: #008b75;      /* Darker cyan for light bg */
-  --mycelium-white: #1a221d; /* Dark text on light */
-  --border-subtle: #c8d4cd;
-}
-```
-
-### Animated Backgrounds
-1. **body::before** - Pulsing gradient overlay with cyan, gold, purple radial gradients
-2. **MyceliumCanvas** - React component (`src/components/ui/MyceliumCanvas.tsx`) that renders animated network nodes connecting like mycelium
-
-### Component Classes
-```css
-.card          /* Card with hover glow effect */
-.btn-primary   /* Cyan gradient button with glow */
-.btn-secondary /* Outline button */
-.gradient-text /* Cyan-gold-purple text gradient */
-```
-
-### Theme Toggle
-- Uses `data-theme="dark"` or `data-theme="light"` on `<html>`
-- Emoji toggle button (☀️/🌙) in header
-- Persisted to localStorage
-- System preference detection on first load
+- Tokens live in `src/styles/globals.css`; the variable names are kept from the old theme.
+- Headings: Cormorant Garamond 600. Everything else: Inter. Code: `ui-monospace`.
+- Primary buttons are navy with ivory text.
+- `npm run test:palette` guards the palette, fonts and single theme.
 
 ## Key Messages
 

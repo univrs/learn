@@ -2,76 +2,51 @@
 @tailwind components;
 @tailwind utilities;
 
-/*
-  Univrs.io Design System
-  Aesthetic: Univrs gold/black — near-black, warm gold, Cinzel + Cormorant Garamond
-  (unified with shine.univrs.io; variable names kept from the original
-  bioluminescence theme, values remapped to the canonical palette)
-*/
+/* Univrs Learn: Nexus palette (matches nexus.univrs.io). Variable names kept from the old theme. */
 
 /* ═══════════════════════════════════════════════════════════════
    CSS VARIABLES
    ═══════════════════════════════════════════════════════════════ */
 
 :root {
-    /* Core palette - near-black golds */
-    --void: #080808;
-    --deep-earth: #0f0f0c;
-    --forest-floor: #0c0c0a;
-    --moss: #14120c;
-    --bark: #221e14;
+    /* Surfaces */
+    --void: #F8F7F2;
+    --deep-earth: #FBFAF6;
+    --forest-floor: #FBFAF6;
+    --moss: #F3EFE4;
+    --bark: #DDD3B8;
 
-    /* Gold accents */
-    --glow-cyan: #e8c25a;
-    --glow-cyan-dim: #e8c25a40;
-    --glow-gold: #f4d77c;
-    --glow-gold-dim: #f4d77c30;
-    --spore-purple: #b9a06c;
-    --mycelium-white: #f3ecd8;
-    --soft-gray: #9a907a;
+    /* Accents */
+    --navy: #0B1F44;
+    --ivory: #F8F7F2;
+    --champagne: #C9B37E;
+    --glow-cyan: #7D6530; /* champagne dark enough to read as text */
+    --glow-cyan-dim: rgba(201, 179, 126, 0.22);
+    --glow-gold: #7D6530;
+    --glow-gold-dim: rgba(201, 179, 126, 0.18);
+    --spore-purple: #34466B;
+    --mycelium-white: #0B1F44;
+    --soft-gray: #6B7280;
 
     /* Semantic */
     --text-primary: var(--mycelium-white);
-    --text-secondary: #d4cab0;
-    --text-accent: var(--glow-cyan);
+    --text-secondary: var(--soft-gray);
+    --text-accent: #0B1F44;
     --bg-primary: var(--void);
     --bg-secondary: var(--deep-earth);
     --bg-card: var(--forest-floor);
-    --border-subtle: rgba(232, 194, 90, 0.22);
+    --border-subtle: #E6DFCB;
 
-    /* Shadows & Glows */
-    --glow-sm: 0 0 10px var(--glow-cyan-dim);
-    --glow-md: 0 0 20px var(--glow-cyan-dim), 0 0 40px var(--glow-cyan-dim);
-    --glow-lg:
-        0 0 30px var(--glow-cyan-dim), 0 0 60px var(--glow-cyan-dim),
-        0 0 90px var(--glow-cyan-dim);
-    --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.4);
+    /* Flat: no glows */
+    --glow-sm: none;
+    --glow-md: none;
+    --glow-lg: none;
+    --shadow-card: none;
 
     /* Transitions */
     --transition-fast: 150ms ease;
     --transition-base: 300ms ease;
     --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-/* Light theme override — warm paper */
-[data-theme="light"] {
-    --void: #fdfdfd;
-    --deep-earth: #f7f7f7;
-    --forest-floor: #ffffff;
-    --moss: #f3f3f3;
-    --bark: #e6e6e6;
-
-    --glow-cyan: #5f4100;
-    --glow-cyan-dim: #5f410026;
-    --glow-gold: #4d3202;
-    --glow-gold-dim: #4d320226;
-    --spore-purple: #503f22;
-    --mycelium-white: #06070a;
-    --soft-gray: #3d3f43;
-
-    --text-secondary: #2c2e31;
-    --border-subtle: #dedede;
-    --shadow-card: 0 2px 2px #0000000a, 0 8px 16px -4px #0000000a;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -81,11 +56,14 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        background: #F8F7F2;
+        color-scheme: light;
     }
 
     body {
-        font-family: "Cormorant Garamond", "Iowan Old Style", Garamond, serif;
-        font-size: 1.1rem;
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 1rem;
+        line-height: 1.6;
         background: var(--bg-primary);
         color: var(--text-primary);
         min-height: 100vh;
@@ -95,63 +73,12 @@
             color var(--transition-base);
     }
 
-    /* Animated background gradient - matches univrs.io */
-    body::before {
-        content: "";
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background:
-            radial-gradient(
-                ellipse 80% 50% at 20% 40%,
-                var(--glow-cyan-dim) 0%,
-                transparent 50%
-            ),
-            radial-gradient(
-                ellipse 60% 40% at 80% 60%,
-                var(--glow-gold-dim) 0%,
-                transparent 50%
-            ),
-            radial-gradient(
-                ellipse 50% 30% at 50% 80%,
-                rgba(185, 160, 108, 0.1) 0%,
-                transparent 50%
-            );
-        pointer-events: none;
-        z-index: -1;
-        animation: pulse-bg 20s ease-in-out infinite alternate;
-    }
-
-    @keyframes pulse-bg {
-        0% {
-            opacity: 0.4;
-            transform: scale(1);
-        }
-        100% {
-            opacity: 0.7;
-            transform: scale(1.1);
-        }
-    }
-
-    h1,
-    h2,
-    h3 {
-        font-family: "Cinzel Decorative", "Cinzel", serif;
-        color: var(--glow-cyan);
-        font-weight: 400;
-        line-height: 1.2;
-    }
-
-    h4,
-    h5,
-    h6 {
-        font-family: "Cinzel", "Cormorant Garamond", serif;
-        color: var(--spore-purple);
-        font-weight: 400;
-        line-height: 1.2;
-        letter-spacing: 0.08em;
+    h1, h2, h3, h4, h5, h6 {
+        font-family: 'Cormorant Garamond', Georgia, serif;
+        font-variant-numeric: lining-nums;
+        color: var(--navy);
+        font-weight: 600;
+        line-height: 1.15;
     }
 
     p {
@@ -162,10 +89,6 @@
         color: var(--text-accent);
         text-decoration: none;
         transition: var(--transition-fast);
-    }
-
-    a:hover {
-        text-shadow: var(--glow-sm);
     }
 
     ::selection {
@@ -202,15 +125,13 @@
     .prose .btn-primary,
     .prose-invert .btn-primary {
         @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-md transition-all;
-        background: linear-gradient(135deg, var(--glow-cyan), #b9a06c);
-        color: #080808 !important;
-        box-shadow: var(--glow-sm);
+        background: var(--navy);
+        color: #F8F7F2 !important;
         text-decoration: none !important;
     }
 
     .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: var(--glow-md);
     }
 
     .btn-secondary,
@@ -221,21 +142,13 @@
     .prose-invert .btn-secondary {
         @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-md transition-all;
         background-color: transparent;
-        color: #f3ecd8 !important;
+        color: #0B1F44 !important;
         border: 1px solid var(--border-subtle);
         text-decoration: none !important;
     }
 
-    [data-theme="light"] .btn-secondary,
-    [data-theme="light"] .btn-secondary:hover,
-    [data-theme="light"] .btn-secondary:visited,
-    [data-theme="light"] .btn-secondary:active {
-        color: #221d12 !important;
-    }
-
     .btn-secondary:hover {
         border-color: var(--glow-cyan);
-        box-shadow: var(--glow-sm);
     }
 
     .card {
@@ -246,23 +159,14 @@
 
     .card:hover {
         border-color: var(--glow-cyan-dim);
-        box-shadow: var(--shadow-card), var(--glow-sm);
+        box-shadow: none;
         transform: translateY(-4px);
     }
 
     .gradient-text {
-        @apply bg-clip-text text-transparent;
-        background-image: linear-gradient(
-            135deg,
-            var(--glow-cyan) 0%,
-            var(--glow-gold) 50%,
-            var(--spore-purple) 100%
-        );
+        color: var(--glow-cyan);
     }
 
-    .text-glow {
-        text-shadow: var(--glow-md);
-    }
 
     /* Background utility classes */
     .bg-univrs-primary {
@@ -343,12 +247,6 @@
     }
 }
 
-/* Sunlion medallion brand mark */
-.logo-medallion {
-    animation: spin 220s linear infinite;
-    filter: drop-shadow(0 0 6px rgba(232, 194, 90, 0.35));
-}
-
 .animate-fade-up {
     animation: fade-up 1s ease-out;
 }
@@ -360,6 +258,14 @@
 /* ═══════════════════════════════════════════════════════════════
    UTILITIES
    ═══════════════════════════════════════════════════════════════ */
+
+/* Grid items may shrink, so wide content scrolls inside its box instead of widening the page on phones. */
+.grid > * { min-width: 0; }
+
+/* Shell snippets: navy panel, ivory text */
+.code-panel { background: var(--navy); }
+.code-panel, .code-panel * { color: var(--ivory); }
+.code-panel .text-univrs-text-muted { color: #DDD3B8; }
 
 @layer utilities {
     .text-balance {
@@ -376,8 +282,8 @@
 article .btn-primary,
 .prose a.btn-primary,
 .prose-invert a.btn-primary {
-    background: linear-gradient(135deg, var(--glow-cyan), #b9a06c) !important;
-    color: #080808 !important;
+    background: var(--navy) !important;
+    color: #F8F7F2 !important;
     text-decoration: none !important;
 }
 
@@ -392,11 +298,6 @@ article .btn-secondary,
     border: 1px solid var(--border-subtle) !important;
 }
 
-/* Light mode: darken stock Tailwind accent text (made for dark backgrounds) to >= 7:1,
-   keeping each hue's meaning, and lighten the one translucent-black code box. */
-[data-theme="light"] .text-red-400 { color: #8f2a1a; }
-[data-theme="light"] .text-green-400 { color: #2b5e2b; }
-[data-theme="light"] .text-yellow-400 { color: #5e4a00; }
-[data-theme="light"] .text-cyan-400 { color: #0b5563; }
-[data-theme="light"] .text-purple-400 { color: #5b3a8c; }
-[data-theme="light"] .bg-black\/40 { background-color: rgba(0, 0, 0, 0.05); }
+
+/* Keyboard focus */
+:focus-visible { outline: 2px solid #0B1F44; outline-offset: 2px; }

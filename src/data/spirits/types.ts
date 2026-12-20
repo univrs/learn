@@ -294,12 +294,12 @@ export const STATUS_DISPLAY: Record<GapStatus, { label: string; color: string; b
   learning: {
     label: 'Learning',
     color: 'var(--glow-gold)',
-    bgColor: 'rgba(232, 194, 90, 0.1)'
+    bgColor: 'rgba(201, 179, 126, 0.1)'
   },
   practicing: {
     label: 'Practicing',
     color: 'var(--spore-purple)',
-    bgColor: 'rgba(185, 160, 108, 0.1)'
+    bgColor: 'rgba(201, 179, 126, 0.1)'
   },
   demonstrating: {
     label: 'Demonstrating',
@@ -308,7 +308,7 @@ export const STATUS_DISPLAY: Record<GapStatus, { label: string; color: string; b
   },
   closed: {
     label: 'Closed',
-    color: '#e8c25a',
-    bgColor: 'rgba(232, 194, 90, 0.1)'
+    color: '#7D6530',
+    bgColor: 'rgba(201, 179, 126, 0.1)'
   },
 };

@@ -113,7 +113,7 @@ export default function Developers() {
             <p className="text-univrs-text-secondary mb-6">
               Clone the repository and build DOL from source:
             </p>
-            <div className="bg-black/40 rounded-lg p-4 font-mono text-sm overflow-x-auto">
+            <div className="code-panel rounded-lg p-4 font-mono text-sm overflow-x-auto">
               <div className="text-univrs-text-muted mb-1"># Clone the repository</div>
               <div className="text-univrs-text-primary mb-3">git clone https://github.com/univrs/dol.git</div>
 

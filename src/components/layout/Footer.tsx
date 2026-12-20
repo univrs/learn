@@ -31,7 +31,7 @@ export default function Footer() {
           <div className="col-span-2 md:col-span-1">
             <div className="flex items-center gap-2 mb-4">
               <img
-                src="/sunlion-medallion.webp"
+                src="/sunlion-navy.webp"
                 alt="Univrs"
                 className="w-8 h-8 logo-medallion"
               />

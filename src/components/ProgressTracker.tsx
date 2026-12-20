@@ -180,7 +180,7 @@ export default function ProgressTracker({
             className="h-full rounded-full transition-all duration-500"
             style={{
               width: `${percentage}%`,
-              background: 'linear-gradient(135deg, var(--glow-cyan), #b9a06c)'
+              background: 'linear-gradient(135deg, var(--glow-cyan), #0B1F44)'
             }}
           />
         </div>
@@ -216,7 +216,7 @@ export default function ProgressTracker({
           className="flex items-center gap-2 px-3 py-1 rounded-full text-sm"
           style={{
             backgroundColor: percentage === 100 ? 'var(--glow-cyan-dim)' : 'var(--moss)',
-            color: percentage === 100 ? 'var(--glow-cyan)' : 'var(--text-secondary)'
+            color: percentage === 100 ? 'var(--glow-cyan)' : 'var(--spore-purple)'
           }}
         >
           {completedCount}/{lessons.length} lessons
@@ -232,7 +232,7 @@ export default function ProgressTracker({
           className="h-full rounded-full transition-all duration-500 ease-out"
           style={{
             width: `${percentage}%`,
-            background: 'linear-gradient(135deg, var(--glow-cyan), #b9a06c)',
+            background: 'linear-gradient(135deg, var(--glow-cyan), #0B1F44)',
             boxShadow: percentage > 0 ? 'var(--glow-sm)' : 'none'
           }}
         />
@@ -254,9 +254,8 @@ export default function ProgressTracker({
                 !locked && "cursor-pointer hover:bg-opacity-80"
               )}
               style={{
-                backgroundColor: current ? 'var(--moss)' : 'transparent',
-                borderColor: current ? 'var(--glow-cyan)' : 'transparent',
-                opacity: locked ? 0.5 : 1
+                backgroundColor: current ? 'var(--bg-primary)' : 'transparent',
+                borderColor: current ? 'var(--glow-cyan)' : 'transparent'
               }}
             >
               {/* Status icon */}

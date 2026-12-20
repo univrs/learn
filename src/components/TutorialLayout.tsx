@@ -103,7 +103,7 @@ export default function TutorialLayout({
           <div
             className="sticky top-0 z-10 backdrop-blur-xl"
             style={{
-              backgroundColor: 'rgba(8, 8, 8, 0.95)',
+              backgroundColor: 'rgba(248, 247, 242, 0.95)',
               borderBottom: '1px solid var(--border-subtle)'
             }}
           >
@@ -140,7 +140,7 @@ export default function TutorialLayout({
                     className="flex items-center gap-1.5 text-sm px-2 py-1 rounded"
                     style={{
                       backgroundColor: 'var(--moss)',
-                      color: 'var(--text-secondary)'
+                      color: 'var(--spore-purple)'
                     }}
                   >
                     <BarChart2 className="w-4 h-4" />
@@ -323,7 +323,7 @@ export default function TutorialLayout({
                   className="px-2 py-1 rounded"
                   style={{
                     backgroundColor: 'var(--moss)',
-                    color: 'var(--text-secondary)'
+                    color: 'var(--spore-purple)'
                   }}
                 >
                   {track.duration}
