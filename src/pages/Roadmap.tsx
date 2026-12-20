@@ -56,13 +56,13 @@ function MilestoneItem({ milestone }: { milestone: Milestone }) {
   return (
     <div className="flex items-start gap-3 py-2">
       <StatusIcon className={`w-5 h-5 mt-0.5 flex-shrink-0 ${statusColors[milestone.status]}`} />
-      <div className="flex-1">
-        <div className="flex items-baseline justify-between gap-4">
+      <div className="flex-1 min-w-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <span className={milestone.status === 'complete' ? 'text-univrs-text-primary' : 'text-univrs-text-secondary'}>
             {milestone.name}
           </span>
           {milestone.metric && (
-            <span className="text-sm text-univrs-text-muted whitespace-nowrap">
+            <span className="text-sm text-univrs-text-muted">
               {milestone.metric}
             </span>
           )}

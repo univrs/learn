@@ -329,13 +329,13 @@ export default function EnergyCalculator() {
                   )}
                 </h3>
                 <div className="grid grid-cols-2 gap-4 mb-4">
-                  <div className="p-4 bg-[var(--moss)] rounded-lg text-center">
+                  <div className="p-4 bg-[var(--bg-primary)] rounded-lg text-center">
                     <div className="text-sm text-univrs-text-secondary mb-1">Source EROI</div>
                     <div className="text-2xl font-light text-[var(--glow-gold)]">
                       {results.eroi.sourceEroi}:1
                     </div>
                   </div>
-                  <div className="p-4 bg-[var(--moss)] rounded-lg text-center">
+                  <div className="p-4 bg-[var(--bg-primary)] rounded-lg text-center">
                     <div className="text-sm text-univrs-text-secondary mb-1">Delivered EROI</div>
                     <div className={`text-2xl font-light ${getEroiColor(results.eroi.deliveredEroi)}`}>
                       {results.eroi.deliveredEroi.toFixed(1)}:1
@@ -399,7 +399,7 @@ export default function EnergyCalculator() {
                       bold
                     />
                   </div>
-                  <div className="pt-2 text-center p-4 bg-[var(--moss)] rounded-lg">
+                  <div className="pt-2 text-center p-4 bg-[var(--bg-primary)] rounded-lg">
                     <div className="text-sm text-univrs-text-secondary mb-1">Per Capita Available</div>
                     <div className="text-xl font-light text-[var(--text-primary)]">
                       {results.budget.perCapitaAvailable.toFixed(0)} kWh/person/year
@@ -434,7 +434,7 @@ export default function EnergyCalculator() {
                           ? 'var(--glow-cyan)'
                           : results.closure.selfSufficiencyPercent >= 70
                           ? 'var(--glow-gold)'
-                          : '#5a1320',
+                          : '#34466B',
                       }}
                     />
                   </div>
@@ -582,17 +582,9 @@ function EnergyFlowDiagram({ breakdown }: EnergyFlowDiagramProps) {
               y={y}
               width="50"
               height={barHeight}
-              fill={`url(#gradient-${i})`}
+              fill="#C9B37E"
               rx="4"
             />
-
-            {/* Gradient definition */}
-            <defs>
-              <linearGradient id={`gradient-${i}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stopColor="var(--glow-cyan)" stopOpacity="0.8" />
-                <stop offset="100%" stopColor="var(--glow-cyan)" stopOpacity="0.3" />
-              </linearGradient>
-            </defs>
 
             {/* Step label */}
             <text

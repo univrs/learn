@@ -113,13 +113,13 @@ function NetworkCanvas({
     ctx.scale(dpr, dpr);
 
     // Clear canvas
-    ctx.fillStyle = 'var(--bg-card)';
+    ctx.fillStyle = '#FBFAF6';
     ctx.fillRect(0, 0, width, height);
 
     // Draw edges
     ctx.strokeStyle = isSmallWorld
-      ? 'rgba(232, 194, 90, 0.15)'
-      : 'rgba(154, 144, 122, 0.15)';
+      ? '#C9B37E'
+      : '#DDD3B8';
     ctx.lineWidth = 0.5;
 
     const nodeMap = new Map(nodes.map((n) => [n.id, n]));
@@ -141,37 +141,20 @@ function NetworkCanvas({
       const y = node.y * height;
       const radius = Math.max(2, 6 - Math.log10(nodes.length) * 1.5);
 
-      // Color based on local clustering coefficient
-      const hue = isSmallWorld ? 160 : 40; // Cyan for small-world, gold otherwise
-      const saturation = 100;
-      const lightness = 30 + node.localClustering * 40;
+      // Darker navy = more tightly clustered
+      const alpha = 0.45 + node.localClustering * 0.55;
 
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
-      ctx.fillStyle = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+      ctx.fillStyle = `rgba(11, 31, 68, ${alpha})`;
       ctx.fill();
-
-      // Glow effect for high-clustering nodes
-      if (node.localClustering > 0.5 && isSmallWorld) {
-        ctx.beginPath();
-        ctx.arc(x, y, radius * 2, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(232, 194, 90, 0.1)';
-        ctx.fill();
-      }
     }
 
-    // Small-world indicator glow
+    // Small-world indicator frame
     if (isSmallWorld) {
-      ctx.strokeStyle = 'rgba(232, 194, 90, 0.3)';
+      ctx.strokeStyle = '#C9B37E';
       ctx.lineWidth = 2;
       ctx.strokeRect(2, 2, width - 4, height - 4);
-
-      // Corner glow
-      const gradient = ctx.createRadialGradient(0, 0, 0, 0, 0, 100);
-      gradient.addColorStop(0, 'rgba(232, 194, 90, 0.2)');
-      gradient.addColorStop(1, 'transparent');
-      ctx.fillStyle = gradient;
-      ctx.fillRect(0, 0, 100, 100);
     }
   }, [nodes, edges, isSmallWorld, width, height]);
 
@@ -180,12 +163,13 @@ function NetworkCanvas({
       ref={canvasRef}
       style={{
         width: `${width}px`,
-        height: `${height}px`,
+        maxWidth: '100%',
+        height: 'auto',
+        aspectRatio: `${width} / ${height}`,
         borderRadius: '8px',
         border: isSmallWorld
           ? '1px solid var(--glow-cyan)'
           : '1px solid var(--border-subtle)',
-        boxShadow: isSmallWorld ? 'var(--glow-md)' : 'none',
         transition: 'all 0.3s ease',
       }}
     />
@@ -216,7 +200,6 @@ function MetricCard({
       className="card"
       style={{
         borderColor: highlight ? 'var(--glow-cyan)' : undefined,
-        boxShadow: highlight ? 'var(--glow-sm)' : undefined,
       }}
     >
       <div
@@ -599,7 +582,7 @@ export default function NetworkTopologyAnalyzer() {
                         </div>
                         <p
                           className="text-xs"
-                          style={{ color: 'var(--soft-gray)' }}
+                          style={{ color: 'var(--spore-purple)' }}
                         >
                           {opt.description}
                         </p>
@@ -799,7 +782,7 @@ export default function NetworkTopologyAnalyzer() {
                   className="card"
                   style={{
                     backgroundColor: metrics.isSmallWorld
-                      ? 'rgba(232, 194, 90, 0.05)'
+                      ? 'var(--moss)'
                       : 'var(--bg-card)',
                     borderColor: metrics.isSmallWorld
                       ? 'var(--glow-cyan)'
@@ -822,7 +805,7 @@ export default function NetworkTopologyAnalyzer() {
                           </div>
                           <div
                             className="text-sm"
-                            style={{ color: 'var(--text-secondary)' }}
+                            style={{ color: 'var(--spore-purple)' }}
                           >
                             sigma = {metrics.sigma.toFixed(2)} &gt; 1
                           </div>
@@ -843,7 +826,7 @@ export default function NetworkTopologyAnalyzer() {
                           </div>
                           <div
                             className="text-sm"
-                            style={{ color: 'var(--text-secondary)' }}
+                            style={{ color: 'var(--spore-purple)' }}
                           >
                             sigma = {metrics.sigma.toFixed(2)} &lt;= 1
                           </div>

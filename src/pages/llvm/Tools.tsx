@@ -95,7 +95,7 @@ export default function LLVMTools() {
                         <code
                           key={param}
                           className="text-xs px-2 py-1 rounded"
-                          style={{ backgroundColor: 'var(--border-subtle)', color: 'var(--soft-gray)' }}
+                          style={{ backgroundColor: 'var(--moss)', color: 'var(--spore-purple)' }}
                         >
                           {param}
                         </code>

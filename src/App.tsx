@@ -1,6 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
 import PageLayout from './components/layout/PageLayout'
-import MyceliumCanvas from './components/ui/MyceliumCanvas'
 import Home from './pages/Home'
 import DOLIndex from './pages/dol/index'
 import LLVMIndex from './pages/llvm/index'
@@ -16,7 +15,6 @@ import IdentityTrack from './pages/tutorials/identity'
 function App() {
   return (
     <>
-      <MyceliumCanvas />
       <PageLayout>
         <Routes>
           <Route path="/" element={<Home />} />

@@ -235,7 +235,7 @@ function ReplOverview() {
                                                         className="text-xs px-2 py-1 rounded"
                                                         style={{
                                                             backgroundColor: "var(--moss)",
-                                                            color: "var(--soft-gray)",
+                                                            color: "var(--spore-purple)",
                                                         }}
                                                     >
                                                         {topic}
