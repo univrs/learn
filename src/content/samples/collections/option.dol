@@ -1,4 +1,4 @@
-// lesson: needs 0.8.5
+// lesson: needs 0.8.6
 pub fun half(n: i64) -> Option<i64> {
   if n % 2 == 0 { Some(n / 2) } else { None }
 }
