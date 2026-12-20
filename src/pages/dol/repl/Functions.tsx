@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock, ArrowRight, ArrowLeft, CheckCircle, Lightbulb, Code } from "lucide-react";
 import DOLRepl from "../../../components/DOLRepl";
+import { cells } from "../../../content/samples/cells";
 
 export default function ReplFunctions() {
     return (
@@ -118,7 +119,7 @@ export default function ReplFunctions() {
                         <DOLRepl
                             title="Define a Square Function"
                             description="Run this to define the function, then call it"
-                            initialCode={`pub fun square(x: i64) -> i64 { x * x }`}
+                            cell={cells.square}
                             height="80px"
                         />
 
@@ -129,7 +130,7 @@ export default function ReplFunctions() {
                         <DOLRepl
                             title="Call the Function"
                             description="Now use the function you defined"
-                            initialCode={`square(7)`}
+                            cell={cells.callSquare}
                             height="80px"
                         />
 
@@ -141,8 +142,9 @@ export default function ReplFunctions() {
                             <div>
                                 <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
                                     <strong style={{ color: "var(--text-primary)" }}>Session Persistence:</strong>{" "}
-                                    Functions you define persist within the REPL session. You can use them
-                                    in subsequent evaluations without redefining them.
+                                    In a REPL session, functions you define stay available, so you can use
+                                    them without redefining them. Each box on this page runs on its own:
+                                    when it needs an earlier function, it lists it as included.
                                 </p>
                             </div>
                         </div>
@@ -160,14 +162,14 @@ export default function ReplFunctions() {
                         <DOLRepl
                             title="Function with Two Parameters"
                             description="Define and call a function that adds two numbers"
-                            initialCode={`pub fun add(a: i64, b: i64) -> i64 { a + b }`}
+                            cell={cells.add}
                             height="80px"
                         />
 
                         <div className="mt-4">
                             <DOLRepl
                                 title="Call with Arguments"
-                                initialCode={`add(10, 20)`}
+                                cell={cells.callAdd}
                                 height="80px"
                             />
                         </div>
@@ -186,7 +188,7 @@ export default function ReplFunctions() {
                         <DOLRepl
                             title="Circle Area Function"
                             description="Calculate the area of a circle"
-                            initialCode={`pub fun area(radius: f64) -> f64 { 3.14159 * radius * radius }`}
+                            cell={cells.area}
                             height="80px"
                         />
 
@@ -194,7 +196,7 @@ export default function ReplFunctions() {
                             <DOLRepl
                                 title="Calculate Area"
                                 description="Area of circle with radius 10"
-                                initialCode={`area(10.0)`}
+                                cell={cells.callArea}
                                 height="80px"
                             />
                         </div>
@@ -213,17 +215,17 @@ export default function ReplFunctions() {
                         <div className="space-y-4">
                             <DOLRepl
                                 title="Step 1: Define square"
-                                initialCode={`pub fun square(x: i64) -> i64 { x * x }`}
+                                cell={cells.square}
                                 height="80px"
                             />
                             <DOLRepl
                                 title="Step 2: Define cube using square"
-                                initialCode={`pub fun cube(x: i64) -> i64 { x * square(x) }`}
+                                cell={cells.cube}
                                 height="80px"
                             />
                             <DOLRepl
                                 title="Step 3: Use cube"
-                                initialCode={`cube(4)`}
+                                cell={cells.callCube}
                                 height="80px"
                             />
                         </div>
@@ -271,8 +273,8 @@ Defined function 'fahrenheitToCelsius'
 
                         <DOLRepl
                             title="Try It Yourself"
-                            description="Define and use temperature conversion functions"
-                            initialCode={`pub fun celsiusToFahrenheit(c: f64) -> f64 { c * 1.8 + 32.0 }`}
+                            description="Add a line below the function to call it, such as celsiusToFahrenheit(100.0)"
+                            cell={cells.celsius}
                             height="80px"
                         />
                     </div>
@@ -295,7 +297,7 @@ Defined function 'fahrenheitToCelsius'
                         <DOLRepl
                             title="Your Solution"
                             description="Calculate a² + b²"
-                            initialCode={`// Define your function here`}
+                            cell={cells.defineFunction}
                             height="100px"
                         />
                         <details className="mt-4">

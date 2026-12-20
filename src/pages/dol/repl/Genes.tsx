@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock, ArrowRight, ArrowLeft, CheckCircle, Lightbulb, Boxes, Trophy } from "lucide-react";
 import DOLRepl from "../../../components/DOLRepl";
+import { cells } from "../../../content/samples/cells";
 
 export default function ReplGenes() {
     return (
@@ -117,7 +118,7 @@ export default function ReplGenes() {
                         <DOLRepl
                             title="Define a Point Gene"
                             description="A 2D point with integer coordinates"
-                            initialCode={`gen Point { has x: i64  has y: i64 }`}
+                            cell={cells.point}
                             height="80px"
                         />
 
@@ -150,21 +151,18 @@ export default function ReplGenes() {
                         <div className="space-y-4">
                             <DOLRepl
                                 title="Step 1: Define the Gene"
-                                initialCode={`gen Point { has x: i64  has y: i64 }`}
+                                cell={cells.point}
                                 height="80px"
                             />
                             <DOLRepl
                                 title="Step 2: Create a Function that Uses It"
                                 description="Create a Point and return its x coordinate"
-                                initialCode={`pub fun getX() -> i64 {
-    let p = Point { x: 42, y: 100 }
-    p.x
-}`}
+                                cell={cells.getX}
                                 height="120px"
                             />
                             <DOLRepl
                                 title="Step 3: Call the Function"
-                                initialCode={`getX()`}
+                                cell={cells.callGetX}
                                 height="80px"
                             />
                         </div>
@@ -216,20 +214,17 @@ variableName.field2  // Access field2`}
                         <div className="space-y-4">
                             <DOLRepl
                                 title="Define Vector2D"
-                                initialCode={`gen Vector2D { has dx: f64  has dy: f64 }`}
+                                cell={cells.vector}
                                 height="80px"
                             />
                             <DOLRepl
                                 title="Sum the Components"
-                                initialCode={`pub fun vectorSum() -> f64 {
-    let v = Vector2D { dx: 3.0, dy: 4.0 }
-    v.dx + v.dy
-}`}
+                                cell={cells.vectorSum}
                                 height="120px"
                             />
                             <DOLRepl
                                 title="Run It"
-                                initialCode={`vectorSum()`}
+                                cell={cells.callVectorSum}
                                 height="80px"
                             />
                         </div>
@@ -279,7 +274,7 @@ Defined function 'calcPerimeter'
 
                         <DOLRepl
                             title="Try It: Define Rectangle"
-                            initialCode={`gen Rectangle { has width: i64  has height: i64 }`}
+                            cell={cells.rectangle}
                             height="80px"
                         />
                     </div>
@@ -305,10 +300,7 @@ Defined function 'calcPerimeter'
                         <DOLRepl
                             title="Your Solution"
                             description="Define Circle and calculate its properties"
-                            initialCode={`// Step 1: Define the Circle gene
-gen Circle { has radius: f64 }
-
-// Step 2: Write your functions below`}
+                            cell={cells.circle}
                             height="150px"
                         />
                         <details className="mt-4">

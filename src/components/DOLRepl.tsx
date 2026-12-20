@@ -2,6 +2,9 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import { getHighlighter, type Highlighter } from 'shiki'
 import { Play, RotateCcw, CheckCircle, XCircle, History, Copy, Check } from 'lucide-react'
 import { cn } from '../lib/utils'
+import { run, type RunOutcome } from '../lib/dol/client'
+import { DOL_VERSION } from '../lib/dol/version'
+import type { Cell } from '../content/samples/cells'
 import '../styles/repl.css'
 
 // Theme type for Shiki 0.14.x
@@ -24,114 +27,9 @@ interface HistoryEntry {
   timestamp: Date
 }
 
-// Session state for functions and genes (shared across REPL instances)
-interface FunctionDef {
-  name: string
-  params: { name: string; type: string }[]
-  returnType: string
-  body: string
-}
-
-interface GeneDef {
-  name: string
-  fields: { name: string; type: string }[]
-}
-
-// Module-level session state (persists across component instances)
-const sessionFunctions: Map<string, FunctionDef> = new Map()
-const sessionGenes: Map<string, GeneDef> = new Map()
-
-// Initialize common tutorial functions so examples work independently
-function initTutorialFunctions() {
-  if (sessionFunctions.size > 0) return // Already initialized
-
-  // Basic math functions
-  sessionFunctions.set('square', {
-    name: 'square',
-    params: [{ name: 'x', type: 'i64' }],
-    returnType: 'i64',
-    body: 'x * x'
-  })
-
-  sessionFunctions.set('add', {
-    name: 'add',
-    params: [{ name: 'a', type: 'i64' }, { name: 'b', type: 'i64' }],
-    returnType: 'i64',
-    body: 'a + b'
-  })
-
-  sessionFunctions.set('multiply', {
-    name: 'multiply',
-    params: [{ name: 'x', type: 'i64' }, { name: 'y', type: 'i64' }],
-    returnType: 'i64',
-    body: 'x * y'
-  })
-
-  sessionFunctions.set('cube', {
-    name: 'cube',
-    params: [{ name: 'x', type: 'i64' }],
-    returnType: 'i64',
-    body: 'x * x * x'
-  })
-
-  sessionFunctions.set('double', {
-    name: 'double',
-    params: [{ name: 'x', type: 'i64' }],
-    returnType: 'i64',
-    body: 'x * 2'
-  })
-
-  // Float functions
-  sessionFunctions.set('area', {
-    name: 'area',
-    params: [{ name: 'radius', type: 'f64' }],
-    returnType: 'f64',
-    body: '3.14159 * radius * radius'
-  })
-
-  sessionFunctions.set('circumference', {
-    name: 'circumference',
-    params: [{ name: 'radius', type: 'f64' }],
-    returnType: 'f64',
-    body: '2.0 * 3.14159 * radius'
-  })
-
-  sessionFunctions.set('pi', {
-    name: 'pi',
-    params: [],
-    returnType: 'f64',
-    body: '3.14159'
-  })
-
-  sessionFunctions.set('square_f', {
-    name: 'square_f',
-    params: [{ name: 'x', type: 'f64' }],
-    returnType: 'f64',
-    body: 'x * x'
-  })
-
-  // Zero-arg functions for testing
-  sessionFunctions.set('getX', {
-    name: 'getX',
-    params: [],
-    returnType: 'i64',
-    body: '42'
-  })
-
-  sessionFunctions.set('getY', {
-    name: 'getY',
-    params: [],
-    returnType: 'i64',
-    body: '100'
-  })
-}
-
-// Initialize on module load
-initTutorialFunctions()
-
 interface DOLReplProps {
-  /** Initial code to display in the editor */
-  initialCode?: string
+  /** The sample to show. Samples live in content/samples, where tests run them. */
+  cell: Cell
   /** Expected output for validation (optional) */
   expectedOutput?: string
   /** Whether the REPL is read-only (view-only mode) */
@@ -149,363 +47,29 @@ interface DOLReplProps {
 }
 
 // ============================================================================
-// Mock DOL Evaluator with Expression Support
+// Results
 // ============================================================================
 
-/**
- * Evaluate arithmetic expression with variable substitution
- */
-function evalArithmetic(expr: string, vars: Map<string, number> = new Map()): number {
-  // Substitute variables
-  let substituted = expr
-  vars.forEach((val, name) => {
-    substituted = substituted.replace(new RegExp(`\\b${name}\\b`, 'g'), val.toString())
-  })
-
-  // Evaluate function calls in expression (recursive)
-  const funcCallPattern = /(\w+)\s*\(\s*([^()]*)\s*\)/g
-  let match
-  while ((match = funcCallPattern.exec(substituted)) !== null) {
-    const funcName = match[1]
-    const argsStr = match[2]
-    const func = sessionFunctions.get(funcName)
-    if (func) {
-      const args = argsStr ? argsStr.split(',').map(a => evalArithmetic(a.trim(), vars)) : []
-      const localVars = new Map<string, number>()
-      func.params.forEach((p, i) => {
-        if (i < args.length) localVars.set(p.name, args[i])
-      })
-      const result = evalArithmetic(func.body, localVars)
-      substituted = substituted.replace(match[0], result.toString())
-      funcCallPattern.lastIndex = 0 // Reset for next iteration
+function describe(r: RunOutcome): { output: string[]; errors: string[] } {
+  switch (r.status) {
+    case 'ran':
+      return {
+        output: [...r.logs, r.value === null ? 'main() finished. It returns nothing.' : `${r.value} : ${r.type}`],
+        errors: [],
+      }
+    case 'checked':
+      return { output: [`Checked: ${r.declarations.join(', ')}`, 'Nothing was called, so there is no value to show.'], errors: [] }
+    case 'empty':
+      return { output: ['Nothing to run yet.'], errors: [] }
+    case 'stopped':
+      return { output: [], errors: ['Stopped after 5 seconds. Is there a loop that never ends?'] }
+    case 'unavailable':
+      return { output: [], errors: ['The DOL compiler could not be loaded. Check your connection, then press Run again.'] }
+    case 'error': {
+      if (r.stage === 'run') return { output: [], errors: [`Stopped while running: ${r.message}`] }
+      if (r.stage === 'compile') return { output: [], errors: [`DOL ${DOL_VERSION} can't compile this: ${r.message}`] }
+      return { output: [], errors: [r.line && !/at line \d/.test(r.message) ? `Line ${r.line}: ${r.message}` : r.message] }
     }
-  }
-
-  // Simple arithmetic evaluation (handles +, -, *, /, parentheses)
-  try {
-    // Only allow safe characters for eval
-    const safeExpr = substituted.replace(/[^0-9+\-*/.() ]/g, '')
-    if (safeExpr.trim() === '') return NaN
-    // Use Function constructor for safer eval
-    return new Function(`return (${safeExpr})`)() as number
-  } catch {
-    return NaN
-  }
-}
-
-/**
- * Evaluate a DOL expression and return value + type
- */
-function evalExpr(expr: string): { value: number | string; type: string } {
-  const trimmed = expr.trim()
-
-  // Check for function call: funcName(args) or funcName()
-  const funcCallMatch = trimmed.match(/^(\w+)\s*\(\s*(.*?)\s*\)$/)
-  if (funcCallMatch) {
-    const funcName = funcCallMatch[1]
-    const argsStr = funcCallMatch[2]
-    const func = sessionFunctions.get(funcName)
-
-    if (!func) {
-      // Return special marker for undefined function
-      return { value: NaN, type: `__undefined_function__:${funcName}` }
-    }
-
-    // Parse arguments
-    const args: number[] = argsStr
-      ? argsStr.split(',').map(a => evalArithmetic(a.trim()))
-      : []
-
-    // Create local variable map
-    const localVars = new Map<string, number>()
-    func.params.forEach((p, i) => {
-      if (i < args.length) localVars.set(p.name, args[i])
-    })
-
-    // Evaluate function body
-    const result = evalArithmetic(func.body, localVars)
-    return { value: result, type: func.returnType }
-  }
-
-  // Check for numeric literal or arithmetic expression
-  const hasFloat = /\d+\.\d+/.test(trimmed)
-  const result = evalArithmetic(trimmed)
-
-  if (!isNaN(result)) {
-    return {
-      value: result,
-      type: hasFloat ? 'f64' : 'i64'
-    }
-  }
-
-  // Check for boolean
-  if (trimmed === 'true') return { value: 'true', type: 'bool' }
-  if (trimmed === 'false') return { value: 'false', type: 'bool' }
-
-  return { value: trimmed, type: 'unknown' }
-}
-
-/**
- * Mock DOL evaluator for interactive tutorials
- * This will be replaced by actual DOL WASM bindings in the future
- */
-function evaluateDOL(code: string): ExecutionResult {
-  const output: string[] = []
-  const errors: string[] = []
-
-  try {
-    const trimmedCode = code.trim()
-
-    // Single line - might be expression or declaration
-    if (!trimmedCode.includes('\n') || trimmedCode.split('\n').filter(l => l.trim()).length === 1) {
-      const singleLine = trimmedCode.split('\n').find(l => l.trim())?.trim() || ''
-
-      // Skip comments
-      if (singleLine.startsWith('//') || singleLine.startsWith('--')) {
-        return { output: [], errors: [], success: true, timestamp: new Date() }
-      }
-
-      // Check if it's a declaration or expression
-      const isDeclaration = /^(pub\s+)?(sex\s+)?(fun|gen|gene|trait|constraint|system|module|use|docs|exegesis)\b/.test(singleLine)
-
-      if (!isDeclaration) {
-        // Try to evaluate as expression
-        const result = evalExpr(singleLine)
-
-        // Check for undefined function error
-        if (result.type.startsWith('__undefined_function__:')) {
-          const funcName = result.type.split(':')[1]
-          errors.push(`Error: undefined function '${funcName}'`)
-          return { output, errors, success: false, timestamp: new Date() }
-        }
-
-        if (!isNaN(result.value as number) || typeof result.value === 'string' && result.type !== 'unknown') {
-          output.push(`=> ${result.value} : ${result.type}`)
-          return { output, errors, success: true, timestamp: new Date() }
-        }
-      }
-    }
-
-    // Multi-line or declaration parsing
-    const lines = code.split('\n')
-    let inBlock = false
-    let blockType = ''
-    let blockName = ''
-    let braceCount = 0
-    let functionBody = ''
-    let functionDef: Partial<FunctionDef> | null = null
-    let geneDef: Partial<GeneDef> | null = null
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i].trim()
-      const lineNum = i + 1
-
-      // Skip empty lines and comments
-      if (!line || line.startsWith('//') || line.startsWith('--')) {
-        continue
-      }
-
-      // Handle print() statements
-      const printMatch = line.match(/print\s*\(\s*["'](.*)["']\s*\)/)
-      if (printMatch) {
-        output.push(printMatch[1])
-        continue
-      }
-
-      // Handle module declarations
-      const moduleMatch = line.match(/^module\s+([\w.]+)\s*@?\s*([\d.]+)?/)
-      if (moduleMatch) {
-        output.push(`[DOL] Module: ${moduleMatch[1]}${moduleMatch[2] ? ' v' + moduleMatch[2] : ''}`)
-        continue
-      }
-
-      // Handle gen/gene declarations (v0.8 uses "gen")
-      const geneMatch = line.match(/^(?:pub\s+)?(?:gen|gene)\s+([\w.<>]+)\s*\{?/)
-      if (geneMatch) {
-        inBlock = true
-        blockType = 'gene'
-        blockName = geneMatch[1]
-        braceCount = (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length
-        geneDef = { name: blockName, fields: [] }
-        output.push(`Defined gene '${blockName}'`)
-        continue
-      }
-
-      // Handle docs blocks (v0.8)
-      const docsMatch = line.match(/^docs\s*\{?/)
-      if (docsMatch) {
-        inBlock = true
-        blockType = 'docs'
-        braceCount = (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length
-        continue
-      }
-
-      // Handle trait declarations
-      const traitMatch = line.match(/^(?:pub\s+)?trait\s+([\w.]+)\s*\{?/)
-      if (traitMatch) {
-        inBlock = true
-        blockType = 'trait'
-        blockName = traitMatch[1]
-        braceCount = (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length
-        output.push(`Defined trait '${blockName}'`)
-        continue
-      }
-
-      // Handle constraint declarations
-      const constraintMatch = line.match(/^constraint\s+([\w.]+)\s*\{?/)
-      if (constraintMatch) {
-        inBlock = true
-        blockType = 'constraint'
-        blockName = constraintMatch[1]
-        braceCount = (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length
-        output.push(`Adding constraint '${blockName}'`)
-        continue
-      }
-
-      // Handle system declarations
-      const systemMatch = line.match(/^(?:pub\s+)?system\s+([\w.]+)\s*@?([\d.]+)?\s*\{?/)
-      if (systemMatch) {
-        inBlock = true
-        blockType = 'system'
-        blockName = systemMatch[1]
-        braceCount = (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length
-        output.push(`Defined system '${blockName}'${systemMatch[2] ? ' v' + systemMatch[2] : ''}`)
-        continue
-      }
-
-      // Handle function declarations: pub fun name(param: type, ...) -> returnType { body }
-      const funMatch = line.match(/^(?:pub\s+)?(?:sex\s+)?fun\s+(\w+)\s*\(([^)]*)\)\s*(?:->\s*(\w+))?\s*\{?\s*(.*)?\s*\}?$/)
-      if (funMatch) {
-        const funcName = funMatch[1]
-        const paramsStr = funMatch[2]
-        const returnType = funMatch[3] || 'void'
-        let body = funMatch[4] || ''
-
-        // Parse parameters
-        const params: { name: string; type: string }[] = []
-        if (paramsStr.trim()) {
-          paramsStr.split(',').forEach(p => {
-            const paramMatch = p.trim().match(/(\w+)\s*:\s*(\w+)/)
-            if (paramMatch) {
-              params.push({ name: paramMatch[1], type: paramMatch[2] })
-            }
-          })
-        }
-
-        // Check if function body is on same line or multi-line
-        const hasOpenBrace = line.includes('{')
-        const hasCloseBrace = line.includes('}')
-
-        if (hasOpenBrace && hasCloseBrace) {
-          // Single-line function: pub fun square(x: i64) -> i64 { x * x }
-          const bodyMatch = line.match(/\{([^}]*)\}/)
-          body = bodyMatch ? bodyMatch[1].trim() : ''
-
-          sessionFunctions.set(funcName, {
-            name: funcName,
-            params,
-            returnType,
-            body
-          })
-          output.push(`Defined function '${funcName}'`)
-        } else if (hasOpenBrace) {
-          // Multi-line function starts
-          inBlock = true
-          blockType = 'function'
-          blockName = funcName
-          functionDef = { name: funcName, params, returnType, body: '' }
-          functionBody = body
-          braceCount = (line.match(/\{/g) || []).length - (line.match(/\}/g) || []).length
-        } else {
-          // No braces yet - simple definition
-          sessionFunctions.set(funcName, {
-            name: funcName,
-            params,
-            returnType,
-            body
-          })
-          output.push(`Defined function '${funcName}'`)
-        }
-        continue
-      }
-
-      // Inside a block - collect content
-      if (inBlock) {
-        const openBraces = (line.match(/\{/g) || []).length
-        const closeBraces = (line.match(/\}/g) || []).length
-        braceCount += openBraces - closeBraces
-
-        if (blockType === 'function' && functionDef) {
-          // Accumulate function body
-          if (!line.match(/^\s*\}\s*$/)) {
-            functionBody += (functionBody ? ' ' : '') + line.replace(/[{}]/g, '').trim()
-          }
-        }
-
-        if (blockType === 'gene' && geneDef) {
-          // Parse field declarations: has fieldname: type
-          const fieldMatch = line.match(/has\s+(\w+)(?:\s*:\s*(\w+))?/)
-          if (fieldMatch) {
-            geneDef.fields = geneDef.fields || []
-            geneDef.fields.push({
-              name: fieldMatch[1],
-              type: fieldMatch[2] || 'any'
-            })
-          }
-        }
-
-        // Block ends
-        if (braceCount <= 0) {
-          if (blockType === 'function' && functionDef) {
-            sessionFunctions.set(functionDef.name!, {
-              name: functionDef.name!,
-              params: functionDef.params || [],
-              returnType: functionDef.returnType || 'void',
-              body: functionBody.trim()
-            })
-            output.push(`Defined function '${functionDef.name}'`)
-            functionDef = null
-            functionBody = ''
-          }
-
-          if (blockType === 'gene' && geneDef) {
-            sessionGenes.set(geneDef.name!, geneDef as GeneDef)
-            geneDef = null
-          }
-
-          inBlock = false
-          blockType = ''
-          blockName = ''
-          braceCount = 0
-        }
-        continue
-      }
-
-      // Track brace depth for other cases
-      const openBraces = (line.match(/\{/g) || []).length
-      const closeBraces = (line.match(/\}/g) || []).length
-      braceCount += openBraces - closeBraces
-
-      // Detect potential syntax errors
-      if (line.includes(';;')) {
-        errors.push(`Syntax warning at line ${lineNum}: Double semicolon`)
-      }
-    }
-
-    // If we still haven't output anything but processed declarations successfully
-    if (output.length === 0 && errors.length === 0) {
-      output.push('[DOL] Code parsed successfully')
-    }
-
-  } catch (e) {
-    errors.push(`Runtime error: ${e instanceof Error ? e.message : 'Unknown error'}`)
-  }
-
-  return {
-    output,
-    errors,
-    success: errors.length === 0,
-    timestamp: new Date()
   }
 }
 
@@ -528,7 +92,7 @@ const DOL_KEYWORDS = [
   // Other
   'module', 'use', 'impl', 'as', 'state', 'law', 'sex', 'each', 'all', 'no',
   // Built-ins
-  'print', 'typeof', 'len',
+  'typeof', 'len',
   // Literals
   'true', 'false', 'null'
 ]
@@ -546,7 +110,7 @@ const DOL_TYPES = [
 // ============================================================================
 
 export default function DOLRepl({
-  initialCode = '// Write your DOL code here\ngen example.hello {\n  message has content\n}\n\ndocs {\n  A simple example gen.\n}\n\nprint("Hello, DOL!")',
+  cell,
   expectedOutput,
   readOnly = false,
   title,
@@ -555,6 +119,7 @@ export default function DOLRepl({
   onExecute,
   showHistory = true
 }: DOLReplProps) {
+  const { source: initialCode, prelude } = cell
   const [code, setCode] = useState(initialCode)
   const [result, setResult] = useState<ExecutionResult | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
@@ -646,26 +211,23 @@ export default function DOLRepl({
   }, [])
 
   // Execute code
-  const runCode = useCallback(() => {
+  const runCode = useCallback(async () => {
     if (readOnly) return
 
     setIsRunning(true)
+    const { output, errors } = describe(await run(code, prelude))
+    const executionResult: ExecutionResult = { output, errors, success: errors.length === 0, timestamp: new Date() }
+    setResult(executionResult)
 
-    // Small delay to show running state
-    setTimeout(() => {
-      const executionResult = evaluateDOL(code)
-      setResult(executionResult)
+    // Add to history
+    setHistory(prev => [
+      { code, result: executionResult, timestamp: new Date() },
+      ...prev.slice(0, 9) // Keep last 10 entries
+    ])
 
-      // Add to history
-      setHistory(prev => [
-        { code, result: executionResult, timestamp: new Date() },
-        ...prev.slice(0, 9) // Keep last 10 entries
-      ])
-
-      onExecute?.(executionResult)
-      setIsRunning(false)
-    }, 100)
-  }, [code, readOnly, onExecute])
+    onExecute?.(executionResult)
+    setIsRunning(false)
+  }, [code, prelude, readOnly, onExecute])
 
   // Reset code to initial
   const resetCode = useCallback(() => {
@@ -697,7 +259,7 @@ export default function DOLRepl({
     // Cmd/Ctrl + Enter to run
     if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') {
       e.preventDefault()
-      runCode()
+      if (!isRunning) runCode()
     }
 
     // Tab handling for indentation
@@ -715,7 +277,7 @@ export default function DOLRepl({
         target.selectionStart = target.selectionEnd = start + 2
       }, 0)
     }
-  }, [code, readOnly, runCode])
+  }, [code, isRunning, readOnly, runCode])
 
   return (
     <div className="dol-repl">
@@ -820,9 +382,17 @@ export default function DOLRepl({
             autoCorrect="off"
             autoCapitalize="off"
             placeholder="// Write your DOL code here..."
+            aria-label={title ? `DOL code: ${title}` : 'DOL code'}
           />
         </div>
       </div>
+
+      {prelude && (
+        <div className="dol-repl-footer">
+          <span>Included from earlier:</span>
+          <code className="dol-repl-history-code" style={{ whiteSpace: 'pre-wrap' }}>{prelude}</code>
+        </div>
+      )}
 
       {/* History Panel */}
       {showHistoryPanel && history.length > 0 && (
@@ -857,7 +427,7 @@ export default function DOLRepl({
 
       {/* Output Panel */}
       {result && (
-        <div className="dol-repl-output">
+        <div className="dol-repl-output" role="status">
           {/* Output */}
           {result.output.length > 0 && (
             <div className="dol-repl-output-section">
@@ -916,7 +486,7 @@ export default function DOLRepl({
           <kbd>Cmd</kbd> + <kbd>Enter</kbd> to run
           <span className="dol-repl-footer-divider">|</span>
           <span className="dol-repl-footer-note">
-            Mock evaluator - WASM integration coming soon
+            DOL {DOL_VERSION} compiler, running in your browser
           </span>
         </div>
       )}

@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock, ArrowRight, ArrowLeft, CheckCircle, Lightbulb } from "lucide-react";
 import DOLRepl from "../../../components/DOLRepl";
+import { cells } from "../../../content/samples/cells";
 
 export default function ReplExpressions() {
     return (
@@ -79,7 +80,7 @@ export default function ReplExpressions() {
                         <DOLRepl
                             title="Integer Literals"
                             description="Try different integer values"
-                            initialCode="42"
+                            cell={cells.integer}
                             height="80px"
                         />
 
@@ -104,7 +105,7 @@ export default function ReplExpressions() {
                         <DOLRepl
                             title="Float Literals"
                             description="Numbers with decimals become f64"
-                            initialCode="3.14159"
+                            cell={cells.float}
                             height="80px"
                         />
 
@@ -171,7 +172,7 @@ export default function ReplExpressions() {
                         <DOLRepl
                             title="Try Arithmetic"
                             description="Experiment with different operations"
-                            initialCode="10 + 20 * 2"
+                            cell={cells.arithmetic}
                             height="80px"
                         />
 
@@ -194,13 +195,13 @@ export default function ReplExpressions() {
                             <DOLRepl
                                 title="Default Precedence"
                                 description="Multiplication first"
-                                initialCode="10 + 20 * 2"
+                                cell={cells.precedence}
                                 height="80px"
                             />
                             <DOLRepl
                                 title="With Parentheses"
                                 description="Addition first"
-                                initialCode="(10 + 20) * 2"
+                                cell={cells.parentheses}
                                 height="80px"
                             />
                         </div>
@@ -236,7 +237,7 @@ export default function ReplExpressions() {
                         <DOLRepl
                             title="Float Arithmetic"
                             description="Operations on floating-point numbers"
-                            initialCode="1.5 + 2.5"
+                            cell={cells.floatArithmetic}
                             height="80px"
                         />
 
@@ -264,7 +265,7 @@ export default function ReplExpressions() {
                         <DOLRepl
                             title="Your Solution"
                             description="Calculate: π × 5²"
-                            initialCode="// Replace this with your calculation"
+                            cell={cells.calculate}
                             height="80px"
                         />
                         <details className="mt-4">
