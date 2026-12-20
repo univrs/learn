@@ -16,6 +16,8 @@ test('float expression', () => ran('1.5 + 2.5', '4.0', 'f64'));
 test('comparison', () => ran('3 > 2', 'true', 'bool'));
 test('text, with non-ASCII characters', () => ran('"héllo"', 'héllo', 'string'));
 test('expression followed by a comment', () => ran('1 + 1 // two', '2', 'i64'));
+test('declarations, then a call underneath', () =>
+  ran('pub fun double(x: i64) -> i64 { x * 2 }\n\n// use it\ndouble(21)', '42', 'i64'));
 test('prelude functions are callable', () =>
   ran('square(7)', '49', 'i64', 'pub fun square(x: i64) -> i64 { x * x }'));
 test('main() that returns nothing', () => ran('fun main() { let x = 1 }', null, null));

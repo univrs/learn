@@ -37,12 +37,16 @@ export async function runDol(dol: DolCompiler, source: string, prelude = ''): Pr
   const original = failed('parse', first?.message ?? 'The compiler gave no reason.', first?.line ?? null)
   if (!first?.message.startsWith('invalid declaration type')) return original
 
-  // Not a declaration: try it as the body of main(). The compiler doesn't
-  // infer main's type, so use the first type that gives a valid module.
-  const types = source.trim().startsWith('"') ? ['string'] : ['i64', 'f64', 'bool']
+  // From the line the compiler stopped at, try the rest as the body of main().
+  // Lines keep their numbers. The compiler doesn't infer main's type, so use
+  // the first type that gives a valid module.
+  const lines = source.split('\n')
+  const before = lines.slice(0, first.line - 1).map((l) => `${l}\n`).join('')
+  const body = lines.slice(first.line - 1).join('\n')
+  const types = body.trim().startsWith('"') ? ['string'] : ['i64', 'f64', 'bool']
   let result = original
   for (const type of types) {
-    const program = `fun main() -> ${type} { ${source}\n}\n${prelude}`
+    const program = `${before}fun main() -> ${type} { ${body}\n}\n${prelude}`
     const wrapped = dol.compile_dol(program)
     if (!wrapped.success) return original
     result = await execute(dol, program, wrapped.ast)

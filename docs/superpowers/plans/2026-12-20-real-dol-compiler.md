@@ -37,9 +37,9 @@
 
 **Produces:** `src/vendor/vudo/{dol_wasm.js,dol_wasm.d.ts,dol_wasm_bg.wasm,build-info.json,vudo-host.ts,lock.json}`. `lock.json` is `{ repo, commit, files: { [name]: sha256 } }`.
 
-- [ ] Test: every file matches its checksum in `lock.json`; `dol_version()` equals `build-info.json`'s `dol_version`. Run `node --test tests/dol-compiler.test.mjs`; it fails because the files are missing.
-- [ ] Script: `--from <checkout> --commit <ref>` reads the files with `git show`, never from the working tree; `--check` verifies the lock. Add npm scripts `dol:sync`, `dol:check` and `test:unit`.
-- [ ] Run the sync at vudo.univrs.io `origin/main`. The test passes. Commit.
+- [x] Test: every file matches its checksum in `lock.json`; `dol_version()` equals `build-info.json`'s `dol_version`. Run `node --test tests/dol-compiler.test.mjs`; it fails because the files are missing.
+- [x] Script: `--from <checkout> --commit <ref>` reads the files with `git show`, never from the working tree; `--check` verifies the lock. Add npm scripts `dol:sync`, `dol:check` and `test:unit`.
+- [x] Run the sync at vudo.univrs.io `origin/main`. The test passes. Commit.
 
 ### Task 2: `runDol`
 
@@ -60,8 +60,8 @@ export async function runDol(dol: DolCompiler, source: string, prelude?: string)
 - A module that fails validation is a `compile` error, even though the compiler reported success.
 - Returned text is a pointer to a little-endian u32 length and then UTF-8 bytes.
 
-- [ ] Tests, with exact results: `fun main() -> i64 { 6 * 7 }` gives `42`; `10 + 20 * 2` gives `50`; `1.5 + 2.5` gives `4.0` as `f64`; `3 > 2` gives `true`; `"héllo"` gives `héllo`; `square(7)` with a prelude gives `49`; a gen gives `checked` with `gen Point`; `1 / 0` gives a `run` error; an empty or comment-only source gives `empty`; `return` in both branches gives a `compile` error; a missing `}` gives a `parse` error with its line.
-- [ ] See them fail, implement, see them pass, commit.
+- [x] Tests, with exact results: `fun main() -> i64 { 6 * 7 }` gives `42`; `10 + 20 * 2` gives `50`; `1.5 + 2.5` gives `4.0` as `f64`; `3 > 2` gives `true`; `"héllo"` gives `héllo`; `square(7)` with a prelude gives `49`; a gen gives `checked` with `gen Point`; `1 / 0` gives a `run` error; an empty or comment-only source gives `empty`; `return` in both branches gives a `compile` error; a missing `}` gives a `parse` error with its line.
+- [x] See them fail, implement, see them pass, commit.
 
 ### Task 3: Run it in the browser
 
@@ -80,13 +80,13 @@ export interface Cell { source: string; prelude?: string; expect: string | 'chec
 - `DOLRepl` gains `prelude?: string`. Everything from `evaluateDOL` up, including the pre-loaded functions, is deleted.
 - Cells that call a function defined in an earlier cell get it through `prelude`, and show it.
 
-- [ ] Cell test: every cell gives its `expect` through `runDol`. No page under `src/pages/dol/{Playground.tsx,repl}` passes inline code to `DOLRepl`. No file in `src` contains "Mock evaluator".
-- [ ] Browser tests: Run shows the value; no `.wasm` request before the first Run; a blocked `.wasm` shows the message and keeps the code; an endless loop stops and the next Run works.
-- [ ] See them fail, implement, see them pass, commit.
+- [x] Cell test: every cell gives its `expect` through `runDol`. No page under `src/pages/dol/{Playground.tsx,repl}` passes inline code to `DOLRepl`. No file in `src` contains "Mock evaluator".
+- [x] Browser tests: Run shows the value; no `.wasm` request before the first Run; a blocked `.wasm` shows the message and keeps the code; an endless loop stops and the next Run works.
+- [x] See them fail, implement, see them pass, commit.
 
 ### Task 4: Pull request checks
 
 **Files:** Create `.github/workflows/check.yml`.
 
-- [ ] On `pull_request` and on pushes to `main`: Node 22, `npm ci`, `npm run build`, `npm run test:unit`, then the playground browser tests against `vite preview`.
+- [x] On `pull_request` and on pushes to `main`: Node 22, `npm ci`, `npm run build`, `npm run test:unit`, then the playground browser tests against `vite preview`.
 - [ ] Open the pull request. All checks green, then merge, and check the live playground.

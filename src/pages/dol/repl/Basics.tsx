@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock, ArrowRight, ArrowLeft, CheckCircle } from "lucide-react";
 import DOLRepl from "../../../components/DOLRepl";
+import { cells } from "../../../content/samples/cells";
 
 export default function ReplBasics() {
     return (
@@ -237,7 +238,7 @@ fn main() {
                         <DOLRepl
                             title="Try It: Your First REPL Command"
                             description="Click 'Run' to evaluate this simple expression"
-                            initialCode="42"
+                            cell={cells.first}
                             height="100px"
                         />
                     </div>
@@ -267,12 +268,12 @@ fn main() {
                                 {
                                     type: "Defined",
                                     desc: "Confirms a function or gene was defined",
-                                    example: 'pub fun square(x: i64) ... → Defined function \'square\'',
+                                    example: "pub fun square(x: i64) ... → Checked: fun square",
                                 },
                                 {
                                     type: "Empty",
                                     desc: "For comments or empty input",
-                                    example: "// comment → (no output)",
+                                    example: "// comment → Nothing to run yet",
                                 },
                             ].map((item) => (
                                 <div

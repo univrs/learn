@@ -163,6 +163,7 @@
 .dol-repl-btn-primary:hover {
   transform: translateY(-1px);
   background: var(--nx-ink);
+  color: var(--nx-ground);
 }
 
 /* ═══════════════════════════════════════════════════════════════

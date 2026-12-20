@@ -2,103 +2,8 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Terminal, ChevronRight, Lightbulb, Zap, Code2 } from "lucide-react";
 import DOLRepl from "../../components/DOLRepl";
-
-// Example code snippets for the playground - GROUNDED in real DOL syntax
-const examples = {
-    hello: {
-        title: "Hello DOL",
-        description: "Your first DOL gen definition",
-        code: `// Welcome to DOL!
-// Genes are the fundamental building blocks
-
-gen hello.world {
-  message has content
-  message has sender
-  message has timestamp
-}
-
-docs {
-  The hello.world gen defines a simple message
-  with content, sender, and timestamp properties.
-}
-
-fun main() {
-  print("Hello from DOL!")
-  print("Genes define what things should be.")
-}`,
-        expectedOutput: "Hello from DOL!",
-    },
-    gene: {
-        title: "Defining Genes",
-        description: "Create typed gen specifications",
-        code: `// Define a User gen with typed properties
-module example.user @ 0.1.0
-
-pub gen User {
-  has id: u64
-  has name: string
-  has email: string
-  has created_at: i64
-}
-
-docs {
-  User gen with typed fields.
-  Each property has a type from DOL's type system.
-}
-
-fun main() {
-  print("User gen defined successfully")
-}`,
-    },
-    constraints: {
-        title: "Adding Rules",
-        description: "Declare invariants with rules",
-        code: `// Rules declare invariants (rule replaces the deprecated constraint keyword)
-gen product.exists {
-  product has id
-  product has name
-  product has price
-}
-
-rule product.valid {
-  price never negative
-  name never empty
-}
-
-docs {
-  Products must have positive prices
-  and non-empty names.
-}
-
-fun main() {
-  print("Product rule declared")
-}`,
-    },
-    functions: {
-        title: "Functions",
-        description: "Add behavior with functions",
-        code: `// Functions use the fun keyword
-pub gen Counter {
-  has value: i64
-  has max: i64
-
-  fun increment() -> Counter {
-    return Counter {
-      value: this.value + 1,
-      max: this.max
-    }
-  }
-
-  fun is_at_max() -> bool {
-    return this.value >= this.max
-  }
-}
-
-fun main() {
-  print("Counter with methods defined")
-}`,
-    },
-};
+import { cells } from "../../content/samples/cells";
+import { DOL_VERSION } from "../../lib/dol/version";
 
 export default function DOLPlayground() {
     return (
@@ -156,7 +61,7 @@ export default function DOLPlayground() {
                         }}
                     >
                         <Zap className="w-4 h-4" />
-                        <span>Mock evaluator - WASM integration coming soon</span>
+                        <span>DOL {DOL_VERSION} compiler, running in your browser</span>
                     </div>
                 </div>
             </section>
@@ -167,7 +72,7 @@ export default function DOLPlayground() {
                     <DOLRepl
                         title="Interactive Playground"
                         description="Write DOL code below and click Run or press Cmd+Enter to execute."
-                        initialCode={examples.hello.code}
+                        cell={cells.hello}
                         height="350px"
                         showHistory={true}
                     />
@@ -204,10 +109,10 @@ export default function DOLPlayground() {
                         {/* Hello World Example */}
                         <div>
                             <DOLRepl
-                                title={examples.hello.title}
-                                description={examples.hello.description}
-                                initialCode={examples.hello.code}
-                                expectedOutput={examples.hello.expectedOutput}
+                                title="Hello DOL"
+                                description="A gen, and a main() that returns text"
+                                cell={cells.hello}
+                                expectedOutput="Hello from DOL!"
                                 height="320px"
                             />
                         </div>
@@ -215,9 +120,9 @@ export default function DOLPlayground() {
                         {/* Gene Example */}
                         <div>
                             <DOLRepl
-                                title={examples.gene.title}
-                                description={examples.gene.description}
-                                initialCode={examples.gene.code}
+                                title="Defining Genes"
+                                description="Create a typed gen, then read one of its fields"
+                                cell={cells.user}
                                 height="300px"
                             />
                         </div>
@@ -225,9 +130,9 @@ export default function DOLPlayground() {
                         {/* Constraints Example */}
                         <div>
                             <DOLRepl
-                                title={examples.constraints.title}
-                                description={examples.constraints.description}
-                                initialCode={examples.constraints.code}
+                                title="Adding Rules"
+                                description="Declare invariants with rules. A rule is checked, not run"
+                                cell={cells.rule}
                                 height="320px"
                             />
                         </div>
@@ -235,9 +140,9 @@ export default function DOLPlayground() {
                         {/* Functions Example */}
                         <div>
                             <DOLRepl
-                                title={examples.functions.title}
-                                description={examples.functions.description}
-                                initialCode={examples.functions.code}
+                                title="Functions"
+                                description="Add behavior with functions"
+                                cell={cells.counter}
                                 height="340px"
                             />
                         </div>
@@ -273,56 +178,7 @@ export default function DOLPlayground() {
                         title="Reference: Complete System Pattern"
                         description="A complete system specification following DOL best practices (read-only)"
                         readOnly={true}
-                        initialCode={`// Complete System Pattern
-// Demonstrates genes, traits, rules, and systems
-
-module order.system @ 1.0.0
-
-// Core gen definition
-pub gen Order {
-  has id: u64
-  has customer_id: u64
-  has items: Vec<OrderItem>
-  has status: OrderStatus
-  has created_at: i64
-  has total_amount: f64
-}
-
-// Enum-style gen for status
-pub gen OrderStatus {
-  type: enum {
-    Pending,
-    Confirmed,
-    Shipped,
-    Delivered,
-    Cancelled
-  }
-}
-
-// Trait for orderable items
-trait order.valid {
-  uses order.exists
-  order has items
-  items never empty
-  total never negative
-}
-
-// System composition
-system order.service @1.0.0 {
-  requires order.valid >= 0.0.1
-
-  uses Order
-  service has persistence.strategy
-}
-
-docs {
-  Order system with status tracking,
-  validation rules, and service composition.
-}
-
-fun main() {
-  print("OrderSystem ready")
-}`}
+                        cell={cells.orderSystem}
                         height="500px"
                         showHistory={false}
                     />
@@ -361,13 +217,13 @@ fun main() {
                                 className="text-lg font-mono mb-2"
                                 style={{ color: "var(--glow-cyan)" }}
                             >
-                                print("message")
+                                fun main()
                             </div>
                             <p
                                 className="text-sm"
                                 style={{ color: "var(--text-secondary)" }}
                             >
-                                Print messages to see output in the console
+                                Return a value from main() to see it, or type a bare expression like 6 * 7
                             </p>
                         </div>
                         <div className="card">
