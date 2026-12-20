@@ -17,20 +17,7 @@ As your DOL specifications grow, you need to organize them into modules. Modules
 
 Every DOL file can declare its module with a version. `mod` is the preferred short form of `module` (both are accepted):
 
-```dol
-mod dol.token @ 0.4.0
-
-docs {
-  Token span tracks the location of tokens in source code.
-}
-
-/// Source location information
-pub gen Span {
-  has start: u32
-  has end: u32
-  has file_id: u32
-}
-```
+<Dol src="modules-imports/module" />
 
 The module declaration includes:
 - `mod` - keyword (also accepts `module` for compatibility)
@@ -40,42 +27,16 @@ The module declaration includes:
 
 ## Import Syntax
 
-Use the `use` statement to import from other modules:
+Use the `use` statement to import from other modules.
 
-```dol
-mod dol.ast @ 0.4.0
+> **Imports aren't followed yet.** DOL 0.8.3 reads `use` lines and then ignores them, even when the module doesn't exist. Programs made of several files are planned for DOL 0.8.5.
 
-use dol.token.{ Span }
-use dol.types.{ TypeExpr, TypeParam }
 
-pub gen GeneDecl {
-  has name: string
-  has type_params: Vec<TypeParam>
-  has fields: Vec<Field>
-  has span: Span
-
-  docs {
-    A gen declaration with type parameters and fields.
-    Imports Span from dol.token module.
-  }
-}
-```
+<Dol src="modules-imports/use" />
 
 ### Import Patterns
 
-```dol
-// Import single item
-use dol.token.{ Span }
-
-// Import multiple items
-use dol.types.{ TypeExpr, TypeParam, Field }
-
-// Import with alias
-use dol.token.{ Span as SourceSpan }
-
-// Import all public items
-use dol.ast.{ * }
-```
+<Dol src="modules-imports/import-patterns" />
 
 ## Public vs Private
 
@@ -83,89 +44,21 @@ Items are private by default. Use `pub` to make them public:
 
 > **Note (v0.8.2):** `pub` is accepted by the parser but not yet enforced — the AST currently records every item as private, so visibility is a documentation convention for now.
 
-```dol
-mod user.account @ 1.0.0
-
-// Public - accessible from other modules
-pub gen User {
-  has id: u64
-  has name: string
-  has email: string
-  has password_hash: string  // Private field within public gene
-
-  docs {
-    A user account in the system.
-  }
-}
-
-// Private - only accessible within this module
-gen InternalCache {
-  has entries: Map<u64, User>
-
-  docs {
-    Internal caching mechanism, not exposed.
-  }
-}
-
-// Public function
-pub fun create_user(name: string, email: string) -> User {
-  // implementation
-}
-
-// Private function
-fun hash_password(password: string) -> string {
-  // internal implementation
-}
-```
+<Dol src="modules-imports/public-private" />
 
 ## Systems and Dependencies
 
 Systems declare external dependencies with `requires`:
 
-```dol
-system greeting.service @0.1.0 {
-  requires entity.greetable >= 0.0.1
-  requires greeting.protocol >= 0.0.1
-
-  uses hello.world
-
-  service has greeting.templates
-  service has message.history
-}
-
-docs {
-  The greeting service orchestrates salutations across the Univrs platform.
-  It depends on the greetable trait (any entity that can receive greetings)
-  and the greeting protocol (standard formats and delivery mechanisms).
-  The service uses the hello.world gen for basic message structure.
-
-  Templates provide customizable greeting formats. History maintains
-  an audit trail of all greetings sent, enabling replay and analysis.
-}
-```
+<Dol src="modules-imports/system" />
 
 ### Dependency Constraints
 
-```dol
-system mycelium.network @0.2.0 {
-  // Exact version
-  requires transport.protocol = 0.1.0
-
-  // Minimum version
-  requires nutrient.model >= 0.0.1
-
-  uses MyceliumNode
-  uses HyphalSegment
-}
-
-docs {
-  Mycelium network with versioned dependencies.
-}
-```
+<Dol src="modules-imports/dependencies" />
 
 ## Module Organization
 
-A typical DOL project structure:
+A typical DOL project structure, for when imports work:
 
 ```
 my-project/
@@ -187,57 +80,17 @@ my-project/
 
 ### lib.dol (Entry Point)
 
-```dol
-mod myproject @ 1.0.0
-
-// Re-export public API
-pub use myproject.types.{ User, Config, Error }
-pub use myproject.traits.{ Lifecycle, Observable }
-pub use myproject.systems.{ NetworkSystem }
-
-docs {
-  My Project library - a DOL specification for [purpose].
-  This mod re-exports the public API.
-}
-```
+<Dol src="modules-imports/lib" />
 
 ### types/mod.dol
 
-```dol
-mod myproject.types @ 1.0.0
-
-pub use myproject.types.core.{ User, Config }
-pub use myproject.types.errors.{ Error, ValidationError }
-
-docs {
-  Type definitions for myproject.
-}
-```
+<Dol src="modules-imports/types-mod" />
 
 ## Evolution and Versioning
 
 DOL tracks how specifications change over time:
 
-```dol
-evo container.lifecycle @ 0.0.2 > 0.0.1 {
-  // Added new state
-  adds container is pausing
-
-  // Deprecated property
-  deprecates container has status
-
-  // Removed property
-  removes legacy_timeout
-
-  because "Pausing enables graceful suspension."
-}
-
-docs {
-  Evolution from v0.0.1 to v0.0.2 of the container lifecycle.
-  Added pausing state for graceful pause support.
-  Deprecated status and removed the legacy timeout.
-}
-```
+<Dol src="modules-imports/evolution" />
 
 ### Evolution Commands
 
@@ -261,29 +114,7 @@ DOL's syntax has several visibility levels. In v0.8.2 these modifiers are parsed
 | `pub(crate)` | Public within package |
 | `pub(super)` | Public to parent module |
 
-```dol
-mod myproject.internal @ 1.0.0
-
-// Private - only this mod
-gen PrivateHelper {
-  has data: string
-}
-
-// Public to parent module only
-pub(super) gen ParentVisible {
-  has value: i64
-}
-
-// Public within package
-pub(crate) gen PackageVisible {
-  has config: Config
-}
-
-// Fully public
-pub gen PublicAPI {
-  has result: Result<Data, Error>
-}
-```
+<Dol src="modules-imports/visibility" />
 
 ## Best Practices
 
@@ -295,26 +126,7 @@ Avoid: catch-all modules such as `myproject.misc` — too vague.
 
 ### 2. Minimize Public API
 
-```dol
-mod myproject.auth @ 1.0.0
-
-// Only expose what users need
-pub gen Session {
-  has token: string
-  has expires_at: u64
-}
-
-pub fun authenticate(credentials: Credentials) -> Result<Session, AuthError>
-
-// Keep implementation private
-gen TokenCache {
-  has entries: Map<string, Session>
-}
-
-fun validate_token(token: string) -> bool {
-  // internal logic
-}
-```
+<Dol src="modules-imports/minimal-api" />
 
 ### 3. Version Meaningfully
 
@@ -340,65 +152,15 @@ Create a module structure for a blog system:
 
 `blog/lib.dol`:
 
-```dol
-mod blog @ 1.0.0
-
-use blog.types.{ Post, Author, Comment }
-use blog.traits.{ Publishable, Commentable }
-
-docs {
-  Blog system module. Re-exports public API.
-}
-```
+<Dol src="modules-imports/blog-lib" />
 
 `blog/types.dol`:
 
-```dol
-mod blog.types @ 1.0.0
-
-pub gen Post {
-  has id: u64
-  has title: string
-  has content: string
-  has author_id: u64
-  has published_at: Option<u64>
-  has tags: Vec<string>
-
-  docs {
-    A blog post with optional publication date.
-  }
-}
-
-pub gen Author {
-  // Add fields: id, name, email, bio
-}
-
-pub gen Comment {
-  // Add fields: id, post_id, author_id, content, created_at
-}
-```
+<Dol src="modules-imports/blog-types" />
 
 `blog/traits.dol`:
 
-```dol
-mod blog.traits @ 1.0.0
-
-use blog.types.{ Post }
-
-pub trait Publishable {
-  uses Post
-
-  post is draft
-  post is published
-  post is archived
-
-  // Add transitions and constraints
-}
-
-docs {
-  // Your explanation
-}
-```
+<Dol src="modules-imports/blog-traits" />
 
 ## Congratulations!
 

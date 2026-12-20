@@ -23,26 +23,9 @@ Think of DOL as a way to write a "contract" that describes your system's structu
 
 The fundamental building block in DOL is the **gene**. A gen declares an entity and its properties.
 
-Here is the simplest possible DOL specification:
+Here is the simplest possible DOL specification. Press Run to check it, and change it as you like:
 
-```dol
-gen hello.world {
-  message has content
-  message has sender
-  message has timestamp
-}
-
-docs {
-  The hello.world gen is the simplest possible DOL example. It defines
-  a message entity with three essential properties: content (what the
-  message says), sender (who sent it), and timestamp (when it was sent).
-
-  This demonstrates the basic pattern:
-  - gen <domain>.<name> declares a new gene
-  - <entity> has <property> declares properties
-  - docs explains the intent and usage
-}
-```
+<Dol src="hello-dol/hello" />
 
 Let's break down what we just wrote.
 
@@ -50,11 +33,7 @@ Let's break down what we just wrote.
 
 ### The Gene Declaration
 
-```dol
-gen hello.world {
-  // properties go here
-}
-```
+<Dol src="hello-dol/skeleton" />
 
 - `gen` is the keyword that starts a gene declaration (the older `gene` keyword still parses but is deprecated)
 - `hello.world` is a **qualified identifier** - names in DOL use dot notation to create namespaces
@@ -62,13 +41,7 @@ gen hello.world {
 
 ### The `has` Predicate
 
-```dol
-gen hello.world {
-  message has content
-  message has sender
-  message has timestamp
-}
-```
+<Dol src="hello-dol/has" />
 
 The `has` predicate declares that an entity possesses a property:
 - `message` is the entity we are describing
@@ -79,11 +52,7 @@ This says: "A message has content, a message has sender, a message has timestamp
 
 ### The `docs` Block (Exegesis)
 
-```dol
-docs {
-  Description of the gen goes here...
-}
-```
+<Dol src="hello-dol/docs" />
 
 Every declaration should include a `docs` block (the exegesis; the older `exegesis` keyword is deprecated) that explains:
 - What the declaration represents
@@ -96,37 +65,7 @@ Exegesis is not just documentation - it's a first-class part of the specificatio
 
 Here's a more complete example from the DOL codebase:
 
-```dol
-gen container.exists {
-  container has identity
-  container has status
-  container has boundaries
-  container has resources
-  container has image
-}
-
-docs {
-  The container gen defines the essential properties of a container in
-  the Univrs platform. A container is an isolated execution environment
-  that encapsulates a workload.
-
-  Identity: Every container has a unique cryptographic identity derived
-  from an Ed25519 keypair. This identity is immutable for the container's
-  lifetime and serves as the basis for all authentication.
-
-  State: Containers exist in discrete states (created, running, paused,
-  stopped, archived). State transitions are atomic and authenticated.
-
-  Boundaries: Resource isolation is enforced through Linux namespaces and
-  cgroups. A container cannot escape its boundaries.
-
-  Resources: CPU, memory, network, and storage allocations are declared
-  and enforced. Resource limits are constraints, not suggestions.
-
-  Image: The container's filesystem derives from an OCI-compliant image.
-  The image is immutable; runtime changes use copy-on-write layers.
-}
-```
+<Dol src="hello-dol/container" />
 
 Notice how the exegesis provides rich context about what each property means and why it matters.
 
@@ -134,15 +73,7 @@ Notice how the exegesis provides rich context about what each property means and
 
 DOL supports line comments only, written with `//` or `--` (block comments `/* */` are not supported):
 
-```dol
-// Single-line comment
--- Also a single-line comment
-
-/// Lines starting with /// are ordinary line comments too
-gen comment.example {
-  example has comments
-}
-```
+<Dol src="hello-dol/comments" />
 
 Comments are for code authors. Exegesis is for specification consumers.
 
@@ -161,26 +92,11 @@ dol-parse example.dol
 dol-check example.dol
 ```
 
-> **Note (v0.8.2):** `dol-parse` and `dol-check` currently only process the **first declaration** in a file; anything after it is ignored. Keep one declaration (plus its `docs` block) per file when using the CLI.
-
 ## The `is` Predicate
 
 Besides `has`, DOL uses the `is` predicate to declare states or traits:
 
-```dol
-gen identity.cryptographic {
-  identity has keypair
-  identity has algorithm
-
-  identity is immutable
-  identity is verifiable
-}
-
-docs {
-  A cryptographic identity is an entity that cannot change (immutable)
-  and can be verified through cryptographic proofs (verifiable).
-}
-```
+<Dol src="hello-dol/identity" />
 
 The `is` predicate says something **about the nature** of an entity, while `has` says what properties it possesses.
 
@@ -203,15 +119,7 @@ Try writing a gen that describes a "user account" with these properties:
 
 Remember to include a `docs` block explaining what a user account represents!
 
-```dol
-gen account.user {
-  // Your declarations here...
-}
-
-docs {
-  // Your explanation here...
-}
-```
+<Dol src="hello-dol/practice" />
 
 ## Next Steps
 

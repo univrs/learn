@@ -1,0 +1,11 @@
+// lesson: checks
+pub gen GeneDecl {
+  has name: string
+  has is_pub: bool = false
+  has type_params: Vec<TypeParam> = []
+  has fields: Vec<Field>
+  has methods: Vec<FunctionDecl>
+  has constraints: Vec<ConstraintDecl>
+  has exegesis: Option<string>
+  has span: Span
+}

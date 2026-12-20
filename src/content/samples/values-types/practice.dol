@@ -1,0 +1,10 @@
+// lesson: checks
+module blog @ 1.0.0
+
+pub gen BlogPost {
+  // Your typed fields here...
+}
+
+docs {
+  // Your explanation here...
+}

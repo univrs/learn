@@ -1,0 +1,7 @@
+// lesson: planned
+fun main() -> i64 {
+  var scores: Map<string, i64> = Map.new()
+  scores.insert("Alice", 100)
+  scores.insert("Bob", 85)
+  scores.len()
+}

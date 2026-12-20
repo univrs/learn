@@ -1,0 +1,18 @@
+// lesson: checks
+mod blog.traits @ 1.0.0
+
+use blog.types.{ Post }
+
+pub trait Publishable {
+  uses Post
+
+  post is draft
+  post is published
+  post is archived
+
+  // Add transitions and constraints
+}
+
+docs {
+  // Your explanation
+}

@@ -1,0 +1,10 @@
+// lesson: runs = 40
+fun main() -> i64 {
+  val items = [10, 20, 30]
+
+  // Access by index
+  val first = items[0]                // 10
+  val last = items[items.len() - 1]   // 30
+
+  first + last
+}

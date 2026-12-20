@@ -1,0 +1,11 @@
+// lesson: checks
+pub gen Container {
+  has tags: Vec<string>
+  has metadata: Map<string, string>
+  has resources: Option<ResourceSpec>
+}
+
+docs {
+  Containers can have multiple tags, key-value metadata,
+  and an optional resource specification.
+}

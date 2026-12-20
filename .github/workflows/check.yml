@@ -26,15 +26,15 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Unit tests, including every DOL sample on the playground and REPL pages
+      - name: Unit tests, including every DOL sample on the playground, REPL and lesson pages
         run: npm run test:unit
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Playground in a browser
+      - name: Playground and lessons in a browser
         env:
           BASE_URL: http://localhost:4173
         run: |
           npx vite preview --port 4173 --strictPort &
-          npx playwright test tests/e2e/playground.spec.ts --reporter=list
+          npx playwright test tests/e2e/playground.spec.ts tests/e2e/lessons.spec.ts --reporter=list

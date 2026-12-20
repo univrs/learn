@@ -1,0 +1,10 @@
+// lesson: runs = 0
+// Give the sum of all values greater than 10. It should be 37.
+fun main() -> i64 {
+  val values = [4, 12, 7, 25]
+  var total = 0
+  for v in values {
+    // Your code here
+  }
+  return total
+}

@@ -1,0 +1,8 @@
+// lesson: checks
+gen hello.world {
+  message has content
+}
+
+docs {
+  Description of the gen goes here...
+}

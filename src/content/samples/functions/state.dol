@@ -1,0 +1,13 @@
+// lesson: runs = 2
+// Committed state lives in `sex var`, and only `sex` functions may change it
+sex var TICK: i64 = 0
+
+sex fun step() {
+  TICK = TICK + 1
+}
+
+sex fun main() -> i64 {
+  step()
+  step()
+  TICK
+}

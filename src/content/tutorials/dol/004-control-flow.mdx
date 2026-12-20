@@ -17,117 +17,51 @@ DOL provides familiar control flow constructs with some powerful additions like 
 
 Unlike many languages, `if` in DOL is an **expression** that returns a value:
 
-```dol
-pub fun max(a: i64, b: i64) -> i64 {
-  if a > b {
-    a
-  } else {
-    b
-  }
-}
+<Dol src="control-flow/max" />
 
-pub fun describe_number(n: i64) -> string {
-  if n < 0 {
-    "negative"
-  } else if n == 0 {
-    "zero"
-  } else {
-    "positive"
-  }
-}
-```
+Returning text from an `if` needs the next release:
+
+<Dol src="control-flow/describe" />
 
 Since `if` returns a value, you can assign it directly:
 
-```dol
-val status = if is_active { "active" } else { "inactive" }
-```
+<Dol src="control-flow/if-value" />
 
 ## Match Expressions
 
-Pattern matching is one of DOL's most powerful features:
+`match` picks a result by comparing a value with each pattern in turn:
 
-```dol
-pub fun is_primitive(name: string) -> bool {
-  match name {
-    "i8" | "i16" | "i32" | "i64" => true,
-    "u8" | "u16" | "u32" | "u64" => true,
-    "f32" | "f64" => true,
-    "bool" | "string" => true,
-    _ => false
-  }
-}
-```
+<Dol src="control-flow/match" />
 
 The `_` is a wildcard that matches anything.
 
 ### Matching with Destructuring
 
-Extract values while matching:
+Extract values while matching. This doesn't work yet:
 
-```dol
-pub fun type_name(ty: TypeExpr) -> Option<string> {
-  match ty.type {
-    Named { path } {
-      if path.length() > 0 {
-        return Some(path[path.length() - 1].clone())
-      }
-      return None
-    }
-    Generic { name, args: _ } {
-      return Some(name)
-    }
-    _ {
-      return None
-    }
-  }
-}
-```
+<Dol src="control-flow/destructuring" />
 
 ### Match Arms with Guards
 
-Add conditions to match arms:
+A guard adds a condition to a match arm.
 
-```dol
-pub fun categorize(n: i64) -> string {
-  match n {
-    x if x < 0 => "negative",
-    0 => "zero",
-    x if x < 10 => "small positive",
-    x if x < 100 => "medium",
-    _ => "large"
-  }
-}
-```
+> **Don't use guards in DOL 0.8.3.** The program runs, but it always takes the first arm that has a guard, so the answer can be wrong. DOL 0.8.4 fixes this. Until then, use `if` and `else if`.
+
+<Dol src="control-flow/categorize" />
+
+This is how it will look with guards:
+
+<Dol src="control-flow/guards" />
 
 ## For Loops
 
 Iterate over collections:
 
-```dol
-pub fun find_nearby_nodes(pos: Vec3, max_dist: f64) -> Vec<u64> {
-  var result = []
-  for node in this.nodes {
-    val dx = pos.x - node.position.x
-    val dy = pos.y - node.position.y
-    val dz = pos.z - node.position.z
-    val dist = (dx * dx + dy * dy + dz * dz).sqrt()
-    if dist <= max_dist {
-      result.push(node.id)
-    }
-  }
-  return result
-}
-```
+<Dol src="control-flow/for-list" />
 
 ### Range Iteration
 
-```dol
-// Iterate from 0 to 9
-for i in 0..10 {
-  // process i
-}
-```
+<Dol src="control-flow/for-range" />
 
 Only the exclusive range `a..b` is supported; an inclusive range (`0..=10`) is not accepted by the v0.8.2 parser.
 
@@ -135,158 +69,53 @@ Only the exclusive range `a..b` is supported; an inclusive range (`0..=10`) is n
 
 Continue while a condition is true:
 
-```dol
-pub fun find_root(n: i64) -> i64 {
-  var m = n
-  while m > 1 {
-    m = m / 2
-  }
-  return m
-}
-```
+<Dol src="control-flow/while" />
 
 ## Loop with Break
 
 Infinite loop until explicitly broken:
 
-```dol
-pub fun find_first_match(items: Vec<Item>, predicate: (Item) -> bool) -> Option<Item> {
-  var index = 0
-  loop {
-    if index >= items.len() {
-      break None
-    }
-    val item = items[index]
-    if predicate(item) {
-      break Some(item)
-    }
-    index = index + 1  // compound assignment (+=) is not supported yet
-  }
-}
-```
+<Dol src="control-flow/loop" />
 
 ## Pattern Types
 
-DOL supports various patterns for matching:
+Literal patterns work today. The other patterns below can't run yet:
 
 ### Literal Patterns
 
-```dol
-match value {
-  42 => "the answer",
-  0 => "zero",
-  _ => "something else"
-}
-```
+<Dol src="control-flow/literal-patterns" />
 
 ### Tuple Patterns
 
-```dol
-match point {
-  (0, 0) => "origin",
-  (x, 0) => "on x-axis",
-  (0, y) => "on y-axis",
-  (x, y) => "elsewhere"
-}
-```
+<Dol src="control-flow/tuple-patterns" />
 
 ### Struct Patterns
 
-```dol
-match node {
-  MyceliumNode { connections: c } if c.len() == 0 => "isolated",
-  MyceliumNode { connections: c } if c.len() == 1 => "tip",
-  MyceliumNode { connections: c } if c.len() > 2 => "branch",
-  _ => "relay"
-}
-```
-
-### Variant Patterns
-
-```dol
-match expr.type {
-  Expr.IntLit { value, suffix: None } => {
-    // Integer literal
-  }
-  Expr.StringLit { value, is_raw: raw } => {
-    // String literal
-  }
-  Expr.Binary { op, left, right } => {
-    // Binary operation
-  }
-  _ => {
-    // Other expression
-  }
-}
-```
+<Dol src="control-flow/struct-patterns" />
 
 ### Or Patterns
 
 Match multiple alternatives:
 
-```dol
-match state {
-  ContainerState.Created | ContainerState.Starting => "initializing",
-  ContainerState.Running => "active",
-  ContainerState.Paused | ContainerState.Stopping | ContainerState.Stopped => "inactive",
-  ContainerState.Removing | ContainerState.Removed => "cleanup"
-}
-```
+<Dol src="control-flow/or-patterns" />
 
-## Early Returns with `?`
+<Dol src="control-flow/text-patterns" />
 
-The `?` operator for early returns on `Option` and `Result`:
-
-```dol
-pub fun parse_config(text: string) -> Result<Config, Error> {
-  let name = parse_name(text)?  // Returns Err if parse fails
-  let port = parse_port(text)?
-  let host = parse_host(text)?
-
-  Ok(Config { name: name, port: port, host: host })
-}
-```
+The `?` operator for early returns is covered in [Error Handling](/dol/tutorials/007-error-handling).
 
 ## Key Takeaways
 
 - `if/else` are expressions that return values
-- `match` enables powerful pattern matching with destructuring
-- Patterns include literals, tuples, structs, variants, or-patterns and wildcards (rest patterns `..` and slice patterns `[]` are not supported in v0.8.2)
-- Use guards (`if condition`) in match arms for complex conditions
-- `for` iterates over collections, `while` loops on a condition
-- The `?` operator enables early returns for `Option` and `Result`
+- `match` compares a value with literal patterns, and `_` matches anything
+- Guards give wrong answers in DOL 0.8.3, so use `if` and `else if`
+- Tuple, struct, variant, text and or-patterns can't run yet
+- `for` goes through a list or a range, `while` loops on a condition, and `loop` runs until `break`
 
 ## Practice Exercise
 
-Write a function that categorizes container states:
+Finish this function. When it's right, Run gives 1:
 
-```dol
-pub gen ContainerState {
-  type: enum {
-    Created,
-    Starting,
-    Running,
-    Paused,
-    Stopping,
-    Stopped,
-    Removing,
-    Removed
-  }
-}
-
-pub fun describe_state(state: ContainerState) -> string {
-  // Use match to return:
-  // - "initializing" for Created, Starting
-  // - "active" for Running
-  // - "suspended" for Paused
-  // - "shutting down" for Stopping, Stopped
-  // - "cleanup" for Removing, Removed
-
-  match state {
-    // Your code here...
-  }
-}
-```
+<Dol src="control-flow/practice" />
 
 ## Next Steps
 

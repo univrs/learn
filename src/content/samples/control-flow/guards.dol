@@ -1,0 +1,15 @@
+// lesson: needs 0.8.4 = 2
+// 0 = negative, 1 = zero, 2 = small, 3 = medium, 4 = large
+pub fun categorize(n: i64) -> i64 {
+  match n {
+    x if x < 0 => 0,
+    0 => 1,
+    x if x < 10 => 2,
+    x if x < 100 => 3,
+    _ => 4
+  }
+}
+
+fun main() -> i64 {
+  categorize(7)
+}

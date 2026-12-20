@@ -1,0 +1,14 @@
+// lesson: needs 0.8.4
+pub fun describe_number(n: i64) -> string {
+  if n < 0 {
+    "negative"
+  } else if n == 0 {
+    "zero"
+  } else {
+    "positive"
+  }
+}
+
+fun main() -> string {
+  describe_number(7)
+}

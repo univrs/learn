@@ -17,28 +17,7 @@ DOL's ontology system goes beyond genes. **Traits** define behaviors and state m
 
 A **trait** defines behaviors, states, and transitions that entities can exhibit:
 
-```dol
-trait container.lifecycle {
-  uses container.exists
-
-  container is created
-  container is starting
-  container is running
-  container is stopping
-  container is stopped
-  container is removing
-  container is removed
-
-  forall transition emits event
-}
-
-docs {
-  The container lifecycle defines the state machine that governs
-  container execution. Transitions between states are atomic and
-  emit events for observability. The lifecycle ensures predictable
-  behavior from creation through removal.
-}
-```
+<Dol src="traits-constraints/lifecycle" />
 
 ### Trait Syntax
 
@@ -52,73 +31,19 @@ A trait declaration includes:
 
 The `is` predicate declares states an entity can be in:
 
-```dol
-trait message.delivery {
-  uses hello.world
-
-  message is pending
-  message is delivered
-  message is failed
-  message is retrying
-
-  delivery has attempts
-  delivery has last_error
-}
-
-docs {
-  Message delivery tracks the state of message transmission.
-  Messages start pending, transition to delivered on success,
-  or to failed/retrying on error. The delivery state machine
-  ensures reliable message handling.
-}
-```
+<Dol src="traits-constraints/delivery" />
 
 ### Composing Traits
 
 Traits can build on other traits using `uses`:
 
-```dol
-trait container.observable {
-  uses container.lifecycle
-
-  container emits metrics
-  container emits logs
-  container emits traces
-}
-
-docs {
-  Observable containers emit telemetry data. This trait
-  extends lifecycle to add observability requirements.
-  All state transitions produce structured events.
-}
-```
+<Dol src="traits-constraints/observable" />
 
 ## Constraints
 
 **Rules** state invariants that must always be true. In v0.8 they are declared with the `rule` keyword (the older `constraint` keyword still parses but emits a deprecation warning):
 
-```dol
-rule container.integrity {
-  state matches declared
-  identity never changes
-  boundaries never expand
-  resources never exceeds
-}
-
-docs {
-  Container integrity constraints ensure that runtime behavior exactly matches
-  the ontological declarations made at creation time. This prevents the common
-  failure mode where containers drift from their intended specifications through
-  mutation, resource creep, or boundary violations. By requiring state to match
-  declared properties, we guarantee that what the system believes about a
-  container remains true throughout its lifecycle. The immutability of identity
-  ensures containers cannot masquerade as other entities, while fixed boundaries
-  prevent unauthorized expansion that could compromise isolation. Resource limits
-  protect the system from container overreach that could destabilize other
-  components. Together, these constraints form an invariant bridge between
-  ontology and runtime, making the abstract concrete and the declared enforceable.
-}
-```
+<Dol src="traits-constraints/integrity" />
 
 ### Constraint Keywords
 
@@ -135,67 +60,19 @@ Rule bodies are made of the same predicates as other declarations:
 
 Ensure properties maintain specific relationships:
 
-```dol
-rule resource.allocation {
-  used never exceeds_allocation
-  allocated never exceeds_maximum
-  allocated never falls_below_minimum
-}
-
-docs {
-  Resource allocation constraints ensure resources stay within
-  defined bounds. Used resources cannot exceed allocation, and
-  allocation must stay between minimum and maximum limits.
-}
-```
+<Dol src="traits-constraints/allocation" />
 
 ### Identity Constraints
 
 Protect immutable aspects of entities:
 
-```dol
-rule identity.cryptographic {
-  keypair never changes
-  public_key derives from keypair
-  signature is verifiable
-}
-
-docs {
-  Cryptographic identity constraints ensure that identity remains
-  stable and verifiable throughout an entity's lifetime. The keypair
-  is generated once and not modified.
-}
-```
+<Dol src="traits-constraints/identity" />
 
 ## Typed Traits
 
 Traits can include typed declarations:
 
-```dol
-pub trait Hashable {
-  fun hash() -> u64
-
-  docs {
-    Hashable types can produce a deterministic hash value.
-  }
-}
-
-pub trait Comparable {
-  fun compare(other: Self) -> Ordering
-
-  docs {
-    Comparable types can be ordered relative to each other.
-  }
-}
-
-pub gen Ordering {
-  type: enum {
-    Less,
-    Equal,
-    Greater
-  }
-}
-```
+<Dol src="traits-constraints/typed-traits" />
 
 ### Implementing Traits
 
@@ -205,48 +82,7 @@ pub gen Ordering {
 
 A complete specification often uses both:
 
-```dol
-gen container.exists {
-  container has identity
-  container has status
-  container has boundaries
-  container has resources
-  container has image
-}
-
-docs {
-  The container gen defines essential container properties.
-}
-
-trait container.lifecycle {
-  uses container.exists
-
-  container is created
-  container is starting
-  container is running
-  container is stopping
-  container is stopped
-  container is removing
-  container is removed
-
-  forall transition emits event
-}
-
-docs {
-  Container lifecycle manages state transitions.
-}
-
-rule container.integrity {
-  state matches declared
-  identity never changes
-  boundaries never expand
-  resources never exceeds
-}
-
-docs {
-  Container integrity ensures runtime matches specification.
-}
-```
+<Dol src="traits-constraints/combined" />
 
 ## Trait Bounds
 
@@ -256,19 +92,7 @@ docs {
 
 Systems declare their requirements and state:
 
-```dol
-system mycelium.network @ 0.1.0 {
-  requires transport.protocol >= 0.0.1
-  uses MyceliumNode
-
-  state nodes: Map<u64, MyceliumNode>
-  state edges: Vec<HyphalSegment>
-}
-
-docs {
-  Mycelium network system built on a transport protocol.
-}
-```
+<Dol src="traits-constraints/system" />
 
 > **Note (v0.8.2):** a `rule name { ... }` block nested inside a `gen` or `system` is accepted by the parser, but its body is discarded. Write invariants as top-level `rule` declarations.
 
@@ -288,44 +112,7 @@ docs {
 
 Create a trait and constraint for a user authentication system:
 
-```dol
-gen user.account {
-  user has username
-  user has email
-  user has password_hash
-  user has created_at
-  user has last_login
-}
-
-docs {
-  User account with authentication credentials.
-}
-
-trait user.authentication {
-  uses user.account
-
-  // Add states for:
-  // - user is active
-  // - user is suspended
-  // - user is locked
-  // - session states
-}
-
-docs {
-  // Your explanation here
-}
-
-rule user.security {
-  // Add rules for:
-  // - password_hash never exposed
-  // - email matches pattern
-  // - username never changes
-}
-
-docs {
-  // Your explanation here
-}
-```
+<Dol src="traits-constraints/practice" />
 
 ## Next Steps
 

@@ -1,0 +1,10 @@
+// lesson: runs = 12
+pub gen Rectangle {
+  has width: i64
+  has height: i64
+}
+
+fun main() -> i64 {
+  let r = Rectangle { width: 3, height: 4 }
+  r.width * r.height
+}

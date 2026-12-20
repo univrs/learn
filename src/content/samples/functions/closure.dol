@@ -1,0 +1,6 @@
+// lesson: runs = 15
+fun main() -> i64 {
+  val step = 10
+  val add_step = |x: i64| x + step  // uses step from outside
+  add_step(5)
+}

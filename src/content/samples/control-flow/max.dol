@@ -1,0 +1,12 @@
+// lesson: runs = 9
+pub fun max(a: i64, b: i64) -> i64 {
+  if a > b {
+    a
+  } else {
+    b
+  }
+}
+
+fun main() -> i64 {
+  max(3, 9)
+}

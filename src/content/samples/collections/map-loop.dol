@@ -1,0 +1,9 @@
+// lesson: runs = 30
+fun main() -> i64 {
+  val double = |n: i64| n * 2
+  var total = 0
+  for n in [1, 2, 3, 4, 5] {
+    total = total + double(n)
+  }
+  return total
+}

@@ -1,0 +1,12 @@
+// lesson: checks
+rule identity.cryptographic {
+  keypair never changes
+  public_key derives from keypair
+  signature is verifiable
+}
+
+docs {
+  Cryptographic identity constraints ensure that identity remains
+  stable and verifiable throughout an entity's lifetime. The keypair
+  is generated once and not modified.
+}

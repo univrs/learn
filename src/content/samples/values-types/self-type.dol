@@ -1,0 +1,17 @@
+// lesson: planned
+pub gen Point {
+  has x: f64
+  has y: f64
+
+  fun distance_squared(other: Self) -> f64 {
+    val dx = this.x - other.x
+    val dy = this.y - other.y
+    return dx * dx + dy * dy
+  }
+}
+
+fun main() -> f64 {
+  let a = Point { x: 0.0, y: 0.0 }
+  let b = Point { x: 3.0, y: 4.0 }
+  a.distance_squared(b)
+}

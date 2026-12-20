@@ -1,0 +1,26 @@
+// lesson: checks
+pub gen TypeExpr {
+  type: enum {
+    /// Simple type
+    Named { path: Vec<string> },
+
+    /// Generic: Vec<T>, Map<K, V>
+    Generic { name: string, args: Vec<TypeExpr> },
+
+    /// Function: (A, B) -> C
+    Function { params: Vec<TypeExpr>, ret: Box<TypeExpr> },
+
+    /// Tuple: (A, B, C)
+    Tuple { elements: Vec<TypeExpr> },
+
+    /// Optional: T?
+    Optional { inner: Box<TypeExpr> }
+  }
+  has span: Span
+}
+
+docs {
+  TypeExpr represents types in DOL source code. Recursive
+  types like Function and Optional use Box<T> to avoid
+  infinite size at compile time.
+}

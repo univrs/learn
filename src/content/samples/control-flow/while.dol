@@ -1,0 +1,15 @@
+// lesson: runs = 6
+/// How many times can n be halved before it reaches 1?
+pub fun halvings(n: i64) -> i64 {
+  var m = n
+  var count = 0
+  while m > 1 {
+    m = m / 2
+    count = count + 1
+  }
+  return count
+}
+
+fun main() -> i64 {
+  halvings(100)
+}

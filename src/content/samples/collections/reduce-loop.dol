@@ -1,0 +1,8 @@
+// lesson: runs = 15
+fun main() -> i64 {
+  var total = 0
+  for n in [1, 2, 3, 4, 5] {
+    total = total + n
+  }
+  return total
+}

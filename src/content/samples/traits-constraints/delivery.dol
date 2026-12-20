@@ -1,0 +1,19 @@
+// lesson: checks
+trait message.delivery {
+  uses hello.world
+
+  message is pending
+  message is delivered
+  message is failed
+  message is retrying
+
+  delivery has attempts
+  delivery has last_error
+}
+
+docs {
+  Message delivery tracks the state of message transmission.
+  Messages start pending, transition to delivered on success,
+  or to failed/retrying on error. The delivery state machine
+  ensures reliable message handling.
+}

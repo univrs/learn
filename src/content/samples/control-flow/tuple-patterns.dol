@@ -1,0 +1,10 @@
+// lesson: planned
+fun main() -> i64 {
+  val point = (0, 5)
+  match point {
+    (0, 0) => 0,
+    (x, 0) => x,
+    (0, y) => y,
+    (x, y) => x + y
+  }
+}

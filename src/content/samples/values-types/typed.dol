@@ -1,0 +1,6 @@
+// lesson: checks
+pub gen Message {
+  has content: string
+  has sender: string
+  has timestamp: u64
+}

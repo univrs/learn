@@ -1,0 +1,6 @@
+// lesson: checks
+gen hello.world {
+  message has content
+  message has sender
+  message has timestamp
+}

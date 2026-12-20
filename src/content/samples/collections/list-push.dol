@@ -1,0 +1,6 @@
+// lesson: planned
+fun main() -> i64 {
+  var items = [1, 2, 3]
+  items.push(4)
+  items.len()
+}

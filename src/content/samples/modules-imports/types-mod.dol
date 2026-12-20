@@ -1,0 +1,9 @@
+// lesson: checks
+mod myproject.types @ 1.0.0
+
+pub use myproject.types.core.{ User, Config }
+pub use myproject.types.errors.{ Error, ValidationError }
+
+docs {
+  Type definitions for myproject.
+}

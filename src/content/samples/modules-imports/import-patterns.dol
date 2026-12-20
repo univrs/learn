@@ -1,0 +1,18 @@
+// lesson: checks
+mod example.imports @ 1.0.0
+
+// Import a single item
+use dol.token.{ Span }
+
+// Import multiple items
+use dol.types.{ TypeExpr, TypeParam, Field }
+
+// Import with an alias
+use dol.token.{ Span as SourceSpan }
+
+// Import all public items
+use dol.ast.*
+
+pub gen Example {
+  has span: Span
+}

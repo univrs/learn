@@ -1,0 +1,24 @@
+// lesson: checks
+pub trait Hashable {
+  fun hash() -> u64
+
+  docs {
+    Hashable types can produce a deterministic hash value.
+  }
+}
+
+pub trait Comparable {
+  fun compare(other: Self) -> Ordering
+
+  docs {
+    Comparable types can be ordered relative to each other.
+  }
+}
+
+pub gen Ordering {
+  type: enum {
+    Less,
+    Equal,
+    Greater
+  }
+}

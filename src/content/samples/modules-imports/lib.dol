@@ -1,0 +1,12 @@
+// lesson: checks
+mod myproject @ 1.0.0
+
+// Re-export public API
+pub use myproject.types.{ User, Config, Error }
+pub use myproject.traits.{ Lifecycle, Observable }
+pub use myproject.systems.{ NetworkSystem }
+
+docs {
+  My Project library - a DOL specification for [purpose].
+  This mod re-exports the public API.
+}

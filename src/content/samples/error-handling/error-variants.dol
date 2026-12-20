@@ -1,0 +1,23 @@
+// lesson: planned
+pub gen AgeError {
+  type: enum {
+    TooYoung { by: i64 },
+    TooOld { by: i64 }
+  }
+}
+
+pub fun check_age(age: i64) -> Result<i64, AgeError> {
+  if age < 18 {
+    Err(AgeError.TooYoung { by: 18 - age })
+  } else {
+    Ok(age)
+  }
+}
+
+fun main() -> i64 {
+  match check_age(16) {
+    Ok(age) => age,
+    Err(AgeError.TooYoung(by)) => by,
+    Err(AgeError.TooOld(by)) => by
+  }
+}

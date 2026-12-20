@@ -1,0 +1,12 @@
+// lesson: planned
+pub fun days_in(month: i64) -> i64 {
+  match month {
+    2 => 28,
+    4 | 6 | 9 | 11 => 30,
+    _ => 31
+  }
+}
+
+fun main() -> i64 {
+  days_in(9)
+}

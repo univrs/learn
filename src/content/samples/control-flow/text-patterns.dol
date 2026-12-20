@@ -1,0 +1,12 @@
+// lesson: planned
+pub fun is_number_type(name: string) -> bool {
+  match name {
+    "i64" => true,
+    "f64" => true,
+    _ => false
+  }
+}
+
+fun main() -> bool {
+  is_number_type("f64")
+}

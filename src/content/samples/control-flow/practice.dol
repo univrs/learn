@@ -1,0 +1,14 @@
+// lesson: runs = 0
+// 1 = created, 2 = running, 3 = paused, 4 = removed
+// Return 1 if the container is live, or 0 if it isn't.
+pub fun is_live(state: i64) -> i64 {
+  match state {
+    2 => 1,
+    // Your code here: a paused container is live too
+    _ => 0
+  }
+}
+
+fun main() -> i64 {
+  is_live(3)
+}

@@ -1,0 +1,4 @@
+// lesson: planned
+fun main() -> i64 {
+  [1, 2, 3, 4, 5].reduce(0, |total: i64, n: i64| total + n)
+}

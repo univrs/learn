@@ -1,0 +1,9 @@
+// lesson: runs = 42
+/// Area of a rectangle
+pub fun area(width: i64, height: i64) -> i64 {
+  return width * height
+}
+
+fun main() -> i64 {
+  area(6, 7)
+}

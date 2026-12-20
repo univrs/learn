@@ -1,0 +1,16 @@
+// lesson: runs = true
+mod user.account @ 1.0.0
+
+// Public: meant for other modules
+pub fun can_sign_in(is_active: bool, failed_attempts: i64) -> bool {
+  is_active && is_under_limit(failed_attempts)
+}
+
+// Private: meant for this module only
+fun is_under_limit(failed_attempts: i64) -> bool {
+  failed_attempts < 5
+}
+
+fun main() -> bool {
+  can_sign_in(true, 2)
+}
