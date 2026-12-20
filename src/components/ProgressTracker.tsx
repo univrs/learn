@@ -180,7 +180,7 @@ export default function ProgressTracker({
             className="h-full rounded-full transition-all duration-500"
             style={{
               width: `${percentage}%`,
-              background: 'linear-gradient(135deg, var(--glow-cyan), #0B1F44)'
+              background: 'linear-gradient(135deg, var(--glow-cyan), var(--nx-ink))'
             }}
           />
         </div>
@@ -232,7 +232,7 @@ export default function ProgressTracker({
           className="h-full rounded-full transition-all duration-500 ease-out"
           style={{
             width: `${percentage}%`,
-            background: 'linear-gradient(135deg, var(--glow-cyan), #0B1F44)',
+            background: 'linear-gradient(135deg, var(--glow-cyan), var(--nx-ink))',
             boxShadow: percentage > 0 ? 'var(--glow-sm)' : 'none'
           }}
         />

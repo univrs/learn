@@ -4,11 +4,11 @@ export default {
     theme: {
         extend: {
             colors: {
-                red: { 300: "#A12C2C", 400: "#A12C2C", 500: "#A12C2C" },
-                green: { 300: "#1E6B47", 400: "#1E6B47", 500: "#1E6B47" },
-                yellow: { 300: "#8A5A00", 400: "#8A5A00", 500: "#8A5A00" },
-                cyan: { 300: "#0B5563", 400: "#0B5563", 500: "#0B5563" },
-                purple: { 300: "#34466B", 400: "#34466B", 500: "#34466B" },
+                red: { 300: "rgb(var(--nx-err-rgb) / <alpha-value>)", 400: "rgb(var(--nx-err-rgb) / <alpha-value>)", 500: "rgb(var(--nx-err-rgb) / <alpha-value>)" },
+                green: { 300: "rgb(var(--nx-ok-rgb) / <alpha-value>)", 400: "rgb(var(--nx-ok-rgb) / <alpha-value>)", 500: "rgb(var(--nx-ok-rgb) / <alpha-value>)" },
+                yellow: { 300: "rgb(var(--nx-warn-rgb) / <alpha-value>)", 400: "rgb(var(--nx-warn-rgb) / <alpha-value>)", 500: "rgb(var(--nx-warn-rgb) / <alpha-value>)" },
+                cyan: { 300: "rgb(var(--nx-teal-rgb) / <alpha-value>)", 400: "rgb(var(--nx-teal-rgb) / <alpha-value>)", 500: "rgb(var(--nx-teal-rgb) / <alpha-value>)" },
+                purple: { 300: "rgb(var(--nx-tint-rgb) / <alpha-value>)", 400: "rgb(var(--nx-tint-rgb) / <alpha-value>)", 500: "rgb(var(--nx-tint-rgb) / <alpha-value>)" },
                 // Univrs Brand Colors - Now using CSS variables for theme switching
                 univrs: {
                     // Primary (cyan/teal)
@@ -76,8 +76,8 @@ export default {
                             content: '""',
                         },
                         pre: {
-                            backgroundColor: "#0B1F44",
-                            color: "#F8F7F2",
+                            backgroundColor: "rgb(var(--nx-ink-rgb) / <alpha-value>)",
+                            color: "rgb(var(--nx-ground-rgb) / <alpha-value>)",
                             borderRadius: "0.5rem",
                             border: "1px solid #E6DFCB",
                         },

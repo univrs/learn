@@ -10,32 +10,32 @@
 
 :root {
     /* Surfaces */
-    --void: #F8F7F2;
-    --deep-earth: #FBFAF6;
-    --forest-floor: #FBFAF6;
-    --moss: #F3EFE4;
-    --bark: #DDD3B8;
+    --void: var(--nx-ground);
+    --deep-earth: var(--nx-panel);
+    --forest-floor: var(--nx-panel);
+    --moss: var(--nx-hover);
+    --bark: var(--nx-rule-strong);
 
     /* Accents */
-    --navy: #0B1F44;
-    --ivory: #F8F7F2;
-    --champagne: #C9B37E;
-    --glow-cyan: #7D6530; /* champagne dark enough to read as text */
-    --glow-cyan-dim: rgba(201, 179, 126, 0.22);
-    --glow-gold: #7D6530;
-    --glow-gold-dim: rgba(201, 179, 126, 0.18);
-    --spore-purple: #34466B;
-    --mycelium-white: #0B1F44;
-    --soft-gray: #6B7280;
+    --navy: var(--nx-ink);
+    --ivory: var(--nx-ground);
+    --champagne: var(--nx-champagne);
+    --glow-cyan: var(--nx-accent); /* champagne dark enough to read as text */
+    --glow-cyan-dim: rgb(var(--nx-champagne-rgb) / 0.22);
+    --glow-gold: var(--nx-accent);
+    --glow-gold-dim: rgb(var(--nx-champagne-rgb) / 0.18);
+    --spore-purple: var(--nx-tint);
+    --mycelium-white: var(--nx-ink);
+    --soft-gray: var(--nx-slate);
 
     /* Semantic */
     --text-primary: var(--mycelium-white);
     --text-secondary: var(--soft-gray);
-    --text-accent: #0B1F44;
+    --text-accent: var(--nx-ink);
     --bg-primary: var(--void);
     --bg-secondary: var(--deep-earth);
     --bg-card: var(--forest-floor);
-    --border-subtle: #E6DFCB;
+    --border-subtle: var(--nx-rule);
 
     /* Flat: no glows */
     --glow-sm: none;
@@ -56,7 +56,7 @@
 @layer base {
     html {
         scroll-behavior: smooth;
-        background: #F8F7F2;
+        background: var(--nx-ground);
         color-scheme: light;
     }
 
@@ -126,7 +126,7 @@
     .prose-invert .btn-primary {
         @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-md transition-all;
         background: var(--navy);
-        color: #F8F7F2 !important;
+        color: var(--nx-ground) !important;
         text-decoration: none !important;
     }
 
@@ -142,7 +142,7 @@
     .prose-invert .btn-secondary {
         @apply inline-flex items-center justify-center px-6 py-3 text-sm font-semibold rounded-md transition-all;
         background-color: transparent;
-        color: #0B1F44 !important;
+        color: var(--nx-ink) !important;
         border: 1px solid var(--border-subtle);
         text-decoration: none !important;
     }
@@ -202,7 +202,6 @@
     /* Nav styles matching univrs.io */
     .nav-scrolled {
         background: var(--bg-primary);
-        backdrop-filter: blur(20px);
         border-bottom: 1px solid var(--border-subtle);
     }
 }
@@ -211,9 +210,9 @@
    ANIMATIONS
    ═══════════════════════════════════════════════════════════════ */
 
+/* Motion only: text stays at full contrast from first paint */
 @keyframes fade-up {
     from {
-        opacity: 0;
         transform: translateY(40px);
     }
     to {
@@ -264,6 +263,7 @@
 
 /* Shell snippets: navy panel, ivory text */
 .code-panel { background: var(--navy); }
+[data-theme="dark"] .code-panel { --navy: #081733; --ivory: #F8F7F2; }
 .code-panel, .code-panel * { color: var(--ivory); }
 .code-panel .text-univrs-text-muted { color: #DDD3B8; }
 
@@ -283,7 +283,7 @@ article .btn-primary,
 .prose a.btn-primary,
 .prose-invert a.btn-primary {
     background: var(--navy) !important;
-    color: #F8F7F2 !important;
+    color: var(--nx-ground) !important;
     text-decoration: none !important;
 }
 
@@ -300,4 +300,4 @@ article .btn-secondary,
 
 
 /* Keyboard focus */
-:focus-visible { outline: 2px solid #0B1F44; outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--nx-ink); outline-offset: 2px; }

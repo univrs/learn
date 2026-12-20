@@ -98,6 +98,13 @@ function NetworkCanvas({
   height = 500,
 }: NetworkCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
+
+  useEffect(() => {
+    const update = () => setTheme(document.documentElement.dataset.theme);
+    document.addEventListener('nx-theme', update);
+    return () => document.removeEventListener('nx-theme', update);
+  }, []);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -112,14 +119,17 @@ function NetworkCanvas({
     canvas.height = height * dpr;
     ctx.scale(dpr, dpr);
 
+    const css = getComputedStyle(document.documentElement);
+    const token = (name: string) => css.getPropertyValue(`--nx-${name}`).trim();
+
     // Clear canvas
-    ctx.fillStyle = '#FBFAF6';
+    ctx.fillStyle = token('panel');
     ctx.fillRect(0, 0, width, height);
 
     // Draw edges
     ctx.strokeStyle = isSmallWorld
-      ? '#C9B37E'
-      : '#DDD3B8';
+      ? token('champagne')
+      : token('rule-strong');
     ctx.lineWidth = 0.5;
 
     const nodeMap = new Map(nodes.map((n) => [n.id, n]));
@@ -143,7 +153,7 @@ function NetworkCanvas({
 
       // Meaning kept from the original: cyan = small-world, gold otherwise; lightness = local clustering
       const hue = isSmallWorld ? 160 : 40;
-      const lightness = 22 + node.localClustering * 23;
+      const lightness = (theme === 'dark' ? 55 : 22) + node.localClustering * 23;
 
       ctx.beginPath();
       ctx.arc(x, y, radius, 0, Math.PI * 2);
@@ -153,11 +163,11 @@ function NetworkCanvas({
 
     // Small-world indicator frame
     if (isSmallWorld) {
-      ctx.strokeStyle = '#C9B37E';
+      ctx.strokeStyle = token('champagne');
       ctx.lineWidth = 2;
       ctx.strokeRect(2, 2, width - 4, height - 4);
     }
-  }, [nodes, edges, isSmallWorld, width, height]);
+  }, [nodes, edges, isSmallWorld, width, height, theme]);
 
   return (
     <canvas

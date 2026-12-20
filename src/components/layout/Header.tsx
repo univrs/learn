@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, Github, ExternalLink } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import ThemeToggle from './ThemeToggle'
 
 const navigation = [
   { name: 'DOL', href: '/dol' },
@@ -13,28 +13,14 @@ const navigation = [
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
-
-  // Handle scroll for header background
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    handleScroll() // Check initial state
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
 
   return (
     <header
-      className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled && "backdrop-blur-xl"
-      )}
+      className="fixed top-0 left-0 right-0 z-50"
       style={{
-        backgroundColor: 'rgba(248, 247, 242, 0.96)',
-        borderBottom: '1px solid #E6DFCB',
+        backgroundColor: 'var(--nx-ground)',
+        borderBottom: '1px solid var(--nx-rule)',
       }}
     >
       <nav className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" aria-label="Top">
@@ -48,7 +34,7 @@ export default function Header() {
             />
             <span
               className="text-xl font-normal font-display"
-              style={{ color: '#0B1F44' }}
+              style={{ color: 'var(--nx-ink)' }}
             >
               Univrs
             </span>
@@ -66,17 +52,17 @@ export default function Header() {
                   className="relative text-sm font-medium transition-colors"
                   style={{
                     color: isActive
-                      ? '#0B1F44'
-                      : '#6B7280',
+                      ? 'var(--nx-ink)'
+                      : 'var(--nx-slate)',
                   }}
                   onMouseEnter={(e) => {
                     if (!isActive) {
-                      e.currentTarget.style.color = '#0B1F44'
+                      e.currentTarget.style.color = 'var(--nx-ink)'
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isActive) {
-                      e.currentTarget.style.color = '#6B7280'
+                      e.currentTarget.style.color = 'var(--nx-slate)'
                     }
                   }}
                 >
@@ -84,7 +70,7 @@ export default function Header() {
                   {isActive && (
                     <span
                       className="absolute -bottom-1 left-0 right-0 h-0.5"
-                      style={{ backgroundColor: '#C9B37E' }}
+                      style={{ backgroundColor: 'var(--nx-champagne)' }}
                     />
                   )}
                 </Link>
@@ -99,9 +85,9 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               className="hidden sm:flex items-center gap-1 text-sm transition-colors"
-              style={{ color: '#6B7280' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = '#0B1F44'}
-              onMouseLeave={(e) => e.currentTarget.style.color = '#6B7280'}
+              style={{ color: 'var(--nx-slate)' }}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'var(--nx-ink)'}
+              onMouseLeave={(e) => e.currentTarget.style.color = 'var(--nx-slate)'}
             >
               univrs.io
               <ExternalLink className="w-3 h-3" />
@@ -112,24 +98,26 @@ export default function Header() {
               target="_blank"
               rel="noopener noreferrer"
               className="p-2 rounded-lg transition-colors"
-              style={{ color: '#6B7280' }}
+              style={{ color: 'var(--nx-slate)' }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.color = '#0B1F44'
-                e.currentTarget.style.backgroundColor = '#F8F7F2'
+                e.currentTarget.style.color = 'var(--nx-ink)'
+                e.currentTarget.style.backgroundColor = 'var(--nx-ground)'
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.color = '#6B7280'
+                e.currentTarget.style.color = 'var(--nx-slate)'
                 e.currentTarget.style.backgroundColor = 'transparent'
               }}
             >
               <Github className="w-5 h-5" />
             </a>
 
+            <ThemeToggle />
+
             {/* Mobile menu button */}
             <button
               type="button"
               className="md:hidden p-2 rounded-lg transition-colors"
-              style={{ color: '#6B7280' }}
+              style={{ color: 'var(--nx-slate)' }}
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -141,7 +129,7 @@ export default function Header() {
         {mobileMenuOpen && (
           <div
             className="md:hidden py-4"
-            style={{ borderTop: '1px solid #E6DFCB' }}
+            style={{ borderTop: '1px solid var(--nx-rule)' }}
           >
             <div className="flex flex-col gap-2">
               {navigation.map((item) => {
@@ -154,10 +142,10 @@ export default function Header() {
                     className="px-4 py-2 text-sm font-medium rounded-lg transition-colors"
                     style={{
                       color: isActive
-                        ? '#7D6530'
-                        : '#6B7280',
+                        ? 'var(--nx-accent)'
+                        : 'var(--nx-slate)',
                       backgroundColor: isActive
-                        ? '#7D6530'
+                        ? 'var(--nx-hover)'
                         : 'transparent',
                     }}
                     onClick={() => setMobileMenuOpen(false)}
