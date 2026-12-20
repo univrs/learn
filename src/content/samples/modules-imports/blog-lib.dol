@@ -1,0 +1,9 @@
+// lesson: checks
+mod blog @ 1.0.0
+
+use blog.types.{ Post, Author, Comment }
+use blog.traits.{ Publishable, Commentable }
+
+docs {
+  Blog system module. Re-exports public API.
+}

@@ -1,0 +1,13 @@
+// lesson: checks
+pub gen Option<T> {
+  type: enum {
+    Some { value: T },
+    None
+  }
+
+  docs {
+    Option represents an optional value. Some(value) indicates
+    presence, None indicates absence. This eliminates null
+    pointer errors by making optionality explicit.
+  }
+}

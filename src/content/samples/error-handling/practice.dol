@@ -1,0 +1,11 @@
+// lesson: runs = false
+// Today: check first, then act.
+// An age must be from 0 to 150.
+pub fun is_valid_age(age: i64) -> bool {
+  // Your code here
+  false
+}
+
+fun main() -> bool {
+  is_valid_age(36)
+}

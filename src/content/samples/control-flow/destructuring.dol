@@ -1,0 +1,18 @@
+// lesson: planned
+pub gen Shape {
+  type: enum {
+    Square { side: i64 },
+    Empty
+  }
+}
+
+pub fun area(shape: Shape) -> i64 {
+  match shape {
+    Shape.Square(side) => side * side,
+    Shape.Empty => 0
+  }
+}
+
+fun main() -> i64 {
+  area(Shape.Square { side: 4 })
+}

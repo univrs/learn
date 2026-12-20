@@ -1,0 +1,16 @@
+// lesson: runs = 8
+/// The first number whose square is more than the limit
+pub fun first_square_over(limit: i64) -> i64 {
+  var i = 0
+  loop {
+    if i * i > limit {
+      break
+    }
+    i = i + 1  // compound assignment (+=) is not supported yet
+  }
+  return i
+}
+
+fun main() -> i64 {
+  first_square_over(50)
+}

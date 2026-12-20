@@ -1,0 +1,10 @@
+// lesson: runs = true
+fun main() -> bool {
+  var has_even = false
+  for n in [1, 3, 4, 5] {
+    if n % 2 == 0 {
+      has_even = true
+    }
+  }
+  return has_even
+}

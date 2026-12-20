@@ -1,0 +1,37 @@
+// lesson: checks
+gen user.account {
+  user has username
+  user has email
+  user has password_hash
+  user has created_at
+  user has last_login
+}
+
+docs {
+  User account with authentication credentials.
+}
+
+trait user.authentication {
+  uses user.account
+
+  // Add states for:
+  // - user is active
+  // - user is suspended
+  // - user is locked
+  // - session states
+}
+
+docs {
+  // Your explanation here
+}
+
+rule user.security {
+  // Add rules for:
+  // - password_hash never exposed
+  // - email matches pattern
+  // - username never changes
+}
+
+docs {
+  // Your explanation here
+}

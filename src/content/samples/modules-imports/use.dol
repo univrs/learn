@@ -1,0 +1,17 @@
+// lesson: checks
+mod dol.ast @ 0.4.0
+
+use dol.token.{ Span }
+use dol.types.{ TypeExpr, TypeParam }
+
+pub gen GeneDecl {
+  has name: string
+  has type_params: Vec<TypeParam>
+  has fields: Vec<Field>
+  has span: Span
+
+  docs {
+    A gen declaration with type parameters and fields.
+    Imports Span from dol.token module.
+  }
+}

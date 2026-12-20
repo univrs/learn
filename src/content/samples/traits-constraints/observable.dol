@@ -1,0 +1,14 @@
+// lesson: checks
+trait container.observable {
+  uses container.lifecycle
+
+  container emits metrics
+  container emits logs
+  container emits traces
+}
+
+docs {
+  Observable containers emit telemetry data. This trait
+  extends lifecycle to add observability requirements.
+  All state transitions produce structured events.
+}

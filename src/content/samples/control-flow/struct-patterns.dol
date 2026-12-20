@@ -1,0 +1,12 @@
+// lesson: planned
+pub gen Point {
+  has x: i64
+  has y: i64
+}
+
+fun main() -> i64 {
+  match Point { x: 0, y: 5 } {
+    Point { x: 0, y: height } => height,
+    _ => 0
+  }
+}

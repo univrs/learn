@@ -1,0 +1,19 @@
+// lesson: checks
+evo container.lifecycle @ 0.0.2 > 0.0.1 {
+  // Added new state
+  adds container is pausing
+
+  // Deprecated property
+  deprecates container has status
+
+  // Removed property
+  removes legacy_timeout
+
+  because "Pausing enables graceful suspension."
+}
+
+docs {
+  Evolution from v0.0.1 to v0.0.2 of the container lifecycle.
+  Added pausing state for graceful pause support.
+  Deprecated status and removed the legacy timeout.
+}

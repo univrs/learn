@@ -1,0 +1,41 @@
+// lesson: checks
+gen container.exists {
+  container has identity
+  container has status
+  container has boundaries
+  container has resources
+  container has image
+}
+
+docs {
+  The container gen defines essential container properties.
+}
+
+trait container.lifecycle {
+  uses container.exists
+
+  container is created
+  container is starting
+  container is running
+  container is stopping
+  container is stopped
+  container is removing
+  container is removed
+
+  forall transition emits event
+}
+
+docs {
+  Container lifecycle manages state transitions.
+}
+
+rule container.integrity {
+  state matches declared
+  identity never changes
+  boundaries never expand
+  resources never exceeds
+}
+
+docs {
+  Container integrity ensures runtime matches specification.
+}

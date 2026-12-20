@@ -1,0 +1,5 @@
+// lesson: planned
+fun main() -> i64 {
+  val doubled = [1, 2, 3, 4, 5].map(|n: i64| n * 2)
+  doubled[4]
+}

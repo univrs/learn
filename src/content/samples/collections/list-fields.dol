@@ -1,0 +1,12 @@
+// lesson: checks
+pub gen MyceliumNode {
+  has id: u64
+  has tips: Vec<HyphalTip>
+  has connections: Vec<u64>
+  has stored_nutrients: Nutrient
+
+  docs {
+    A node in the mycelium network graph.
+    Can be a tip (edge), relay (path), or junction (branch).
+  }
+}

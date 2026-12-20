@@ -1,14 +1,11 @@
 import { useState, useEffect, useRef, useCallback } from 'react'
-import { getHighlighter, type Highlighter } from 'shiki'
 import { Play, RotateCcw, CheckCircle, XCircle, History, Copy, Check } from 'lucide-react'
 import { cn } from '../lib/utils'
 import { run, type RunOutcome } from '../lib/dol/client'
+import { highlight } from '../lib/dol/highlight'
 import { DOL_VERSION } from '../lib/dol/version'
 import type { Cell } from '../content/samples/cells'
 import '../styles/repl.css'
-
-// Theme type for Shiki 0.14.x
-type ShikiTheme = 'github-light'
 
 // ============================================================================
 // Types
@@ -29,11 +26,13 @@ interface HistoryEntry {
 
 interface DOLReplProps {
   /** The sample to show. Samples live in content/samples, where tests run them. */
-  cell: Cell
+  cell: Omit<Cell, 'expect'>
   /** Expected output for validation (optional) */
   expectedOutput?: string
   /** Whether the REPL is read-only (view-only mode) */
   readOnly?: boolean
+  /** Short text beside the toolbar's DOL label */
+  badge?: string
   /** Title to display above the REPL */
   title?: string
   /** Description text */
@@ -74,38 +73,6 @@ function describe(r: RunOutcome): { output: string[]; errors: string[] } {
 }
 
 // ============================================================================
-// DOL Language Definition for Shiki
-// ============================================================================
-
-// Custom DOL syntax highlighting tokens - GROUNDED in real DOL grammar
-const DOL_KEYWORDS = [
-  // Core declarations (v0.8 uses 'gen' and 'docs')
-  'gen', 'gene', 'trait', 'constraint', 'system', 'evolves', 'exegesis', 'docs',
-  // Predicates
-  'has', 'is', 'derives', 'from', 'requires', 'uses', 'emits', 'matches', 'never',
-  // Control flow
-  'if', 'else', 'match', 'for', 'while', 'loop', 'break', 'continue', 'return', 'in',
-  // Functions
-  'fun', 'pub', 'let', 'var', 'const', 'mut',
-  // Logic
-  'implies', 'forall', 'exists', 'not',
-  // Other
-  'module', 'use', 'impl', 'as', 'state', 'law', 'sex', 'each', 'all', 'no',
-  // Built-ins
-  'typeof', 'len',
-  // Literals
-  'true', 'false', 'null'
-]
-
-const DOL_TYPES = [
-  'i8', 'i16', 'i32', 'i64',
-  'u8', 'u16', 'u32', 'u64',
-  'f32', 'f64',
-  'bool', 'string', 'void',
-  'List', 'Vec', 'Map', 'Option', 'Result', 'Tuple', 'Box', 'Self'
-]
-
-// ============================================================================
 // Component
 // ============================================================================
 
@@ -113,6 +80,7 @@ export default function DOLRepl({
   cell,
   expectedOutput,
   readOnly = false,
+  badge,
   title,
   description,
   height = '300px',
@@ -124,71 +92,12 @@ export default function DOLRepl({
   const [result, setResult] = useState<ExecutionResult | null>(null)
   const [history, setHistory] = useState<HistoryEntry[]>([])
   const [showHistoryPanel, setShowHistoryPanel] = useState(false)
-  const [highlighter, setHighlighter] = useState<Highlighter | null>(null)
-  const [highlightedCode, setHighlightedCode] = useState<string>('')
   const [isValidated, setIsValidated] = useState<boolean | null>(null)
   const [copied, setCopied] = useState(false)
   const [isRunning, setIsRunning] = useState(false)
 
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const preRef = useRef<HTMLPreElement>(null)
-
-  // Initialize Shiki highlighter
-  useEffect(() => {
-    let mounted = true
-
-    getHighlighter({
-      themes: ['github-light'],
-      langs: ['typescript'] // Use TypeScript as base, closest to DOL
-    }).then((hl) => {
-      if (mounted) {
-        setHighlighter(hl)
-      }
-    }).catch(console.error)
-
-    return () => {
-      mounted = false
-    }
-  }, [])
-
-  // Update syntax highlighting when code changes
-  useEffect(() => {
-    if (!highlighter) {
-      // Fallback without highlighting
-      setHighlightedCode(escapeHtml(code))
-      return
-    }
-
-    try {
-      // Apply custom DOL highlighting on top of TypeScript base
-      // Code surfaces stay dark in both site themes, so always use the dark token set
-      const theme: ShikiTheme = 'github-light'
-
-      const html = highlighter.codeToHtml(code, {
-        lang: 'typescript',
-        theme
-      })
-
-      // Post-process to add DOL-specific highlighting
-      let processed = html
-
-      // Highlight DOL keywords
-      DOL_KEYWORDS.forEach(keyword => {
-        const regex = new RegExp(`\\b(${keyword})\\b`, 'g')
-        processed = processed.replace(regex, `<span class="dol-keyword">$1</span>`)
-      })
-
-      // Highlight DOL types
-      DOL_TYPES.forEach(type => {
-        const regex = new RegExp(`\\b(${type})\\b`, 'g')
-        processed = processed.replace(regex, `<span class="dol-type">$1</span>`)
-      })
-
-      setHighlightedCode(processed)
-    } catch {
-      setHighlightedCode(escapeHtml(code))
-    }
-  }, [code, highlighter])
 
   // Validate output against expected
   useEffect(() => {
@@ -293,6 +202,7 @@ export default function DOLRepl({
       <div className="dol-repl-toolbar">
         <div className="dol-repl-toolbar-left">
           <span className="dol-repl-badge">DOL</span>
+          {badge && <span className="dol-repl-badge dol-repl-badge-muted">{badge}</span>}
           {readOnly && <span className="dol-repl-badge dol-repl-badge-muted">Read Only</span>}
           {expectedOutput && (
             <span className={cn(
@@ -365,7 +275,7 @@ export default function DOLRepl({
             ref={preRef}
             className="dol-repl-pre"
             aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: highlightedCode + '\n' }}
+            dangerouslySetInnerHTML={{ __html: highlight(code) + '\n' }}
           />
 
           {/* Textarea for editing */}
@@ -382,7 +292,7 @@ export default function DOLRepl({
             autoCorrect="off"
             autoCapitalize="off"
             placeholder="// Write your DOL code here..."
-            aria-label={title ? `DOL code: ${title}` : 'DOL code'}
+            aria-label={`DOL code${title ? `: ${title}` : ''}`}
           />
         </div>
       </div>
@@ -492,19 +402,6 @@ export default function DOLRepl({
       )}
     </div>
   )
-}
-
-// ============================================================================
-// Utility Functions
-// ============================================================================
-
-function escapeHtml(text: string): string {
-  return text
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;')
 }
 
 // ============================================================================

@@ -1,0 +1,13 @@
+// lesson: checks
+module dol.token @ 0.4.0
+
+docs {
+  Token span tracks the location of tokens in source code.
+}
+
+/// Source location information
+pub gen Span {
+  has start: u32
+  has end: u32
+  has file_id: u32
+}

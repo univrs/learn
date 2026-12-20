@@ -1,0 +1,17 @@
+// lesson: runs = 0
+/// Dividing by zero would stop the program
+pub fun can_divide(b: i64) -> bool {
+  b != 0
+}
+
+pub fun divide_or(a: i64, b: i64, fallback: i64) -> i64 {
+  if can_divide(b) {
+    a / b
+  } else {
+    fallback
+  }
+}
+
+fun main() -> i64 {
+  divide_or(42, 0, 0)
+}

@@ -1,0 +1,10 @@
+// lesson: checks
+pub system MyceliumNetwork {
+  state nodes: Map<u64, MyceliumNode>
+  state edges: Vec<HyphalSegment>
+  state next_id: u64
+
+  docs {
+    Complete mycelium network simulation.
+  }
+}

@@ -1,0 +1,15 @@
+// lesson: runs = 61
+fun main() -> i64 {
+  // Lambda syntax: |params| body
+  val double = |x: i64| x * 2
+  val add = |a: i64, b: i64| a + b
+
+  // Block lambdas for complex logic
+  val calculate = |x: i64| {
+    val squared = x * x
+    val doubled = squared * 2
+    doubled + 1
+  }
+
+  add(double(21), calculate(3))
+}

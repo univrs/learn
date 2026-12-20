@@ -1,0 +1,13 @@
+// lesson: checks
+gen identity.cryptographic {
+  identity has keypair
+  identity has algorithm
+
+  identity is immutable
+  identity is verifiable
+}
+
+docs {
+  A cryptographic identity is an entity that cannot change (immutable)
+  and can be verified through cryptographic proofs (verifiable).
+}

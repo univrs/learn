@@ -18,27 +18,16 @@ In the previous lesson, we declared properties without specifying their types. D
 DOL has two syntactic styles:
 
 **Simple DOL** - untyped properties:
-```dol
-gen hello.world {
-  message has content
-  message has sender
-}
-```
+<Dol src="values-types/simple" />
 
 **Typed (Full DOL)** - with type annotations:
-```dol
-pub gen Message {
-  has content: string
-  has sender: string
-  has timestamp: u64
-}
-```
+<Dol src="values-types/typed" />
 
 Typed genes provide stronger guarantees and enable code generation to target languages like Rust.
 
 ## Primitive Types
 
-DOL includes these primitive types:
+DOL includes these primitive types. Programs can run with `i32`, `i64`, `u64`, `f32`, `f64`, `bool` and `string` today. The other number types can be declared as fields, but don't run yet. The 8-bit and 16-bit types and `u32` are planned for DOL 0.8.5:
 
 | Type | Description | Examples |
 |------|-------------|----------|
@@ -55,20 +44,7 @@ The older PascalCase names (`Int64`, `String`, `Bool`, `Void`, ...) still parse 
 
 Here's a typed gen from the DOL codebase:
 
-```dol
-module dol.token @ 0.4.0
-
-docs {
-  Token span tracks the location of tokens in source code.
-}
-
-/// Source location information
-pub gen Span {
-  has start: u32
-  has end: u32
-  has file_id: u32
-}
-```
+<Dol src="values-types/span" />
 
 Note the differences from simple genes:
 - `module ... @ version` declares the module and version
@@ -80,18 +56,7 @@ Note the differences from simple genes:
 
 DOL has built-in collection types:
 
-```dol
-pub gen Container {
-  has tags: Vec<string>
-  has metadata: Map<string, string>
-  has resources: Option<ResourceSpec>
-}
-
-docs {
-  Containers can have multiple tags, key-value metadata,
-  and an optional resource specification.
-}
-```
+<Dol src="values-types/collection-fields" />
 
 | Type | Description |
 |------|-------------|
@@ -104,87 +69,23 @@ docs {
 
 Define enumerated types inline with `enum`:
 
-```dol
-/// Container lifecycle states
-pub gen ContainerState {
-  type: enum {
-    Created,
-    Starting,
-    Running,
-    Paused,
-    Stopping,
-    Stopped,
-    Removing,
-    Removed
-  }
-}
-
-docs {
-  ContainerState represents the discrete states a container
-  can exist in during its lifecycle. Transitions between
-  states are atomic and authenticated.
-}
-```
+<Dol src="values-types/container-state" />
 
 Enum variants can also carry data:
 
-```dol
-pub gen Change {
-  type: enum {
-    /// Field added
-    Added { name: string, ty: TypeExpr, default_value: Option<Expr> },
-    /// Field removed
-    Removed { name: string },
-    /// Field type changed
-    Changed { name: string, from: TypeExpr, to: TypeExpr },
-    /// Field renamed
-    Renamed { old_name: string, new_name: string }
-  }
-  has span: Span
-}
-
-docs {
-  A Change describes a single modification in an evolution,
-  tracking schema migrations between versions.
-}
-```
+<Dol src="values-types/change" />
 
 ## Generic Types
 
 Type parameters on genes are accepted by the parser. **Note:** in v0.8.2 they are parsed and then discarded (not yet recorded in the AST or checked), so treat this as documentation of intent:
 
-```dol
-/// Generic field within a gene
-pub gen Field<T> {
-  has name: string
-  has value: T
-  has is_pub: bool = false
-  has span: Span
-}
-
-docs {
-  A Field represents a named component of a gen with an
-  optional default value. The type parameter T allows
-  fields to hold any type.
-}
-```
+<Dol src="values-types/generic-field" />
 
 ## Default Values
 
 Fields can have default values:
 
-```dol
-pub gen GeneDecl {
-  has name: string
-  has is_pub: bool = false
-  has type_params: Vec<TypeParam> = []
-  has fields: Vec<Field>
-  has methods: Vec<FunctionDecl>
-  has constraints: Vec<ConstraintDecl>
-  has exegesis: Option<string>
-  has span: Span
-}
-```
+<Dol src="values-types/defaults" />
 
 When `is_pub` is not specified, it defaults to `false`. When `type_params` is not specified, it defaults to an empty list.
 
@@ -192,50 +93,13 @@ When `is_pub` is not specified, it defaults to `false`. When `type_params` is no
 
 For types that reference themselves, use `Box<T>`:
 
-```dol
-pub gen TypeExpr {
-  type: enum {
-    /// Simple type
-    Named { path: Vec<string> },
-
-    /// Generic: Vec<T>, Map<K, V>
-    Generic { name: string, args: Vec<TypeExpr> },
-
-    /// Function: (A, B) -> C
-    Function { params: Vec<TypeExpr>, ret: Box<TypeExpr> },
-
-    /// Tuple: (A, B, C)
-    Tuple { elements: Vec<TypeExpr> },
-
-    /// Optional: T?
-    Optional { inner: Box<TypeExpr> }
-  }
-  has span: Span
-}
-
-docs {
-  TypeExpr represents types in DOL source code. Recursive
-  types like Function and Optional use Box<T> to avoid
-  infinite size at compile time.
-}
-```
+<Dol src="values-types/recursive" />
 
 ## Self Type
 
-Inside genes and traits, `Self` refers to the current type:
+Inside genes and traits, `Self` refers to the current type. The compiler reads methods like this one, but can't run them yet:
 
-```dol
-pub gen Point {
-  has x: f64
-  has y: f64
-
-  fun distance_to(other: Self) -> f64 {
-    val dx = this.x - other.x
-    val dy = this.y - other.y
-    return (dx * dx + dy * dy).sqrt()
-  }
-}
-```
+<Dol src="values-types/self-type" />
 
 ## Reference Types and Type Aliases
 
@@ -261,17 +125,7 @@ Create a typed gen for a "blog post" with:
 - `tags: Vec<string>`
 - `published_at: Option<u64>`
 
-```dol
-module blog @ 1.0.0
-
-pub gen BlogPost {
-  // Your typed fields here...
-}
-
-docs {
-  // Your explanation here...
-}
-```
+<Dol src="values-types/practice" />
 
 ## Next Steps
 

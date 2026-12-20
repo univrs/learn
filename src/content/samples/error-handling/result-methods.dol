@@ -1,0 +1,8 @@
+// lesson: planned
+pub fun checked_div(a: i64, b: i64) -> Result<i64, string> {
+  if b == 0 { Err("divide by zero") } else { Ok(a / b) }
+}
+
+fun main() -> i64 {
+  checked_div(1, 0).unwrap_or(7)
+}

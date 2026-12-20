@@ -13,287 +13,114 @@ next: "/dol/tutorials/006-traits-constraints"
 
 DOL provides powerful collection types and functional operations for working with data. This lesson covers lists, maps, and the functional programming patterns used throughout DOL.
 
-> **Status (v0.8.2):** every snippet in this lesson parses, but DOL has no implemented standard library yet, so methods such as `push`, `map`, `filter`, `reduce` and `iter` are illustrative. The WASM backend does not yet compile lambdas or list literals.
+> **What runs today:** lists of numbers, `len()`, reading an item by its index, and `for` loops. Methods such as `push`, `map`, `filter` and `reduce` don't run yet, and neither do `Map` and `Option`. Each section shows what works now, then the planned form.
 
 ## List
 
 An ordered sequence of elements:
 
-```dol
-pub gen MyceliumNode {
-  has id: u64
-  has tips: Vec<HyphalTip>
-  has connections: Vec<u64>
-  has stored_nutrients: Nutrient
-
-  docs {
-    A node in the mycelium network graph.
-    Can be a tip (edge), relay (path), or junction (branch).
-  }
-}
-```
+<Dol src="collections/list-fields" />
 
 ### Creating Lists
 
-```dol
-// Empty list
-val empty: Vec<i64> = []
-
-// List with elements
-val numbers = [1, 2, 3, 4, 5]
-```
+<Dol src="collections/create-list" />
 
 ### List Operations
 
-```dol
-var items = [1, 2, 3]
+<Dol src="collections/list-access" />
 
-// Access by index
-val first = items[0]        // 1
-val last = items[items.len() - 1]  // 3
+Adding an item doesn't work yet:
 
-// Length
-val count = items.len()     // 3
-
-// Add elements (requires var)
-items.push(4)               // [1, 2, 3, 4]
-
-// Check membership
-val has_two = items.contains(2)  // true
-```
+<Dol src="collections/list-push" />
 
 ## Map
 
 Key-value pairs:
 
-```dol
-pub system MyceliumNetwork {
-  state nodes: Map<u64, MyceliumNode>
-  state edges: Vec<HyphalSegment>
-  state next_id: u64
-
-  docs {
-    Complete mycelium network simulation.
-  }
-}
-```
+<Dol src="collections/map-state" />
 
 ### Map Operations
 
-```dol
-// Create a map
-var scores: Map<string, i64> = Map.new()
-
-// Insert values
-scores.insert("Alice", 100)
-scores.insert("Bob", 85)
-
-// Get value
-val alice_score = scores.get("Alice")  // Some(100)
-val unknown = scores.get("Charlie")    // None
-
-// Check key exists
-val has_bob = scores.contains_key("Bob")  // true
-```
+<Dol src="collections/map-operations" />
 
 ## Option
 
 Represents a value that may or may not exist:
 
-```dol
-pub gen GeneDecl {
-  has name: string
-  has type_def: Option<TypeExpr>
-  has exegesis: Option<string>
-  has span: Span
-}
-```
+<Dol src="collections/option-fields" />
 
 ### Working with Option
 
-```dol
-val maybe_value: Option<i64> = Some(42)
-val nothing: Option<i64> = None
-
-// Pattern match
-match maybe_value {
-  Some(v) => v,
-  None => 0
-}
-
-// Unwrap with default
-val value = maybe_value.unwrap_or(0)
-
-// Map over Option
-val doubled = maybe_value.map(|v| v * 2)  // Some(84)
-
-// Chain operations
-val result = maybe_value
-  .filter(|v| v > 10)
-  .map(|v| v * 2)
-  .unwrap_or(0)
-```
+<Dol src="collections/option" />
 
 ## Functional Methods
 
-DOL collections support functional programming patterns:
+These patterns process a whole list. Write them as loops today:
 
 ### Map
 
 Transform each element:
 
-```dol
-val numbers = [1, 2, 3, 4, 5]
-val doubled = numbers.map(|n| n * 2)  // [2, 4, 6, 8, 10]
+<Dol src="collections/map-loop" />
 
-// From the codebase
-val call_args = args.map(|arg| CallArg {
-  name: None,
-  value: arg,
-  span: span.clone()
-})
-```
+The planned form:
+
+<Dol src="collections/map" />
 
 ### Filter
 
 Keep elements matching a predicate:
 
-```dol
-fun evens() -> Vec<i64> {
-  val numbers = [1, 2, 3, 4, 5, 6]
-  return numbers.filter(|n| n % 2 == 0)  // [2, 4, 6]
-}
+<Dol src="collections/filter-loop" />
 
-// From the codebase
-fun has_enough_branching_points() -> bool {
-  val branch_count = this.nodes.values()
-    .filter(|n| n.is_branching_point())
-    .len()
-  return branch_count > 10
-}
-```
+The planned form:
+
+<Dol src="collections/filter" />
 
 ### Reduce / Fold
 
 Combine all elements into one:
 
-```dol
-fun total() -> i64 {
-  val numbers = [1, 2, 3, 4, 5]
-  return numbers.reduce(0, |acc, n| acc + n)  // 15
-}
+<Dol src="collections/reduce-loop" />
 
-// From the codebase
-fun calculate_biomass() -> f64 {
-  val node_mass = sum(this.nodes.values().map(|n| n.stored_nutrients.total_mass()))
-  val edge_mass = sum(this.edges.map(|e| e.length() * e.diameter * 0.1))
-  return node_mass + edge_mass
-}
-```
+The planned form:
+
+<Dol src="collections/reduce" />
 
 ### Find
 
 Find first matching element:
 
-```dol
-val numbers = [1, 2, 3, 4, 5]
-val first_even = numbers.find(|n| n % 2 == 0)  // Some(2)
-val first_big = numbers.find(|n| n > 10)        // None
-```
+<Dol src="collections/find-loop" />
 
 ### Any / All
 
 Check if any or all elements match:
 
-```dol
-val numbers = [1, 2, 3, 4, 5]
-
-val has_even = numbers.any(|n| n % 2 == 0)  // true
-val all_positive = numbers.all(|n| n > 0)   // true
-val all_even = numbers.all(|n| n % 2 == 0)  // false
-```
+<Dol src="collections/any-loop" />
 
 ## Chaining Operations
 
-Combine multiple operations fluently:
+The planned methods can be chained:
 
-```dol
-pub fun can_fruit() -> bool {
-  return this.total_biomass > 100.0 &&
-         this.nodes.len() > 50 &&
-         this.has_enough_branching_points()
-}
-
-fun has_enough_branching_points() -> bool {
-  val branch_count = this.nodes.values()
-    .filter(|n| n.is_branching_point())
-    .len()
-  return branch_count > 10
-}
-```
-
-## Iterators
-
-Collections can be converted to iterators for lazy evaluation:
-
-```dol
-// Lazy iteration - only computes what's needed
-val result = large_list
-  .iter()
-  .filter(|x| expensive_check(x))
-  .take(10)  // Only computes first 10 matches
-  .collect()
-```
+<Dol src="collections/chaining" />
 
 ## Working with Nested Collections
 
-```dol
-pub gen DolFile {
-  has declarations: Vec<Decl>
-  has span: Span
-}
-
-// Flatten nested structures
-fun all_fields(declarations: Vec<Decl>) -> Vec<Field> {
-  return declarations
-    .filter_map(|d| match d {
-      Decl.Gene(decl) => Some(decl.fields),
-      _ => None
-    })
-    .flatten()
-    .collect()
-}
-```
+<Dol src="collections/nested-fields" />
 
 ## Key Takeaways
 
-- `Vec<T>` is an ordered sequence with `push`, `len`, `get`
-- `Map<K, V>` is key-value storage with `insert`, `get`, `contains_key`
-- `Option<T>` represents optional values (`Some(v)` or `None`)
-- Use `map`, `filter`, `reduce` for functional transformations
-- Chain operations for expressive, readable code
-- Iterators provide lazy evaluation for efficiency
+- `Vec<T>` is an ordered list. `len()`, `items[0]` and `for` work today
+- Use a `for` loop to transform, filter, total or search a list
+- `Map<K, V>` and `Option<T>` can be declared as fields, but can't be used in running code yet
+- `push`, `map`, `filter` and `reduce` are planned
 
 ## Practice Exercise
 
-Create a function that processes a list of nodes:
+Finish the loop:
 
-```dol
-pub gen Node {
-  has id: u64
-  has value: i64
-  has active: bool
-}
-
-pub fun process_nodes(nodes: Vec<Node>) -> i64 {
-  // Return the sum of values for all active nodes
-  // whose value is greater than 10
-  nodes
-    .filter(|n| n.active && n.value > 10)
-    .map(|n| n.value)
-    .reduce(0, |acc, v| acc + v)
-}
-```
+<Dol src="collections/practice" />
 
 ## Next Steps
 

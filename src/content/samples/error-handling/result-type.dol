@@ -1,0 +1,12 @@
+// lesson: checks
+pub gen Result<T, E> {
+  type: enum {
+    Ok { value: T },
+    Err { error: E }
+  }
+
+  docs {
+    Result represents success (Ok) or failure (Err).
+    Callers handle success and failure explicitly.
+  }
+}

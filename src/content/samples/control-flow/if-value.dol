@@ -1,0 +1,6 @@
+// lesson: runs = 70
+fun main() -> i64 {
+  val is_member = true
+  val price = if is_member { 70 } else { 100 }
+  price
+}

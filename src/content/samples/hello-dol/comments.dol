@@ -1,0 +1,8 @@
+// lesson: checks
+// Single-line comment
+-- Also a single-line comment
+
+/// Lines starting with /// are ordinary line comments too
+gen comment.example {
+  example has comments
+}

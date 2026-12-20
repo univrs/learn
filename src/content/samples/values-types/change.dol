@@ -1,0 +1,19 @@
+// lesson: checks
+pub gen Change {
+  type: enum {
+    /// Field added
+    Added { name: string, ty: TypeExpr, default_value: Option<Expr> },
+    /// Field removed
+    Removed { name: string },
+    /// Field type changed
+    Changed { name: string, from: TypeExpr, to: TypeExpr },
+    /// Field renamed
+    Renamed { old_name: string, new_name: string }
+  }
+  has span: Span
+}
+
+docs {
+  A Change describes a single modification in an evolution,
+  tracking schema migrations between versions.
+}

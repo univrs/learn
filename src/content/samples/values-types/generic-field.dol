@@ -1,0 +1,14 @@
+// lesson: checks
+/// Generic field within a gene
+pub gen Field<T> {
+  has name: string
+  has value: T
+  has is_pub: bool = false
+  has span: Span
+}
+
+docs {
+  A Field represents a named component of a gen with an
+  optional default value. The type parameter T allows
+  fields to hold any type.
+}

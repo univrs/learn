@@ -1,0 +1,15 @@
+// lesson: checks
+pub gen ValidationError {
+  type: enum {
+    /// Field is missing
+    MissingField { name: string },
+    /// Value out of range
+    OutOfRange { field: string, min: i64, max: i64, actual: i64 },
+    /// Invalid format
+    InvalidFormat { field: string, expected: string }
+  }
+
+  docs {
+    Validation errors with detailed context about what went wrong.
+  }
+}

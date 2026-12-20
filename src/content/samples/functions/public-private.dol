@@ -1,0 +1,18 @@
+// lesson: runs = 9
+// Marked public
+pub fun increment(value: i64, max: i64) -> i64 {
+  if is_below(value, max) {
+    value + 1
+  } else {
+    max
+  }
+}
+
+// Unmarked (private by intent)
+fun is_below(value: i64, max: i64) -> bool {
+  return value < max
+}
+
+fun main() -> i64 {
+  increment(8, 10)
+}

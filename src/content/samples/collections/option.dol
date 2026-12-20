@@ -1,0 +1,11 @@
+// lesson: planned
+pub fun half(n: i64) -> Option<i64> {
+  if n % 2 == 0 { Some(n / 2) } else { None }
+}
+
+fun main() -> i64 {
+  match half(42) {
+    Some(x) => x,
+    None => 0
+  }
+}

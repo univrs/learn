@@ -1,0 +1,7 @@
+// lesson: checks
+pub gen GeneDecl {
+  has name: string
+  has type_def: Option<TypeExpr>
+  has exegesis: Option<string>
+  has span: Span
+}

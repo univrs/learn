@@ -1,0 +1,16 @@
+// lesson: runs = 600
+mod myproject.auth @ 1.0.0
+
+// Only expose what users need
+pub fun seconds_left(expires_at: i64, now: i64) -> i64 {
+  at_least_zero(expires_at - now)
+}
+
+// Keep implementation private
+fun at_least_zero(n: i64) -> i64 {
+  if n < 0 { 0 } else { n }
+}
+
+fun main() -> i64 {
+  seconds_left(1600, 1000)
+}

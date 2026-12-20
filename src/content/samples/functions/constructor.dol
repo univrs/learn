@@ -1,0 +1,15 @@
+// lesson: planned
+pub gen Point {
+  has x: i64
+  has y: i64
+}
+
+/// Create the point where the axes cross
+pub fun origin() -> Point {
+  Point { x: 0, y: 0 }
+}
+
+fun main() -> i64 {
+  let p = origin()
+  p.x + p.y
+}

@@ -1,0 +1,14 @@
+// lesson: planned
+pub gen Rectangle {
+  has width: i64
+  has height: i64
+
+  fun area() -> i64 {
+    return this.width * this.height
+  }
+}
+
+fun main() -> i64 {
+  let r = Rectangle { width: 3, height: 4 }
+  r.area()
+}

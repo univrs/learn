@@ -11,396 +11,85 @@ next: "/dol/tutorials/008-modules-imports"
 
 # Error Handling
 
-DOL uses explicit error handling with `Option` and `Result` types. This approach makes errors visible in your code.
+DOL's design handles errors with the `Option` and `Result` types, which make errors visible in your code.
 
-> **Note (v0.8.2):** the validator does not yet enforce types, so the compiler will not stop you from ignoring an `Option` or `Result`. Treat the patterns below as conventions.
+> **Not ready yet.** In DOL 0.8.3 you can declare these types, but programs that use `Some`, `None`, `Ok`, `Err` or `?` don't compile. This lesson shows what works today, then how the planned version will look.
+
+## What Works Today: Check First
+
+Test for the problem before it happens, and choose a fallback:
+
+<Dol src="error-handling/check-first" />
 
 ## The Option Type
 
 `Option<T>` represents a value that may or may not exist:
 
-```dol
-pub gen Option<T> {
-  type: enum {
-    Some { value: T },
-    None
-  }
-
-  docs {
-    Option represents an optional value. Some(value) indicates
-    presence, None indicates absence. This eliminates null
-    pointer errors by making optionality explicit.
-  }
-}
-```
-
-Type parameters on a `gen` (the `<T>` above) are accepted by the parser but not yet recorded in the AST in v0.8.2.
+<Dol src="error-handling/option-type" />
 
 ### Using Option in Genes
 
-```dol
-pub gen GeneDecl {
-  has name: string
-  has type_def: Option<TypeExpr>
-  has exegesis: Option<string>
-  has span: Span
-
-  docs {
-    A gen declaration with optional type definition
-    and optional exegesis block.
-  }
-}
-
-pub gen UserProfile {
-  has username: string
-  has email: string
-  has bio: Option<string>
-  has avatar_url: Option<string>
-
-  docs {
-    User profile where bio and avatar are optional.
-  }
-}
-```
+<Dol src="error-handling/option-fields" />
 
 ### Working with Option
 
 Pattern match to safely extract values:
 
-```dol
-pub fun greet_user(name: Option<string>) -> string {
-  match name {
-    Some(n) => {
-      return "Hello, " + n + "!"
-    },
-    None => {
-      return "Hello, stranger!"
-    }
-  }
-}
-```
+<Dol src="error-handling/option-match" />
 
 ### Option Methods
 
-Methods such as `unwrap_or`, `map` and `and_then` are illustrative in v0.8.2: they parse, but DOL has no implemented standard library yet.
+Methods will give you a shorter way to do the same:
 
-```dol
-val maybe_value: Option<i64> = Some(42)
-val nothing: Option<i64> = None
-
-// Unwrap with default
-val value = maybe_value.unwrap_or(0)  // 42
-val default = nothing.unwrap_or(0)    // 0
-
-// Map over Option
-val doubled = maybe_value.map(|v| v * 2)  // Some(84)
-
-// Chain operations
-val result = maybe_value
-  .filter(|v| v > 10)
-  .map(|v| v * 2)
-  .unwrap_or(0)  // 84
-```
+<Dol src="error-handling/option-methods" />
 
 ## The Result Type
 
 `Result<T, E>` represents an operation that may succeed or fail:
 
-```dol
-pub gen Result<T, E> {
-  type: enum {
-    Ok { value: T },
-    Err { error: E }
-  }
+<Dol src="error-handling/result-type" />
 
-  docs {
-    Result represents success (Ok) or failure (Err).
-    Callers handle success and failure explicitly.
-  }
-}
-```
+### Returning and Matching a Result
 
-### Functions that Return Result
-
-```dol
-pub gen ParseError {
-  has message: string
-  has position: u32
-  has span: Span
-
-  docs {
-    Error returned when parsing fails.
-  }
-}
-
-pub fun parse_int(text: string) -> Result<i64, ParseError> {
-  if text.is_empty() {
-    return Err(ParseError {
-      message: "Empty string",
-      position: 0,
-      span: Span.empty()
-    })
-  }
-  // Parse the string to integer (simplified example)
-  let value = text.parse_int64()?
-  return Ok(value)
-}
-```
-
-### Pattern Matching on Result
-
-```dol
-pub fun process_input(text: string) -> string {
-  val result = parse_int(text)
-
-  match result {
-    Ok(value) => {
-      return "Parsed: " + value.to_string()
-    },
-    Err(error) => {
-      return "Error: " + error.message
-    }
-  }
-}
-```
+<Dol src="error-handling/result" />
 
 ### Result Methods
 
-```dol
-val success: Result<i64, string> = Ok(42)
-val failure: Result<i64, string> = Err("not found")
-
-// Check status
-val is_ok = success.is_ok()    // true
-val is_err = failure.is_err()  // true
-
-// Unwrap with default
-val value = failure.unwrap_or(0)  // 0
-
-// Map success value
-val doubled = success.map(|v| v * 2)  // Ok(84)
-
-// Map error
-val with_context = failure.map_err(|e| "Parse failed: " + e)
-```
+<Dol src="error-handling/result-methods" />
 
 ## The ? Operator
 
 The `?` operator provides clean error propagation:
 
-```dol
-pub fun parse_config(text: string) -> Result<Config, Error> {
-  val name = parse_name(text)?   // Returns Err early if parse fails
-  val port = parse_port(text)?   // Returns Err early if parse fails
-  val host = parse_host(text)?   // Returns Err early if parse fails
+<Dol src="error-handling/question" />
 
-  Ok(Config { name: name, port: port, host: host })
-}
-```
+Without `?`, the same function is longer:
 
-Without `?`, the same code would be verbose:
-
-```dol
-pub fun parse_config_verbose(text: string) -> Result<Config, Error> {
-  val name = match parse_name(text) {
-    Ok(n) => n,
-    Err(e) => { return Err(e) }
-  }
-
-  val port = match parse_port(text) {
-    Ok(p) => p,
-    Err(e) => { return Err(e) }
-  }
-
-  val host = match parse_host(text) {
-    Ok(h) => h,
-    Err(e) => { return Err(e) }
-  }
-
-  Ok(Config { name: name, port: port, host: host })
-}
-```
+<Dol src="error-handling/without-question" />
 
 ## Error Types with Enums
 
 Define rich error types using enum variants:
 
-```dol
-pub gen ValidationError {
-  type: enum {
-    /// Field is missing
-    MissingField { name: string },
-    /// Value out of range
-    OutOfRange { field: string, min: i64, max: i64, actual: i64 },
-    /// Invalid format
-    InvalidFormat { field: string, expected: string },
-    /// Type mismatch
-    TypeMismatch { expected: string, actual: string }
-  }
-  has span: Span
-
-  docs {
-    Validation errors with detailed context about what went wrong.
-  }
-}
-
-pub fun validate_age(value: i64) -> Result<i64, ValidationError> {
-  if value < 0 || value > 150 {
-    return Err(ValidationError {
-      type: ValidationError.OutOfRange {
-        field: "age",
-        min: 0,
-        max: 150,
-        actual: value
-      },
-      span: Span.empty()
-    })
-  }
-  return Ok(value)
-}
-```
+<Dol src="error-handling/error-type" />
 
 ### Handling Different Error Variants
 
-```dol
-pub fun handle_validation(result: Result<User, ValidationError>) -> string {
-  match result {
-    Ok(user) => {
-      return "Valid user: " + user.name
-    },
-    Err(error) => {
-      match error.type {
-        ValidationError.MissingField(name) => {
-          return "Missing required field: " + name
-        },
-        ValidationError.OutOfRange(field, min, max, actual) => {
-          return field + " must be between " + min.to_string() +
-                 " and " + max.to_string() + ", got " + actual.to_string()
-        },
-        ValidationError.InvalidFormat(field, expected) => {
-          return field + " has invalid format, expected: " + expected
-        },
-        ValidationError.TypeMismatch(expected, actual) => {
-          return "Type mismatch: expected " + expected + ", got " + actual
-        }
-      }
-    }
-  }
-}
-```
-
-> **Note (v0.8.2):** struct-style patterns such as `Variant { field }` and struct-literal shorthand such as `Config { name }` do not parse yet. Bind variant fields positionally, as above, and write struct literals with explicit `field: value` pairs.
-
-## Converting Between Option and Result
-
-```dol
-// Option to Result
-val maybe: Option<i64> = Some(42)
-val result: Result<i64, string> = maybe.ok_or("No value found")
-
-// Result to Option
-val res: Result<i64, string> = Ok(42)
-val opt: Option<i64> = res.ok()  // Some(42)
-
-val err: Result<i64, string> = Err("failed")
-val none: Option<i64> = err.ok()  // None
-```
-
-## Chaining Fallible Operations
-
-```dol
-pub fun process_data(input: string) -> Result<Output, Error> {
-  parse(input)
-    .and_then(|parsed| validate(parsed))
-    .and_then(|valid| transform(valid))
-    .map(|transformed| Output { data: transformed })
-}
-```
-
-Or with the `?` operator:
-
-```dol
-pub fun process_data(input: string) -> Result<Output, Error> {
-  val parsed = parse(input)?
-  val valid = validate(parsed)?
-  val transformed = transform(valid)?
-  Ok(Output { data: transformed })
-}
-```
-
-## Error Context
-
-Add context to errors for better debugging:
-
-```dol
-pub fun load_config(path: string) -> Result<Config, Error> {
-  val content = read_file(path)
-    .map_err(|e| Error {
-      message: "Failed to read config file: " + e.message,
-      source: Some(Box.new(e))
-    })?
-
-  val cfg = parse_config(content)
-    .map_err(|e| Error {
-      message: "Failed to parse config: " + e.message,
-      source: Some(Box.new(e))
-    })?
-
-  Ok(cfg)
-}
-```
+<Dol src="error-handling/error-variants" />
 
 ## Key Takeaways
 
 - `Option<T>` represents optional values (`Some(v)` or `None`)
 - `Result<T, E>` represents success (`Ok(v)`) or failure (`Err(e)`)
-- Pattern match to safely handle both cases
-- Use `?` to propagate errors cleanly
-- `map`, `and_then`, `unwrap_or` transform values
-- Define rich error types with enum variants
-- Add context to errors for debugging
+- Today, check for problems first and choose a fallback
+- Matching on these types, and the `?` operator, are planned
+- Error types can already be declared with enum variants
 
 ## Practice Exercise
 
-Create error handling for a user registration system:
+Write the check, using what works today. When it's right, Run gives `true`:
 
-```dol
-pub gen RegistrationError {
-  type: enum {
-    // Add variants for:
-    // - InvalidEmail { email: string }
-    // - WeakPassword { reason: string }
-    // - UsernameTaken { username: string }
-    // - AgeTooYoung { age: i64, minimum: i64 }
-  }
-  has span: Span
-
-  docs {
-    // Your explanation here
-  }
-}
-
-pub fun validate_email(email: string) -> Result<string, RegistrationError> {
-  // Check email contains @
-  // Return Ok(email) or Err(InvalidEmail)
-}
-
-pub fun validate_password(password: string) -> Result<string, RegistrationError> {
-  // Check password length >= 8
-  // Return Ok(password) or Err(WeakPassword)
-}
-
-pub fun register_user(
-  email: string,
-  password: string,
-  age: i64
-) -> Result<User, RegistrationError> {
-  // Use ? to chain validations
-  let valid_email = validate_email(email)?
-  let valid_password = validate_password(password)?
-  // ... create and return user
-}
-```
+<Dol src="error-handling/practice" />
 
 ## Next Steps
 

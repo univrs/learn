@@ -1,0 +1,23 @@
+// lesson: checks
+mod blog.types @ 1.0.0
+
+pub gen Post {
+  has id: u64
+  has title: string
+  has content: string
+  has author_id: u64
+  has published_at: Option<u64>
+  has tags: Vec<string>
+
+  docs {
+    A blog post with optional publication date.
+  }
+}
+
+pub gen Author {
+  // Add fields: id, name, email, bio
+}
+
+pub gen Comment {
+  // Add fields: id, post_id, author_id, content, created_at
+}

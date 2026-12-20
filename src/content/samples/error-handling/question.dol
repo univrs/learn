@@ -1,0 +1,16 @@
+// lesson: planned
+pub fun checked_div(a: i64, b: i64) -> Result<i64, string> {
+  if b == 0 { Err("divide by zero") } else { Ok(a / b) }
+}
+
+pub fun twice(a: i64, b: i64) -> Result<i64, string> {
+  let q = checked_div(a, b)?  // Returns the Err early
+  Ok(q * 2)
+}
+
+fun main() -> i64 {
+  match twice(42, 2) {
+    Ok(v) => v,
+    Err(e) => 0
+  }
+}

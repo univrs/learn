@@ -1,0 +1,12 @@
+// lesson: checks
+rule resource.allocation {
+  used never exceeds_allocation
+  allocated never exceeds_maximum
+  allocated never falls_below_minimum
+}
+
+docs {
+  Resource allocation constraints ensure resources stay within
+  defined bounds. Used resources cannot exceed allocation, and
+  allocation must stay between minimum and maximum limits.
+}

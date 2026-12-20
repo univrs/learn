@@ -89,4 +89,4 @@ export interface Cell { source: string; prelude?: string; expect: string | 'chec
 **Files:** Create `.github/workflows/check.yml`.
 
 - [x] On `pull_request` and on pushes to `main`: Node 22, `npm ci`, `npm run build`, `npm run test:unit`, then the playground browser tests against `vite preview`.
-- [ ] Open the pull request. All checks green, then merge, and check the live playground.
+- [x] Open the pull request. All checks green, then merge, and check the live playground.

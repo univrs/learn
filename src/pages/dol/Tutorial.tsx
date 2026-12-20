@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock } from "lucide-react";
 import { Suspense, lazy, useMemo } from "react";
 import { MDXProvider } from "@mdx-js/react";
+import Dol from "../../components/Dol";
 
 // Tutorial metadata - matches the actual MDX files
 const tutorials = [
@@ -45,7 +46,7 @@ const tutorials = [
     {
         slug: "007-error-handling",
         title: "Error Handling",
-        description: "Handle errors with Option, Result, and pattern matching",
+        description: "Check for errors today, and see the planned Option and Result",
         duration: "15 min",
     },
     {
@@ -58,6 +59,7 @@ const tutorials = [
 
 // MDX components for styling
 const mdxComponents = {
+    Dol,
     h1: (props: React.HTMLAttributes<HTMLHeadingElement>) => (
         <h1
             {...props}

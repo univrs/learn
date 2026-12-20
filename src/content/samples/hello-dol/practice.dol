@@ -1,0 +1,8 @@
+// lesson: checks
+gen account.user {
+  // Your declarations here...
+}
+
+docs {
+  // Your explanation here...
+}

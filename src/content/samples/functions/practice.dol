@@ -1,0 +1,12 @@
+// lesson: runs = 12.0
+pub fun area(width: f64, height: f64) -> f64 {
+  width * height
+}
+
+// Add these functions, then call them from main():
+// 1. perimeter(width: f64, height: f64) -> f64
+// 2. is_square(width: f64, height: f64) -> bool
+
+fun main() -> f64 {
+  area(3.0, 4.0)
+}

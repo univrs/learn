@@ -1,0 +1,13 @@
+// lesson: runs = 47
+pub fun add(a: i64, b: i64) -> i64 {
+  a + b  // No semicolon = return this value
+}
+
+pub fun multiply(x: i64, y: i64) -> i64 {
+  val result = x * y
+  result  // Explicitly return result
+}
+
+fun main() -> i64 {
+  add(5, multiply(6, 7))
+}

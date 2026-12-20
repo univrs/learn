@@ -1,0 +1,5 @@
+// lesson: planned
+fun main() -> i64 {
+  val found: Option<i64> = Some(42)
+  found.map(|v: i64| v * 2).unwrap_or(0)
+}

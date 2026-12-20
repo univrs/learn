@@ -231,20 +231,6 @@
   color: var(--repl-text);
 }
 
-/* Override Shiki's pre styles */
-.dol-repl-pre pre {
-  margin: 0;
-  padding: 0;
-  background: transparent !important;
-  font-family: inherit;
-  font-size: inherit;
-  line-height: inherit;
-}
-
-.dol-repl-pre code {
-  font-family: inherit;
-}
-
 .dol-repl-textarea {
   z-index: 2;
   background: transparent;
@@ -280,6 +266,15 @@
 
 .dol-type {
   color: var(--spore-purple, var(--nx-accent)) !important;
+}
+
+.dol-string {
+  color: var(--repl-text) !important;
+  font-style: italic;
+}
+
+.dol-comment {
+  color: var(--repl-text-muted) !important;
 }
 
 /* ═══════════════════════════════════════════════════════════════

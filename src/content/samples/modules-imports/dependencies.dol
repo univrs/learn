@@ -1,0 +1,15 @@
+// lesson: checks
+system mycelium.network @0.2.0 {
+  // Exact version
+  requires transport.protocol = 0.1.0
+
+  // Minimum version
+  requires nutrient.model >= 0.0.1
+
+  uses MyceliumNode
+  uses HyphalSegment
+}
+
+docs {
+  Mycelium network with versioned dependencies.
+}
