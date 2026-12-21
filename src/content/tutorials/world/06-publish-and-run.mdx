@@ -1,0 +1,31 @@
+# Publish and Run on the Mesh
+
+> **You need a write account on nexus.univrs.io.** Publishing stores your world on the mesh, and running it on a node uses the node's fuel, so both need an account with write access. The public read-only account can't. These lessons haven't run the commands on this page; the outputs to expect are in [vudo's tutorials](https://github.com/univrs/vudo/tree/main/docs/tutorials).
+
+## Publish
+
+Put your account in the environment variable `vudo.toml` names. It stays out of your project and out of your shell history if you type it at a prompt:
+
+```bash
+read -rs NEXUS_AUTH && export NEXUS_AUTH    # type user:password, then Enter
+vudo publish
+```
+
+vudo builds, signs, and uploads the package. The node checks both signatures, stores the package under its content hash, and announces your name to the other nodes. `vudo publish` prints your Play URL: send it to anyone.
+
+## Run it on a node
+
+A node can run your world itself, headless, and answer with the tick and state hash it reached:
+
+```bash
+vudo summon <your public key>/my-world@0.1.0 --golden hold-d --local-check
+```
+
+- `--golden hold-d` sends the session from your `hold-d` test and expects its tick and hash from `vudo.toml`.
+- `--local-check` runs the same session on your machine first, the way a node does. If your run would go over the fuel budget, nothing is sent.
+
+If the node reaches the same hash, `vudo summon` says so. If not, it says `state hash mismatch` and exits with an error. A node never runs more than 50,000,000 fuel; your signed `[resources] fuel` in `manifest.toml` sets the budget.
+
+## What's next
+
+Your world now runs on more than one machine, and every machine can show it reached the same state. Stage 5, **Record and replay**, turns a run into a record anyone can replay and check. It opens when the platform's run records land.
