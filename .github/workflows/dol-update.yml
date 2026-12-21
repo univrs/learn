@@ -28,6 +28,10 @@ jobs:
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
+    defaults:
+      run:
+        # Not the default "bash -e": pipefail makes `npm run test:unit | tee` fail when a test fails.
+        shell: bash
     steps:
       - uses: actions/checkout@v4
 
