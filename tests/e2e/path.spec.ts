@@ -52,3 +52,12 @@ test('Publish and run on the mesh is open, and says which lessons need an accoun
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fetch a World from the Mesh');
   await expect(page.getByRole('link', { name: 'hello-dol on vudo.univrs.io' })).toHaveAttribute('href', /\/play\/[0-9a-f]{64}\/hello-dol@0\.2\.0$/);
 });
+
+test('Make it yours is open, and links the share page of the seed it grows', async ({ page }) => {
+  await page.goto('/path');
+  await expect(page.locator('#make-it-yours')).toContainText('Open');
+  await page.locator('#make-it-yours').getByRole('link', { name: 'Grow a Spirit Yourself' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Grow a Spirit Yourself');
+  await expect(page.getByRole('link', { name: 'the share page for that seed' })).toHaveAttribute('href', /imagine\.univrs\.io\/spirit\/d6e4dcb9[0-9a-f]{56}$/);
+  await expect(page.locator('a[rel="next"]')).toHaveCount(0);
+});
