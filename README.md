@@ -65,15 +65,12 @@ Interactive exploration of expressions, functions and genes.
 ### Identity (Beginner, 1 hour) - `/tutorials/identity`
 How Univrs knows who, following RFC 0005 (source: `content/tutorials/identity/`, rendered at `/tutorials/identity/<slug>`): why identity, how sign-in works, your Spirit is born, the road ahead. Community meeting slides at `/tutorials/identity/present`.
 
-### Unpublished drafts
+### Where lessons live
 
-The following tracks exist as MDX source in this repo but are **not rendered on the site** (no route loads them):
+- `src/content/tutorials/dol/` and `src/content/tutorials/world/`: the lessons of the learning path at `/path`, listed in `src/content/path.ts`.
+- `content/tutorials/identity/`: the Identity track.
 
-- `content/tutorials/dol-syntax/` - DOL Syntax (genes, traits, systems, constraints, evolution, exegesis)
-- `content/tutorials/spirits/` - Spirit Development
-- `content/tutorials/vudo-cli/` - VUDO CLI (project creation, build/run, signing, registry)
-- `content/tutorials/cli/`, `content/tutorials/dol/`, `content/tutorials/local-first/` - other drafts
-- `content/tutorials/capstone/` and `src/content/tutorials/capstone/` - Capstone: Lion & Swan
+Every lesson file is rendered somewhere; `tests/path.test.mjs` fails on one that isn't. Unrendered drafts (old CLI, Spirit, DOL syntax, local-first and capstone tracks) were removed on 2026-12-21 and stay in git history.
 
 ---
 
