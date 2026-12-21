@@ -116,7 +116,7 @@ Another test fails if a path lesson contains a raw `dol` code block or names an 
 - `vudo.univrs.io/learn` and its three lessons redirect permanently. Existing `/dol/tutorials/*` and `/tutorials/identity/*` links on learn redirect to the new addresses.
 - The tutorials in univrs/vudo become short pointers to learn.
 - The commands in the moved CLI lessons are re-run before publishing, with the date and vudo version shown. They are not automated in this design.
-- The 57 unused files are checked for anything worth keeping, then deleted in one pull request that lists them. Git keeps the history.
+- The 57 unused files are checked for anything worth keeping, then deleted in one pull request that lists them. Git keeps the history. **Done 2026-12-21**, approved by Ardeshir. Worth rewriting later, against the real compiler: systems, version evolution and docs blocks from the old DOL syntax track (`content/tutorials/dol-syntax/003`, `005` and `006` in git history).
 - vudo pull request #23 (a card linking to the Identity track) is no longer needed once `/learn` redirects.
 - imagine's "Plant your own seed" link, and a Learn link on nexus, each go in their own pull request under those repos' merge rules.
 

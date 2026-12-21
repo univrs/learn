@@ -42,3 +42,19 @@ test('lessons no longer hard-code their own next and previous links', async () =
     assert.doesNotMatch(text, /## Next Steps|href="\/dol\/tutorials\//, f);
   }
 });
+
+test('every lesson file is rendered: path lessons, or the Identity track', async () => {
+  const { readdirSync } = await import('node:fs');
+  const listed = new Set(stages.flatMap((s) => s.lessons.map((l) => `${l.dir ?? 'dol'}/${l.slug}.mdx`)));
+  const tutorials = new URL('../src/content/tutorials/', import.meta.url);
+  for (const dir of readdirSync(tutorials)) {
+    assert.ok(['dol', 'world'].includes(dir), `src/content/tutorials/${dir} is not loaded by any page`);
+    for (const f of readdirSync(new URL(`${dir}/`, tutorials))) {
+      // DOL lessons not on the path are still served at /dol/tutorials/<slug>
+      if (dir === 'world') assert.ok(listed.has(`world/${f}`), `world/${f} is not on the path`);
+    }
+  }
+  const content = new URL('../content/', import.meta.url);
+  for (const f of readdirSync(content, { recursive: true }).filter((f) => f.endsWith('.mdx')))
+    assert.match(f, /^tutorials\/identity\//, `content/${f} is not loaded by any page`);
+});
