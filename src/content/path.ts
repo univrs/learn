@@ -4,8 +4,10 @@
 // a stage whose features aren't built yet names the roadmap gate that opens it.
 
 export interface PathLesson {
-    /** A DOL lesson in src/content/tutorials/dol/<slug>.mdx */
+    /** A lesson in src/content/tutorials/<dir>/<slug>.mdx */
     slug: string;
+    /** Folder under src/content/tutorials; "dol" when left out */
+    dir?: "dol" | "world";
     title: string;
 }
 
@@ -68,11 +70,15 @@ export const stages: Stage[] = [
     {
         slug: "build-a-world",
         title: "Build a world",
-        endsWith: "A world built and tested on your machine",
-        status: { kind: "elsewhere" },
-        lessons: [],
+        endsWith: "A world written in DOL, built, tested and played on your machine",
+        status: { kind: "open" },
+        lessons: [
+            { slug: "01-first-world", dir: "world", title: "Your First World" },
+            { slug: "02-change-and-test", dir: "world", title: "Change It and Test It" },
+            { slug: "03-play-in-browser", dir: "world", title: "Play It in Your Browser" },
+        ],
         links: [
-            { label: "Spirit Architecture, parts 1 to 3", href: "https://vudo.univrs.io/learn/spirit-architecture", what: "Write a Spirit in DOL, build it with the vudo CLI and run it locally." },
+            { label: "Spirit Architecture", href: "https://vudo.univrs.io/learn/spirit-architecture", what: "How a Spirit is put together, on vudo." },
         ],
     },
     {

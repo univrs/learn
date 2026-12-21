@@ -157,7 +157,7 @@ const mdxComponents = {
 };
 
 // Lazy load MDX content
-const tutorialModules = import.meta.glob("../content/tutorials/dol/*.mdx");
+const tutorialModules = import.meta.glob(["../content/tutorials/dol/*.mdx", "../content/tutorials/world/*.mdx"]);
 
 function LoadingSpinner() {
     return (
@@ -174,17 +174,17 @@ function LoadingSpinner() {
 }
 
 
-/** Whether a DOL lesson file exists: src/content/tutorials/dol/<slug>.mdx */
-export function hasLesson(slug: string): boolean {
-    return `../content/tutorials/dol/${slug}.mdx` in tutorialModules;
+/** Whether a lesson file exists: src/content/tutorials/<dir>/<slug>.mdx */
+export function hasLesson(slug: string, dir = "dol"): boolean {
+    return `../content/tutorials/${dir}/${slug}.mdx` in tutorialModules;
 }
 
-/** One DOL lesson, loaded when it is shown. */
-export default function LessonContent({ slug }: { slug: string }) {
+/** One lesson, loaded when it is shown. */
+export default function LessonContent({ slug, dir = "dol" }: { slug: string; dir?: string }) {
     const Content = useMemo(() => {
-        const loader = tutorialModules[`../content/tutorials/dol/${slug}.mdx`];
+        const loader = tutorialModules[`../content/tutorials/${dir}/${slug}.mdx`];
         return loader ? lazy(() => loader() as Promise<{ default: React.ComponentType }>) : null;
-    }, [slug]);
+    }, [slug, dir]);
     if (!Content) return null;
     return (
         <article

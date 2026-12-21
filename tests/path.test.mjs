@@ -15,7 +15,7 @@ test('the path has the eight approved stages, in order', () => {
 test('every path lesson has its lesson file, and none repeats', () => {
   const seen = new Set();
   for (const stage of stages) for (const lesson of stage.lessons) {
-    assert.ok(existsSync(new URL(`../src/content/tutorials/dol/${lesson.slug}.mdx`, import.meta.url)), `${stage.slug}: no ${lesson.slug}.mdx`);
+    assert.ok(existsSync(new URL(`../src/content/tutorials/${lesson.dir ?? 'dol'}/${lesson.slug}.mdx`, import.meta.url)), `${stage.slug}: no ${lesson.slug}.mdx`);
     assert.ok(!seen.has(lesson.slug), `${lesson.slug} appears twice`);
     seen.add(lesson.slug);
   }

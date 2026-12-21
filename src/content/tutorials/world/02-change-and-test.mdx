@@ -1,0 +1,100 @@
+# Change It and Test It
+
+The test from the last lesson never presses a key, so it can't notice a change to how the triangle moves. In this lesson you add a test that holds D, then change the world and watch the test catch it.
+
+## A session that holds D
+
+Create `tests/hold-d.script.json`:
+
+```json
+{
+  "format": "vudo-world-script/1",
+  "steps": [
+    { "dt_us": 0, "events": [{ "kind": 1, "code": 7 }] },
+    { "dt_us": 66667 },
+    { "dt_us": 66667 },
+    { "dt_us": 66667 },
+    { "dt_us": 66667, "events": [{ "kind": 2, "code": 7 }] },
+    { "dt_us": 66667 }
+  ]
+}
+```
+
+Each step is one display frame. `dt_us` is how much time passed, in microseconds; 66 667 is four ticks at 60 a second. Kind 1 is a key going down and kind 2 a key coming up; code 7 is D. So D is held for 16 ticks, then released, and the session ends at tick 20.
+
+Add the session to the end of `vudo.toml`. Its hash is all zeros for now, because you don't know it yet:
+
+```toml
+[[test.golden]]
+name = "hold-d"
+script = "tests/hold-d.script.json"
+tick = 0
+state_hash = "0000000000000000000000000000000000000000000000000000000000000000"
+```
+
+## Pin the hash
+
+```bash
+vudo test --bless
+```
+```text
+  golden idle-600-ticks (init + tick() x 600) ... blessed (tick Some(600), 9a8bfb78…)
+  golden hold-d (script ./tests/hold-d.script.json) ... blessed (tick Some(20), 1dc05835…)
+✓ wrote 2 golden(s) to ./vudo.toml
+```
+
+`--bless` runs every session and writes what it reached into `vudo.toml`. Only bless when the world does what you meant. From now on `vudo test` holds the world to these hashes.
+
+## Change the world
+
+In `src/main.dol`, find `step()` and make D move the triangle two steps a tick instead of one. Change the first of these lines:
+
+```dol
+    if RIGHT == 1 {
+        POS = POS + 1
+    }
+```
+
+so it reads `POS = POS + 2`. Then:
+
+```bash
+vudo build
+vudo test
+```
+```text
+  golden idle-600-ticks (init + tick() x 600) ... ok (tick 600, 9a8bfb78b60902e3)
+  golden hold-d (script ./tests/hold-d.script.json) ... FAILED
+      state hash 6bb2f5dd04ba4f1e…, expected 1dc05835922743358bef…
+
+Test result: FAILED. 1 passed, 1 failed, 2 total
+```
+
+The idle test still passes: with no key held, nothing about the change shows. The hold-D test fails, because the triangle ended somewhere else. This change is on purpose, so bless it:
+
+```bash
+vudo test --bless
+vudo test           # 2 passed
+```
+
+Commit `vudo.toml` with the change, so the new hashes travel with the code that made them.
+
+## Same input, same hash
+
+Run the session twice:
+
+```bash
+vudo run --script tests/hold-d.script.json
+vudo run --script tests/hold-d.script.json
+```
+
+Both print `Tick: 20` and the same state hash. Anyone with your world and this script gets that hash too. That's how a run on someone else's machine is checked.
+
+## When the build fails
+
+If `src/main.dol` has a mistake, `vudo build` stops with:
+
+```text
+Error: DOL compilation failed for "./src/main.dol"
+```
+
+It doesn't yet say which line. Until it does, undo your last change and make it again in smaller steps.
