@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom'
 import { FileCode, Cpu, Puzzle, ArrowRight } from 'lucide-react'
+import { DOL_VERSION } from '../../lib/dol/version'
 
 const pillars = [
   {
     name: 'Design Ontology Language',
     shortName: 'DOL',
-    description: 'Specification-first development. Write specs first, generate tests, implement with confidence. 2,512 tests passing (v0.8.3).',
+    description: `Specification-first development. Write specs first, generate tests, implement with confidence. The site runs DOL ${DOL_VERSION} in your browser.`,
     href: '/dol',
     icon: FileCode,
     gradient: 'linear-gradient(135deg, var(--glow-cyan), var(--nx-accent))',

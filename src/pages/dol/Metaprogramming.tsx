@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Code2, ChevronRight, FileCode, Sparkles, Cpu, Layers } from "lucide-react";
+import { DOL_VERSION } from '../../lib/dol/version'
 
 const macros = [
     { name: "#derive(Trait, ...)", description: "Generate trait implementations" },
@@ -33,7 +34,7 @@ export default function DOLMetaprogramming() {
     return (
         <>
             <Helmet>
-                <title>Meta-Programming | DOL v0.8.3 | Univrs Learn</title>
+                <title>{`Meta-Programming | DOL ${DOL_VERSION} | Univrs Learn`}</title>
                 <meta
                     name="description"
                     content="DOL meta-programming: Quote/Eval for AST manipulation, Reflect for type introspection, 18 built-in macros, and idiom brackets for applicative style."
@@ -74,7 +75,7 @@ export default function DOLMetaprogramming() {
                         className="text-xl max-w-3xl mb-4"
                         style={{ color: "var(--text-secondary)" }}
                     >
-                        DOL v0.8.3 includes meta-programming capabilities for
+                        DOL {DOL_VERSION} includes meta-programming capabilities for
                         code generation, AST manipulation, and compile-time computation.
                     </p>
                     <div
@@ -237,7 +238,7 @@ original = '(a + b * c)
                             style={{ color: "var(--text-secondary)" }}
                         >
                             Build AST templates with holes that can be filled dynamically.
-                            <strong> Planned — not implemented in v0.8.2:</strong> the quasi-quote and unquote syntax does not parse yet.
+                            <strong> Planned — not implemented in DOL 0.8.4:</strong> the quasi-quote and unquote syntax does not compile yet.
                         </p>
                     </div>
                 </div>

@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock, ArrowRight, ArrowLeft, CheckCircle } from "lucide-react";
 import DOLRepl from "../../../components/DOLRepl";
 import { cells } from "../../../content/samples/cells";
+import { DOL_VERSION } from '../../../lib/dol/version'
 
 export default function ReplBasics() {
     return (
@@ -171,7 +172,7 @@ export default function ReplBasics() {
                                 style={{ color: "var(--glow-cyan)" }}
                             >
 {`[dependencies]
-dol = { version = "0.8.2", features = ["wasm"] }  # imported as \`metadol\``}
+dol = { version = "${DOL_VERSION}", features = ["wasm"] }  # imported as \`metadol\``}
                             </pre>
                         </div>
 

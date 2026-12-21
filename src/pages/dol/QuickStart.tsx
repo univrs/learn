@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Zap, ChevronRight, Code2, ExternalLink } from "lucide-react";
+import { DOL_VERSION } from '../../lib/dol/version'
 
 const nextSteps = [
     {
@@ -35,7 +36,7 @@ export default function DOLQuickStart() {
     return (
         <>
             <Helmet>
-                <title>DOL v0.8.3 Quick Start | Univrs Learn</title>
+                <title>{`DOL ${DOL_VERSION} Quick Start | Univrs Learn`}</title>
                 <meta
                     name="description"
                     content="Get from zero to DOL in 5 minutes. Install, write your first gene, and start building ontology-first systems."
@@ -69,7 +70,7 @@ export default function DOLQuickStart() {
                             className="text-3xl sm:text-4xl font-light"
                             style={{ color: "var(--text-primary)" }}
                         >
-                            DOL v0.8.3 Quick Start
+                            DOL {DOL_VERSION} Quick Start
                         </h1>
                     </div>
                     <p

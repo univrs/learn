@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { ChevronRight, FileText } from "lucide-react";
+import { DOL_VERSION } from '../../lib/dol/version'
 
 const sections = [
     {
@@ -221,7 +222,7 @@ export default function DOLCheatsheet() {
                         className="text-center text-sm"
                         style={{ color: "var(--soft-gray)" }}
                     >
-                        DOL v0.8.3 | 2,512 tests passing (incl. doctests)
+                        DOL {DOL_VERSION}
                     </div>
                 </div>
             </section>

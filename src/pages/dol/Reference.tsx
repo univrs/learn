@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { Code2, ChevronRight } from 'lucide-react'
+import { DOL_VERSION } from '../../lib/dol/version'
 
 const keywords = {
   declarations: ['gen', 'trait', 'rule', 'system', 'evo', 'docs', 'fun', 'sex', 'type', 'const', 'module', 'use'],
@@ -24,7 +25,7 @@ export default function DOLReference() {
     <>
       <Helmet>
         <title>DOL Reference | Univrs Learn</title>
-        <meta name="description" content="Syntax reference for the Design Ontology Language (DOL) v0.8.3." />
+        <meta name="description" content={`Syntax reference for the Design Ontology Language (DOL) ${DOL_VERSION}.`} />
       </Helmet>
 
       {/* Hero */}
@@ -42,7 +43,7 @@ export default function DOLReference() {
             </h1>
           </div>
           <p className="text-xl max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-            Syntax, keywords, and CLI reference for DOL v0.8.3. There is no formal language specification yet; the lexer and parser source in univrs/dol are the reference.
+            Syntax, keywords, and CLI reference for DOL {DOL_VERSION}. There is no formal language specification yet; the lexer and parser source in univrs/dol are the reference.
           </p>
         </div>
       </section>
@@ -260,7 +261,7 @@ docs {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-light mb-8" style={{ color: 'var(--text-primary)' }}>CLI Reference</h2>
           <p className="mb-8" style={{ color: 'var(--text-secondary)' }}>
-            The DOL toolchain provides command-line utilities for parsing, validating, testing, and code generation. Install them with <code>cargo install dol --features cli</code>. Note: in v0.8.2, <code>dol-parse</code> and <code>dol-check</code> only read the first declaration of each file; anything after it is not checked.
+            The DOL toolchain provides command-line utilities for parsing, validating, testing, and code generation. Install them with <code>cargo install dol --features cli</code>. <code>dol-parse</code> and <code>dol-check</code> read every declaration in a file, and anything that doesn't parse is an error.
           </p>
 
           {/* dol-parse */}
@@ -352,7 +353,7 @@ dol-parse -r examples/`}
           <div className="mb-12">
             <h3 className="text-xl font-normal mb-4" style={{ color: 'var(--glow-gold)' }}>dol-check</h3>
             <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-              Validate DOL files and check docs (exegesis) coverage, for CI pipelines and pre-commit hooks. Type errors are not enforced in v0.8.2, even with <code>--typecheck</code>.
+              Validate DOL files and check docs (exegesis) coverage, for CI pipelines and pre-commit hooks. With <code>--typecheck</code> it also checks types, gradually: names it can't resolve, such as built-ins, host functions and imports, are accepted.
             </p>
 
             <div className="mb-4">

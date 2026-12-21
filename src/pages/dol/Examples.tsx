@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { Code2, ChevronRight, FileCode, Network, Sprout, Dna, ArrowRight } from 'lucide-react'
+import { DOL_VERSION } from '../../lib/dol/version'
 
 const modules = [
   {
@@ -64,7 +65,7 @@ export default function DOLExamples() {
             </h1>
           </div>
           <p className="text-xl max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-            Examples showcasing DOL v0.8.3 capabilities through a biological systems module.
+            Examples showcasing DOL {DOL_VERSION} capabilities through a biological systems module.
           </p>
         </div>
       </section>
@@ -76,13 +77,12 @@ export default function DOLExamples() {
             Biology Module
           </h2>
           <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
-            A complete DOL v0.8.3 showcase modeling biological systems from molecular to ecosystem scales.
+            A complete DOL {DOL_VERSION} showcase modeling biological systems from molecular to ecosystem scales.
             Located in the DOL repository at <code className="text-xs px-2 py-1 rounded" style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--glow-cyan)' }}>examples/stdlib/biology/</code>
           </p>
           <p className="mb-6 text-sm" style={{ color: 'var(--soft-gray)' }}>
-            Status note (v0.8.2): in the repository, only <code>types.dol</code> and <code>mod.dol</code> parse as whole files;
-            the other biology files fail after their first declaration, which <code>dol-check</code> does not detect because it
-            only reads the first declaration of each file. The snippets on this page have been adapted so that each one parses as a whole file.
+            Status note (DOL 0.8.4): in the repository, only <code>types.dol</code> and <code>mod.dol</code> in <code>examples/stdlib/biology</code> parse as whole files;
+            the others fail partway through. The snippets on this page have been adapted so that each one parses as a whole file.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {modules.map((module) => (
