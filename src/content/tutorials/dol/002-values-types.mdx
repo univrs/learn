@@ -25,7 +25,7 @@ Typed genes provide stronger guarantees and enable code generation to target lan
 
 ## Primitive Types
 
-DOL includes these primitive types. Programs can run with `i32`, `i64`, `u64`, `f32`, `f64`, `bool` and `string` today. The other number types can be declared as fields, but don't run yet. The 8-bit and 16-bit types and `u32` are planned for DOL 0.8.7:
+DOL includes these primitive types. Programs can run with `i32`, `i64`, `u64`, `f32`, `f64`, `bool` and `string` today. The other number types can be declared as fields, but don't run yet. The 8-bit and 16-bit types and `u32` are planned:
 
 | Type | Description | Examples |
 |------|-------------|----------|
@@ -37,6 +37,12 @@ DOL includes these primitive types. Programs can run with `i32`, `i64`, `u64`, `
 | `()` | Unit/no value | `()` |
 
 The older PascalCase names (`Int64`, `String`, `Bool`, `Void`, ...) still parse in DOL 0.8.5 and mean the same types, but are deprecated.
+
+### Converting between number types
+
+`as` converts a value to another type. Converting a decimal to an integer drops the fraction, so `3.75 as i64` is `3`. Casts between `i64`, `u64`, `f64` and `bool` are coming in DOL 0.9.0:
+
+<Dol src="values-types/cast" />
 
 ## Typed Gene Example
 

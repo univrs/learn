@@ -1,7 +1,7 @@
 // The site shows one DOL version: the compiler it runs (src/lib/dol/version.ts).
 // A hand-typed version older than that compiler is a page that wasn't updated
 // with it, so the test fails until someone re-checks the sentence. Release
-// promises ("needs 0.8.7") are newer, so they pass until the release arrives.
+// promises ("needs 0.9.0") are newer, so they pass until the release arrives.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';

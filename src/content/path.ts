@@ -110,7 +110,7 @@ export const stages: Stage[] = [
         slug: "rules-that-hold",
         title: "Rules that hold",
         endsWith: "A world whose rules are checked every tick, with each break recorded",
-        status: { kind: "gate", opensWhen: "Roadmap phase 1: rules that run (DOL 0.8.6)" },
+        status: { kind: "gate", opensWhen: "Roadmap phase 1: rules that run" },
         lessons: [],
         links: [],
     },

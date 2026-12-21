@@ -64,7 +64,7 @@ Decided 2026-12-20: eight stages.
 | 3. Build a world | A world built and tested on their machine | Spirit Architecture parts 1-3; GitHub tutorials 1-2 | Yes |
 | 4. Publish and run on the mesh | A signed package, run by a node | Spirit Architecture parts 4-5; GitHub tutorials 3-5 | Yes, with a nexus write account |
 | 5. Record and replay | A run replayed elsewhere, with state hashes that match their own | God's Eye; the CRDT lesson | Partly: hashes are compared, but there is no run record yet |
-| 6. Rules that hold | A world whose rules are checked every tick, with each break recorded | New | Needs DOL 0.8.6 |
+| 6. Rules that hold | A world whose rules are checked every tick, with each break recorded | New | Needs roadmap phase 1, rules that run |
 | 7. Norms and possible worlds | Must, may and must-not rules for roles, and a run forked to compare variations | New; worked example: a commons with grazing quotas | Planned: directive items 2 and 3 |
 | 8. Make it yours | A lasting Spirit on imagine | Spirit Architecture part 6; the Identity track | Yes |
 
@@ -130,8 +130,8 @@ Another test fails if a path lesson contains a raw `dol` code block or names an 
 | 4 | Stage 3, with DOL-only worlds from `vudo new --template dol-world` | vudo work after DOL 0.8.4 |
 | 5 | Stages 4, 5 and 8, plus outlines of 6 and 7; redirects; links from nexus and imagine | 3 |
 | 6 | Delete the unused files | 3, 5 |
-| 7 | Stage 6, Rules that hold | DOL 0.8.6 |
-| 8 | Lessons for number types, casts and imports | DOL 0.8.7 |
+| 7 | Stage 6, Rules that hold | Roadmap phase 1 |
+| 8 | Lessons for number types, casts and imports | DOL 0.9.0 for casts between i64, u64, f64 and bool; sized integers and imports not scheduled |
 | 9 | Stage 7, Norms and possible worlds | The deontic RFC and the experiment declaration |
 | 10 | 0.9.0 lessons: arrays, records, the cube in DOL | DOL 0.9.0 |
 
@@ -147,7 +147,7 @@ If 0.8.4 is late, stage 3 ships with today's `--template world` and says that it
 
 1. Adding a pull request workflow to this repo. CI files are ask-first.
 2. Deleting the 57 unused files in step 6, after review.
-3. **Decided 2026-12-20:** matching on `Some`/`None` and `Ok`/`Err`, and the `?` operator, ship sooner than 0.9.0 if possible. They go into 0.8.7: 0.8.5 only fixed the API docs, and Ardeshir put executable rules in 0.8.6 after the directive review (`docs/dol-vudo-network-directive-review-2026-12-20.md` in univrs/dol). The Error Handling lesson now starts with what works today. Still open: `Map`, or-patterns and string patterns.
+3. **Decided 2026-12-20:** matching on `Some`/`None` and `Ok`/`Err`, and the `?` operator, ship sooner than 0.9.0 if possible. They go into 0.8.7: 0.8.5 only fixed the API docs, and Ardeshir put executable rules in 0.8.6 after the directive review (`docs/dol-vudo-network-directive-review-2026-12-20.md` in univrs/dol). The Error Handling lesson now starts with what works today. Still open: `Map`, or-patterns and string patterns. **Update 2026-12-21:** there will be no 0.8.6 or 0.8.7. A breaking API change on dol main (#109) makes the next release 0.9.0, and its contents are Ardeshir's call. Learn now says "planned" for matching, `?`, running rules and imports, and labels those samples `planned`. Casts between i64, u64, f64 and bool are on dol main and labelled `needs 0.9.0`.
 4. **Decided 2026-12-20:** the eight-stage path above, after the directive review. Lesson 6 now says that rules don't run until DOL 0.8.6.
 
 ## Left to the builder
