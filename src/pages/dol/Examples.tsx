@@ -81,7 +81,7 @@ export default function DOLExamples() {
             Located in the DOL repository at <code className="text-xs px-2 py-1 rounded" style={{ backgroundColor: 'var(--bg-tertiary)', color: 'var(--glow-cyan)' }}>examples/stdlib/biology/</code>
           </p>
           <p className="mb-6 text-sm" style={{ color: 'var(--soft-gray)' }}>
-            Status note (DOL 0.8.4): in the repository, only <code>types.dol</code> and <code>mod.dol</code> in <code>examples/stdlib/biology</code> parse as whole files;
+            Status note (DOL 0.8.5): in the repository, only <code>types.dol</code> and <code>mod.dol</code> in <code>examples/stdlib/biology</code> parse as whole files;
             the others fail partway through. The snippets on this page have been adapted so that each one parses as a whole file.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -43,7 +43,7 @@ Traits can build on other traits using `uses`:
 
 **Rules** state invariants. They are declared with the `rule` keyword (the older `constraint` keyword still parses but emits a deprecation warning).
 
-> **Rules don't run yet.** DOL 0.8.4 checks that a rule is written correctly, then ignores it, so nothing stops a program from breaking it. From DOL 0.8.6, rules are checked on every tick of a world, and each break is recorded. Until then, a rule records what you intend.
+> **Rules don't run yet.** DOL 0.8.5 checks that a rule is written correctly, then ignores it, so nothing stops a program from breaking it. From DOL 0.8.6, rules are checked on every tick of a world, and each break is recorded. Until then, a rule records what you intend.
 
 
 <Dol src="traits-constraints/integrity" />
@@ -79,7 +79,7 @@ Traits can include typed declarations:
 
 ### Implementing Traits
 
-> **Planned — not implemented in DOL 0.8.4.** There is no syntax yet for a gen to declare that it implements a trait (`implements` / `impl` blocks do not parse). A gen can define methods directly with `fun` inside its body.
+> **Planned — not implemented in DOL 0.8.5.** There is no syntax yet for a gen to declare that it implements a trait (`implements` / `impl` blocks do not parse). A gen can define methods directly with `fun` inside its body.
 
 ## Combining Traits and Constraints
 
@@ -89,7 +89,7 @@ A complete specification often uses both:
 
 ## Trait Bounds
 
-> **Planned — not implemented in DOL 0.8.4.** Generic functions with trait bounds (`fun sort<T: Comparable>(...)`) do not parse yet.
+> **Planned — not implemented in DOL 0.8.5.** Generic functions with trait bounds (`fun sort<T: Comparable>(...)`) do not parse yet.
 
 ## System Constraints
 
@@ -97,7 +97,7 @@ Systems declare their requirements and state:
 
 <Dol src="traits-constraints/system" />
 
-> **Note (DOL 0.8.4):** a `rule name { ... }` block nested inside a `gen` or `system` is accepted, but only its name is kept and its body is discarded. Write invariants as top-level `rule` declarations.
+> **Note (DOL 0.8.5):** a `rule name { ... }` block nested inside a `gen` or `system` is accepted, but only its name is kept and its body is discarded. Write invariants as top-level `rule` declarations.
 
 ## Key Takeaways
 

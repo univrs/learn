@@ -2,7 +2,7 @@
 //
 //   // lesson: runs = 42     it runs, and main() gives this value
 //   // lesson: checks        valid DOL with nothing to run
-//   // lesson: needs 0.8.4   doesn't work until that release
+//   // lesson: needs X.Y.Z   doesn't work until that release
 //   // lesson: planned       doesn't work, and no release is planned
 //
 // `needs` and `planned` may add `= 42` when the compiler accepts the code but

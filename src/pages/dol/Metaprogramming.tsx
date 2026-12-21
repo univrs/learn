@@ -238,7 +238,7 @@ original = '(a + b * c)
                             style={{ color: "var(--text-secondary)" }}
                         >
                             Build AST templates with holes that can be filled dynamically.
-                            <strong> Planned — not implemented in DOL 0.8.4:</strong> the quasi-quote and unquote syntax does not compile yet.
+                            <strong> Planned — not implemented in DOL 0.8.5:</strong> the quasi-quote and unquote syntax does not compile yet.
                         </p>
                     </div>
                 </div>
