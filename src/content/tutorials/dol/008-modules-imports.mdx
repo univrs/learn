@@ -42,7 +42,7 @@ Use the `use` statement to import from other modules.
 
 Items are private by default. Use `pub` to make them public:
 
-> **Note (v0.8.2):** `pub` is accepted by the parser but not yet enforced — the AST currently records every item as private, so visibility is a documentation convention for now.
+> **Note (DOL 0.8.4):** `pub` is accepted by the parser but not yet enforced — the AST currently records every item as private, so visibility is a documentation convention for now.
 
 <Dol src="modules-imports/public-private" />
 
@@ -105,7 +105,7 @@ The header reads `evo name @ new_version > parent_version`. (`evolves` is the de
 
 ## Visibility Modifiers
 
-DOL's syntax has several visibility levels. In v0.8.2 these modifiers are parsed but **not enforced** (every item is recorded as private), so the table describes intent:
+DOL's syntax has several visibility levels. In DOL 0.8.4 these modifiers are parsed but **not enforced** (every item is recorded as private), so the table describes intent:
 
 | Modifier | Visibility |
 |----------|------------|

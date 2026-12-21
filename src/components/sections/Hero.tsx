@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Github } from 'lucide-react'
+import { DOL_VERSION } from '../../lib/dol/version'
 
 export default function Hero() {
   return (
@@ -48,14 +49,7 @@ export default function Hero() {
             }}
           >
             <div className="flex items-center gap-2">
-              <span style={{ color: 'var(--glow-cyan)' }}>2,512 Tests</span>
-            </div>
-            <div
-              className="hidden sm:block w-px h-4"
-              style={{ backgroundColor: 'var(--soft-gray)' }}
-            />
-            <div className="flex items-center gap-2">
-              <span style={{ color: 'var(--glow-gold)' }}>DOL v0.8.3 + WASM</span>
+              <span style={{ color: 'var(--glow-gold)' }}>DOL {DOL_VERSION} + WASM</span>
             </div>
             <div
               className="hidden sm:block w-px h-4"

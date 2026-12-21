@@ -1,6 +1,7 @@
 import { Helmet } from 'react-helmet-async'
 import { CheckCircle2, Circle, Rocket, Cpu, Sprout } from 'lucide-react'
 import MilestoneTracker from '../components/MilestoneTracker'
+import { DOL_VERSION } from '../lib/dol/version'
 
 interface Milestone {
   name: string
@@ -11,7 +12,7 @@ interface Milestone {
 const year1Milestones: Milestone[] = [
   { name: 'DOL 2.0 language generation (fun, match, lambdas, pipes)', status: 'complete', metric: 'a label, not a version; no formal spec' },
   { name: 'Lexer + Parser', status: 'complete', metric: '157 tests' },
-  { name: 'Type Checker', status: 'in-progress', metric: 'type errors not enforced yet' },
+  { name: 'Type Checker', status: 'in-progress', metric: 'gradual, with dol-check --typecheck' },
   { name: 'Effect Inference', status: 'complete', metric: '24 tests' },
   { name: 'Rust Codegen', status: 'complete', metric: '24 tests' },
   { name: 'Self-Hosting (DOL-in-DOL bootstrap)', status: 'in-progress', metric: 'sources parse; output does not compile' },
@@ -133,7 +134,7 @@ export default function Roadmap() {
                 <div className="mt-6 pt-6 border-t border-univrs-text-muted/20">
                   <p className="text-sm text-univrs-text-secondary">
                     <strong className="text-univrs-text-primary">Focus:</strong> Complete DOL toolchain with lexer, parser, type checker, and code generation.
-                    Self-hosting (DOL specifications generating the DOL compiler itself) remains a goal: it does not work yet, and type errors are not enforced yet.
+                    Self-hosting (DOL specifications generating the DOL compiler itself) remains a goal: it does not work yet, and type checking is gradual.
                   </p>
                 </div>
               </div>
@@ -221,7 +222,7 @@ export default function Roadmap() {
                 <div className="mt-6 pt-6 border-t border-univrs-text-muted/20">
                   <p className="text-sm text-univrs-text-secondary">
                     <strong className="text-univrs-text-primary">Delivered:</strong> DOL v0.8 "Clarity" with MVS (Minimal Viable Syntax): gen, rule, Vec, docs.
-                    WASM compiler in browser (DOL 0.8.0 build), live editor at vudo.univrs.io/editor, interactive REPL tutorials at learn.univrs.io.
+                    WASM compiler in browser (DOL {DOL_VERSION} build), live editor at vudo.univrs.io/editor, interactive REPL tutorials at learn.univrs.io.
                     v0.8.3 (December 2026) adds host_network_recv (Spirits receive on the mesh), loops, strings and u64, lists, tuples and lambdas on the HIR to WASM path.
                   </p>
                 </div>
@@ -293,7 +294,7 @@ export default function Roadmap() {
               <div className="text-3xl mb-3">🔬</div>
               <h3 className="text-lg font-normal text-univrs-text-primary mb-2">Tested Technology</h3>
               <p className="text-sm text-univrs-text-muted">
-                2,512 passing tests (cli, serde and wasm features, including doctests) across lexer, parser, HIR, validation, and codegen. v0.8.3 is pre-1.0 software.
+                Tests in CI across lexer, parser, HIR, validation, and codegen. DOL {DOL_VERSION} is pre-1.0 software.
               </p>
             </div>
             <div className="card">
@@ -320,11 +321,7 @@ export default function Roadmap() {
             <div className="card">
               <div className="grid grid-cols-2 gap-8">
                 <div className="text-center">
-                  <div className="text-4xl font-light text-univrs-primary-400 mb-2">2,512</div>
-                  <div className="text-sm text-univrs-text-muted">DOL Tests Passing (incl. doctests)</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-4xl font-light text-univrs-secondary-400 mb-2">v0.8.3</div>
+                  <div className="text-4xl font-light text-univrs-secondary-400 mb-2">{DOL_VERSION}</div>
                   <div className="text-sm text-univrs-text-muted">DOL + WASM + mesh recv, loops, lists, lambdas</div>
                 </div>
                 <div className="text-center">

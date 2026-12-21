@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { BookText, ChevronRight } from 'lucide-react'
+import { DOL_VERSION } from '../../lib/dol/version'
 
 const primitiveTypes = [
   { type: 'i8', description: 'Signed 8-bit integer', rust: 'i8', range: '-128 to 127' },
@@ -73,7 +74,7 @@ export default function DOLLanguage() {
         <title>DOL Language Guide | Univrs Learn</title>
         <meta
           name="description"
-          content="Complete language guide for DOL v0.8.3 syntax including declarations, types, generics, operators, and control flow."
+          content={`Complete language guide for DOL ${DOL_VERSION} syntax including declarations, types, generics, operators, and control flow.`}
         />
       </Helmet>
 
@@ -94,7 +95,7 @@ export default function DOLLanguage() {
             </h1>
           </div>
           <p className="text-xl max-w-2xl" style={{ color: 'var(--text-secondary)' }}>
-            Complete reference for DOL v0.8.3 syntax, covering declarations, types, generics, operators, and control flow.
+            Complete reference for DOL {DOL_VERSION} syntax, covering declarations, types, generics, operators, and control flow.
           </p>
         </div>
       </section>
@@ -157,7 +158,7 @@ use system.orchestration.{ scheduler, allocator }`}
               Visibility Modifiers
             </h3>
             <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-              Control which declarations are visible to other modules. Note: in v0.8.2 these modifiers are
+              Control which declarations are visible to other modules. Note: in DOL 0.8.4 these modifiers are
               parsed but not yet recorded or enforced (every declaration is treated as private in the AST).
             </p>
             <div className="grid md:grid-cols-3 gap-4">
@@ -380,7 +381,7 @@ pub(parent) rule local.invariant { container has id }`}
             Generics
           </h2>
           <p className="mb-8" style={{ color: 'var(--text-secondary)' }}>
-            Status in v0.8.2: type parameters on gen and trait are parsed but not yet recorded in the AST, so they
+            Status in DOL 0.8.4: type parameters on gen and trait are parsed but not yet recorded in the AST, so they
             are not checked or used by code generation. Generic functions (<code>fun first&lt;T&gt;(...)</code>) are
             planned — not implemented.
           </p>
