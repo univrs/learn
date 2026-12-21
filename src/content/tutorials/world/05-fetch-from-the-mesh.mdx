@@ -1,0 +1,39 @@
+# Fetch a World from the Mesh
+
+The world you built started as **hello-dol**, and hello-dol is already published on nexus.univrs.io. Anyone can download it, no account needed.
+
+## Fetch it
+
+```bash
+vudo fetch c0e6d2699ca2e4a9b4cc8c2c69e895bac2ae20e0d9b6fb577b53fc9d61f3fa93 --node https://nexus.univrs.io
+```
+```text
+  Name: 126a7b4e7c4594d3d50068dabf8448e53b7c2076ba6dd114fcd06892ea0b948c/hello-dol@0.2.0
+  Content hash: c0e6d2699ca2e4a9b4cc8c2c69e895bac2ae20e0d9b6fb577b53fc9d61f3fa93
+  ABI: vudo_world_v1
+  Summary: A triangle moved with A and D, written in DOL (no Rust)
+  WASM: 7000 bytes
+
+✓ Signatures verified; wrote "hello-dol-0.2.0.signed.spirit"
+```
+
+You asked for it by content hash, so the node can't hand you anything else: vudo hashes what it received and checks the author's signatures before writing a byte.
+
+## Play it
+
+Open [hello-dol on vudo.univrs.io](https://vudo.univrs.io/play/126a7b4e7c4594d3d50068dabf8448e53b7c2076ba6dd114fcd06892ea0b948c/hello-dol@0.2.0). Before it runs anything, the page checks the package in your browser:
+
+1. **Package address**: the bytes hash to the content hash.
+2. **Signed package**: the bytes are a well-formed package.
+3. **Spirit name**: the signed manifest really is `author/hello-dol@0.2.0`.
+4. **Manifest signature**: the author signed the manifest.
+5. **WASM signature**: the author signed the code.
+6. **World Spirit**: it's a `vudo_world_v1` world.
+
+All six pass, so it shows **VERIFIED** and plays. If any fails, it shows **UNVERIFIED** and runs nothing.
+
+## The same hash, three places
+
+On 2026-12-06 a node on nexus.univrs.io ran this package for 600 ticks with no input. It reached the state hash `9a8bfb78…`.
+
+Look in your own `vudo.toml`: the `idle-600-ticks` golden from **Your First World** is `9a8bfb78…` too. Your machine and a node on the mesh reached the same state, each on its own. Neither had to trust the other.

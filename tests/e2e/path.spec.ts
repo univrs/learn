@@ -42,3 +42,13 @@ test('Build a world is open, and its lessons show the template code', async ({ p
   await expect(page.locator('pre').filter({ hasText: 'sex fun step()' })).toBeVisible();
   await expect(page.locator('a[rel="next"]')).toHaveAttribute('href', '/path/build-a-world/02-change-and-test');
 });
+
+test('Publish and run on the mesh is open, and says which lessons need an account', async ({ page }) => {
+  await page.goto('/path');
+  const stage = page.locator('#publish');
+  await expect(stage).toContainText('Open');
+  await expect(stage).toContainText('need no account');
+  await stage.getByRole('link', { name: 'Fetch a World from the Mesh' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Fetch a World from the Mesh');
+  await expect(page.getByRole('link', { name: 'hello-dol on vudo.univrs.io' })).toHaveAttribute('href', /\/play\/[0-9a-f]{64}\/hello-dol@0\.2\.0$/);
+});

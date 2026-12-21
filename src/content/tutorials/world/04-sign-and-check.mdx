@@ -1,0 +1,54 @@
+# Sign and Check
+
+Before your world goes on the mesh, it's **signed** with your author key. Anyone who downloads it can then check two things: that you made it, and that not one byte has changed since.
+
+This lesson signs your world and checks the signature. Nothing leaves your machine.
+
+## Point the project at a node
+
+In `vudo.toml`, uncomment the `[publish]` section, so it reads:
+
+```toml
+[publish]
+node = "https://nexus.univrs.io"
+auth = { env = "NEXUS_AUTH" }
+```
+
+`auth` names an **environment variable** that will hold your account when you publish. Your password never goes in `vudo.toml`.
+
+## Sign without sending
+
+```bash
+vudo publish --dry-run
+```
+```text
+Publishing my-world 0.1.0
+  Signed package: "./my-world.signed.spirit"
+  Name: <your public key>/my-world@0.1.0
+  Content hash: <64 hex digits>
+  Play URL: https://vudo.univrs.io/play/<your public key>/my-world@0.1.0
+  Play URL: https://vudo.univrs.io/play/<content hash>
+
+✓ Dry run: nothing was sent. Check it with `vudo sign --verify <file>`.
+```
+
+`my-world.signed.spirit` is your **package**: the manifest, the WebAssembly, and your signatures over both. It has two addresses:
+
+- The **content hash** is the SHA-256 of the package's bytes. It names this exact build, forever. Change one byte and you get a different hash.
+- The **name**, `<your public key>/my-world@0.1.0`, points to a content hash. Only your key can publish under it. To publish a change, raise `version` in `manifest.toml`.
+
+## Check the signature
+
+```bash
+vudo sign --verify my-world.signed.spirit
+```
+```text
+Verifying Spirit package: "my-world.signed.spirit"
+  Public key: <your public key>
+  Name: <your public key>/my-world@0.1.0
+  Content hash: <the same content hash>
+
+✓ Signature is valid!
+```
+
+This is the check every node, and every browser that plays your world, makes before running it.

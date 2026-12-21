@@ -84,12 +84,16 @@ export const stages: Stage[] = [
     {
         slug: "publish",
         title: "Publish and run on the mesh",
-        endsWith: "A signed package, run by a node on nexus.univrs.io",
-        status: { kind: "elsewhere" },
-        note: "Publishing needs a nexus write account.",
-        lessons: [],
+        endsWith: "A signed package, checked by anyone, run by a node on nexus.univrs.io",
+        status: { kind: "open" },
+        note: "Lessons 1 and 2 need no account. Publishing and running on a node need a nexus write account.",
+        lessons: [
+            { slug: "04-sign-and-check", dir: "world", title: "Sign and Check" },
+            { slug: "05-fetch-from-the-mesh", dir: "world", title: "Fetch a World from the Mesh" },
+            { slug: "06-publish-and-run", dir: "world", title: "Publish and Run on the Mesh" },
+        ],
         links: [
-            { label: "Spirit Architecture, parts 4 and 5", href: "https://vudo.univrs.io/learn/spirit-architecture", what: "Sign, publish and summon a Spirit on the mesh." },
+            { label: "God's Eye", href: "https://vudo.univrs.io/demos/godseye/", what: "Worlds run on nexus nodes, with the state hashes each reached." },
         ],
     },
     {
