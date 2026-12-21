@@ -8,6 +8,8 @@ Lessons are split between learn.univrs.io (the DOL language) and vudo.univrs.io/
 
 DOL is moving from 0.8.3 to 0.9.0 at the same time. The lessons must stay correct through each release without someone re-reading them all.
 
+**Direction (directive review, 2026-12-20):** DOL is becoming a language for describing a system with rules that are enforced, whose models run as deterministic simulations that can be recorded, replayed on another node and forked to explore variations. See `docs/dol-vudo-network-directive-review-2026-12-20.md` in univrs/dol, univrs/vudo and univrs/network. The path leads there, not to general-purpose programming.
+
 **End goal (Ardeshir):** DOL and VUDO compile and host everything that is designed. This site measures part of that: the number of samples still labelled "not yet" should reach zero.
 
 ## Starting point (measured 2026-12-20)
@@ -53,16 +55,22 @@ DOL is moving from 0.8.3 to 0.9.0 at the same time. The lessons must stay correc
 
 ## The path
 
-| Stage | The learner ends with | Built from |
-|---|---|---|
-| 1. Play | A live world played in the browser, and an idea of what a state hash proves | `/play`, God's Eye, Nexus Polis Commons |
-| 2. Speak DOL | Small DOL programs they ran themselves | The 8 live DOL tutorials |
-| 3. Build a world | A world built and tested on their machine | Spirit Architecture parts 1-3; GitHub tutorials 1-2 |
-| 4. Publish | A signed package with a play link | Spirit Architecture part 4; GitHub tutorials 3-4 |
-| 5. Run on the mesh | A node's state hash that matches their own | Spirit Architecture part 5; GitHub tutorial 5; the CRDT lesson |
-| 6. Make it yours | A lasting Spirit on imagine | Spirit Architecture part 6; the Identity track |
+Decided 2026-12-20: eight stages.
 
-- The public path is complete at the end of stage 3: play your world locally and check its state hash. Stages 4 and 5 say at the top that they need a nexus write account, and offer an existing published world to inspect instead.
+| Stage | The learner ends with | Built from | Works today |
+|---|---|---|---|
+| 1. Play | A live world played in the browser, and an idea of what a state hash proves | `/play`, God's Eye, Nexus Polis Commons | Yes |
+| 2. Speak DOL | Genes, traits and rules written first, then small programs they ran themselves | Tutorials 1, 2, 6, 3, 4 and 8, in that order | Yes. Rules are checked for form only |
+| 3. Build a world | A world built and tested on their machine | Spirit Architecture parts 1-3; GitHub tutorials 1-2 | Yes |
+| 4. Publish and run on the mesh | A signed package, run by a node | Spirit Architecture parts 4-5; GitHub tutorials 3-5 | Yes, with a nexus write account |
+| 5. Record and replay | A run replayed elsewhere, with state hashes that match their own | God's Eye; the CRDT lesson | Partly: hashes are compared, but there is no run record yet |
+| 6. Rules that hold | A world whose rules are checked every tick, with each break recorded | New | Needs DOL 0.8.6 |
+| 7. Norms and possible worlds | Must, may and must-not rules for roles, and a run forked to compare variations | New; worked example: a commons with grazing quotas | Planned: directive items 2 and 3 |
+| 8. Make it yours | A lasting Spirit on imagine | Spirit Architecture part 6; the Identity track | Yes |
+
+- The public path is complete at the end of stage 3: play your world locally and check its state hash. Stage 4 says at the top that it needs a nexus write account, and offers an existing published world to inspect instead. Stage 5 replays that published run, so it needs no account.
+- Tutorials 5 (Collections) and 7 (Error Handling) teach general programming. They become reference lessons next to the path, not stages.
+- Stages 6 and 7 start as short lessons that say what is coming and why. Their samples come from the DOL session once the syntax exists, never invented here, and are labelled with their release.
 - vudo's Thermodynamic Economics lesson joins the existing Foundations section, not the path.
 - Spirit Architecture part 7 (the gap list) becomes a "What DOL can't do yet" page, built from the sample labels and feature list below.
 - Lessons live at `/path/<stage>/<lesson>`. One file, `src/content/path.ts`, lists the stages and lessons. The menu, next/previous links and progress all read it.
@@ -120,10 +128,12 @@ Another test fails if a path lesson contains a raw `dol` code block or names an 
 | 2 | Sample files, labels and tests for the 8 tutorials; pull request checks | approval of the new workflow |
 | 3 | The path, its menu, stages 1 and 2 | 1, 2 |
 | 4 | Stage 3, with DOL-only worlds from `vudo new --template dol-world` | vudo work after DOL 0.8.4 |
-| 5 | Stages 4 to 6; redirects; links from nexus and imagine | 3 |
+| 5 | Stages 4, 5 and 8, plus outlines of 6 and 7; redirects; links from nexus and imagine | 3 |
 | 6 | Delete the unused files | 3, 5 |
-| 7 | Lessons for number types, casts and imports | DOL 0.8.7 |
-| 8 | 0.9.0 lessons: arrays, records, the cube in DOL | DOL 0.9.0 |
+| 7 | Stage 6, Rules that hold | DOL 0.8.6 |
+| 8 | Lessons for number types, casts and imports | DOL 0.8.7 |
+| 9 | Stage 7, Norms and possible worlds | The deontic RFC and the experiment declaration |
+| 10 | 0.9.0 lessons: arrays, records, the cube in DOL | DOL 0.9.0 |
 
 If 0.8.4 is late, stage 3 ships with today's `--template world` and says that its behaviour is written in Rust.
 
@@ -138,6 +148,7 @@ If 0.8.4 is late, stage 3 ships with today's `--template world` and says that it
 1. Adding a pull request workflow to this repo. CI files are ask-first.
 2. Deleting the 57 unused files in step 6, after review.
 3. **Decided 2026-12-20:** matching on `Some`/`None` and `Ok`/`Err`, and the `?` operator, ship sooner than 0.9.0 if possible. They go into 0.8.7: 0.8.5 only fixed the API docs, and Ardeshir put executable rules in 0.8.6 after the directive review (`docs/dol-vudo-network-directive-review-2026-12-20.md` in univrs/dol). The Error Handling lesson now starts with what works today. Still open: `Map`, or-patterns and string patterns.
+4. **Decided 2026-12-20:** the eight-stage path above, after the directive review. Lesson 6 now says that rules don't run until DOL 0.8.6.
 
 ## Left to the builder
 
