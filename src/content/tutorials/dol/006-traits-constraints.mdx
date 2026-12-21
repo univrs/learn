@@ -41,7 +41,7 @@ Traits can build on other traits using `uses`:
 
 **Rules** state invariants. They are declared with the `rule` keyword (the older `constraint` keyword still parses but emits a deprecation warning).
 
-> **Rules don't run yet.** DOL 0.8.5 checks that a rule is written correctly, then ignores it, so nothing stops a program from breaking it. From DOL 0.8.6, rules are checked on every tick of a world, and each break is recorded. Until then, a rule records what you intend.
+> **Rules don't run yet.** DOL 0.8.5 checks that a rule is written correctly, then ignores it, so nothing stops a program from breaking it. Running rules is planned: then rules are checked on every tick of a world, and each break is recorded. Until then, a rule records what you intend.
 
 
 <Dol src="traits-constraints/integrity" />
@@ -102,7 +102,7 @@ Systems declare their requirements and state:
 - **Traits** define behaviors and state machines with `trait name { }`
 - Use `is` to declare states: `entity is state`
 - Use `uses` to compose traits: `uses other.trait`
-- **Rules** declare invariants with `rule name { }` (`constraint` is the deprecated pre-v0.8 keyword). They are checked from DOL 0.8.6; until then they document intent
+- **Rules** declare invariants with `rule name { }` (`constraint` is the deprecated pre-v0.8 keyword). Checking them while a world runs is planned; until then they document intent
 - Use `matches` for equality: `state matches declared`
 - Use `never` for prohibitions: `property never changes`
 - Use `forall` for quantified predicates: `forall transition emits event`
