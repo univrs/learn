@@ -1,4 +1,4 @@
-// lesson: needs 0.8.6
+// lesson: needs 0.8.7
 pub fun checked_div(a: i64, b: i64) -> Result<i64, string> {
   if b == 0 { Err("divide by zero") } else { Ok(a / b) }
 }

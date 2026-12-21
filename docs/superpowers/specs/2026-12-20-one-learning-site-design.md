@@ -122,7 +122,7 @@ Another test fails if a path lesson contains a raw `dol` code block or names an 
 | 4 | Stage 3, with DOL-only worlds from `vudo new --template dol-world` | vudo work after DOL 0.8.4 |
 | 5 | Stages 4 to 6; redirects; links from nexus and imagine | 3 |
 | 6 | Delete the unused files | 3, 5 |
-| 7 | Lessons for number types, casts and imports | DOL 0.8.6 |
+| 7 | Lessons for number types, casts and imports | DOL 0.8.7 |
 | 8 | 0.9.0 lessons: arrays, records, the cube in DOL | DOL 0.9.0 |
 
 If 0.8.4 is late, stage 3 ships with today's `--template world` and says that its behaviour is written in Rust.
@@ -137,7 +137,7 @@ If 0.8.4 is late, stage 3 ships with today's `--template world` and says that it
 
 1. Adding a pull request workflow to this repo. CI files are ask-first.
 2. Deleting the 57 unused files in step 6, after review.
-3. **Decided 2026-12-20:** matching on `Some`/`None` and `Ok`/`Err`, and the `?` operator, ship sooner than 0.9.0 if possible. They go into 0.8.6 (0.8.5 only fixes the API docs). The Error Handling lesson now starts with what works today. Still open: `Map`, or-patterns and string patterns.
+3. **Decided 2026-12-20:** matching on `Some`/`None` and `Ok`/`Err`, and the `?` operator, ship sooner than 0.9.0 if possible. They go into 0.8.7: 0.8.5 only fixed the API docs, and Ardeshir put executable rules in 0.8.6 after the directive review (`docs/dol-vudo-network-directive-review-2026-12-20.md` in univrs/dol). The Error Handling lesson now starts with what works today. Still open: `Map`, or-patterns and string patterns.
 
 ## Left to the builder
 
