@@ -61,3 +61,14 @@ test('Make it yours is open, and links the share page of the seed it grows', asy
   await expect(page.getByRole('link', { name: 'the share page for that seed' })).toHaveAttribute('href', /imagine\.univrs\.io\/spirit\/d6e4dcb9[0-9a-f]{56}$/);
   await expect(page.locator('a[rel="next"]')).toHaveCount(0);
 });
+
+test('old lesson addresses land on the path; reference lessons stay and lead back', async ({ page }) => {
+  await page.goto('/dol/tutorials/003-functions');
+  await expect(page).toHaveURL(/\/path\/speak-dol\/003-functions$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Functions');
+  await page.goto('/dol/tutorials/007-error-handling');
+  await expect(page).toHaveURL(/\/dol\/tutorials\/007-error-handling$/);
+  await expect(page.locator('a[rel="next"]')).toHaveAttribute('href', '/path#speak-dol');
+  await page.goto('/dol/learn');
+  await expect(page.locator('a[href="/dol/tutorials/001-hello-dol"]')).toHaveCount(0);
+});

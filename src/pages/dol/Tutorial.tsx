@@ -3,6 +3,15 @@ import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock } from "lucide-react";
 import LessonContent, { hasLesson } from "../../components/LessonContent";
 import LessonNav from "../../components/LessonNav";
+import { stages, lessonPath } from "../../content/path";
+
+/** The path address of a DOL lesson that is on the learning path, if it is. */
+export function pathAddress(slug: string): string | undefined {
+    for (const stage of stages)
+        for (const lesson of stage.lessons)
+            if ((lesson.dir ?? "dol") === "dol" && lesson.slug === slug) return lessonPath(stage, lesson);
+    return undefined;
+}
 
 // Tutorial metadata - matches the actual MDX files
 const tutorials = [
@@ -63,8 +72,11 @@ export default function DOLTutorial() {
     const tutorial = tutorials[currentIndex];
 
     if (!tutorial || !slug || !hasLesson(slug)) {
-        return <Navigate to="/dol/learn" replace />;
+        return <Navigate to="/path" replace />;
     }
+    // Lessons on the learning path live there now; old links land on them.
+    const moved = pathAddress(slug);
+    if (moved) return <Navigate to={moved} replace />;
 
     return (
         <>
@@ -88,10 +100,10 @@ export default function DOLTutorial() {
                         </Link>
                         <ChevronRight className="w-4 h-4" />
                         <Link
-                            to="/dol/learn"
+                            to="/path#speak-dol"
                             className="hover:text-univrs-primary-400 transition-colors"
                         >
-                            Learn
+                            Speak DOL
                         </Link>
                         <ChevronRight className="w-4 h-4" />
                         <span style={{ color: "var(--text-primary)" }}>
@@ -108,7 +120,7 @@ export default function DOLTutorial() {
                                     color: "var(--glow-cyan)",
                                 }}
                             >
-                                Lesson {currentIndex + 1} of {tutorials.length}
+                                Reference lesson
                             </span>
                             <div
                                 className="flex items-center gap-1.5 text-sm"
@@ -125,11 +137,8 @@ export default function DOLTutorial() {
             {/* Content */}
             <section className="pb-16">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-<LessonContent slug={tutorial.slug} />
-                    <LessonNav
-                        prev={currentIndex > 0 ? { to: `/dol/tutorials/${tutorials[currentIndex - 1].slug}`, title: tutorials[currentIndex - 1].title } : undefined}
-                        next={currentIndex < tutorials.length - 1 ? { to: `/dol/tutorials/${tutorials[currentIndex + 1].slug}`, title: tutorials[currentIndex + 1].title } : undefined}
-                    />
+                    <LessonContent slug={tutorial.slug} />
+                    <LessonNav next={{ to: "/path#speak-dol", title: "Back to Speak DOL" }} />
 
                 </div>
             </section>

@@ -1,3 +1,4 @@
+import { pathAddress } from "./Tutorial";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { BookOpen, ArrowRight, ChevronRight, Clock, GraduationCap } from "lucide-react";
@@ -8,7 +9,7 @@ const tutorials = [
         title: "Hello DOL",
         description: "Write your first DOL specification and learn the core concepts",
         topics: ["genes", "exegesis", "has predicate", "qualified identifiers"],
-        link: "/dol/tutorials/001-hello-dol",
+        link: pathAddress("001-hello-dol") ?? "/dol/tutorials/001-hello-dol",
         duration: "15 min",
     },
     {
@@ -16,7 +17,7 @@ const tutorials = [
         title: "Values and Types",
         description: "Learn about DOL's type system and typed gen declarations",
         topics: ["primitive types", "typed fields", "generics", "type annotations"],
-        link: "/dol/tutorials/002-values-types",
+        link: pathAddress("002-values-types") ?? "/dol/tutorials/002-values-types",
         duration: "15 min",
     },
     {
@@ -24,7 +25,7 @@ const tutorials = [
         title: "Functions",
         description: "Add behavior to genes with methods and standalone functions",
         topics: ["fun keyword", "methods", "return types", "closures"],
-        link: "/dol/tutorials/003-functions",
+        link: pathAddress("003-functions") ?? "/dol/tutorials/003-functions",
         duration: "20 min",
     },
     {
@@ -32,7 +33,7 @@ const tutorials = [
         title: "Control Flow",
         description: "Conditionals, loops, and pattern matching in DOL",
         topics: ["if/else", "match", "for loops", "pattern matching"],
-        link: "/dol/tutorials/004-control-flow",
+        link: pathAddress("004-control-flow") ?? "/dol/tutorials/004-control-flow",
         duration: "20 min",
     },
     {
@@ -40,7 +41,7 @@ const tutorials = [
         title: "Collections",
         description: "Work with Lists, Maps, and functional operations in DOL",
         topics: ["List", "Map", "Option", "functional methods"],
-        link: "/dol/tutorials/005-collections",
+        link: pathAddress("005-collections") ?? "/dol/tutorials/005-collections",
         duration: "20 min",
     },
     {
@@ -48,7 +49,7 @@ const tutorials = [
         title: "Traits and Constraints",
         description: "Define behaviors and declare invariants in DOL",
         topics: ["trait", "constraint", "uses", "never", "invariants"],
-        link: "/dol/tutorials/006-traits-constraints",
+        link: pathAddress("006-traits-constraints") ?? "/dol/tutorials/006-traits-constraints",
         duration: "25 min",
     },
     {
@@ -56,7 +57,7 @@ const tutorials = [
         title: "Error Handling",
         description: "Handle errors with Option, Result, and pattern matching",
         topics: ["Option<T>", "Result<T, E>", "? operator", "error propagation"],
-        link: "/dol/tutorials/007-error-handling",
+        link: pathAddress("007-error-handling") ?? "/dol/tutorials/007-error-handling",
         duration: "15 min",
     },
     {
@@ -64,7 +65,7 @@ const tutorials = [
         title: "Modules and Imports",
         description: "Organize DOL specifications into reusable modules",
         topics: ["module", "use", "pub", "requires", "systems"],
-        link: "/dol/tutorials/008-modules-imports",
+        link: pathAddress("008-modules-imports") ?? "/dol/tutorials/008-modules-imports",
         duration: "15 min",
     },
 ];
@@ -142,7 +143,7 @@ export default function DOLLearn() {
 
                     {/* CTA Button */}
                     <Link
-                        to="/dol/tutorials/001-hello-dol"
+                        to="/path/speak-dol/001-hello-dol"
                         className="btn-primary inline-flex items-center gap-2"
                     >
                         Start Learning
@@ -472,7 +473,7 @@ docs {
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         <Link
-                            to="/dol/tutorials/001-hello-dol"
+                            to="/path/speak-dol/001-hello-dol"
                             className="btn-primary inline-flex items-center gap-2"
                         >
                             Start with Hello DOL
