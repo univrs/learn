@@ -91,10 +91,19 @@ Both print `Tick: 20` and the same state hash. Anyone with your world and this s
 
 ## When the build fails
 
-If `src/main.dol` has a mistake, `vudo build` stops with:
+If `src/main.dol` has a mistake, `vudo build` stops and says why. Leave the end off a line, as in `POS = POS +`, and you get:
 
 ```text
-Error: DOL compilation failed for "./src/main.dol"
+Error: DOL compilation failed for "./src/main.dol": parse error: expected expression, found '}' at line 297, column 5
 ```
 
-It doesn't yet say which line. Until it does, undo your last change and make it again in smaller steps.
+The line is where the compiler gave up, which can be the line after your mistake: here the mistake is on line 296.
+
+Some mistakes are found later, when DOL is turned into WebAssembly. Adding text to a number, as in `POS = POS + "fast"`, gives:
+
+```text
+Error: DOL compilation failed for "./src/main.dol": WASM codegen error: WASM error: operator Add does not work on text
+  note: `step` uses the old emitter: unsupported operator Add on Scalar(I64)/Str
+```
+
+That names the function, `step`, but not the line yet.
