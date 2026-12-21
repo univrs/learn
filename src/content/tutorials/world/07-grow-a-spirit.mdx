@@ -1,0 +1,62 @@
+# Grow a Spirit Yourself
+
+On [imagine.univrs.io](https://imagine.univrs.io/), every visitor can summon a **Spirit**: a gold network that grows from a secret 32-byte seed. The Spirit is a world, like yours. It's called **sprout**, and it's written in DOL and Rust. The seed is its only input, so the same seed grows the same network everywhere: in your browser, on a nexus node and on your machine.
+
+In this lesson you grow one with `vudo` and check it against the browser.
+
+## Get the world and the seed script
+
+```bash
+mkdir sprout && cd sprout
+curl -O https://imagine.univrs.io/sprout/sprout.wasm
+sha256sum sprout.wasm
+```
+```text
+b34f53ce7a51f6b5301fa17e6e9f5fe173afb80d7ad9884cdae7a3d959d799d3  sprout.wasm
+```
+
+That's the same file as `worlds/spirits/sprout/sprout.wasm` in univrs/dol. Next, the small script that turns a seed into a test session, like your `hold-d` session:
+
+```bash
+curl -O https://raw.githubusercontent.com/univrs/dol/6cfc1376aa385a6e63dc0650fd7ce8c9222b8f8d/worlds/spirits/sprout/seed-script.mjs
+```
+
+It puts the seed's 32 bytes into four input events on the first step, then adds 360 steps with no input: six seconds at 60 ticks a second.
+
+## Grow a seed
+
+This seed is one of sprout's own test seeds:
+
+```bash
+SEED=d6e4dcb9a96e1a182e91040f2a9b9fe90c671c399a35e5ee6907f6769498b86f
+node --input-type=module -e "import { seedScript } from './seed-script.mjs'; process.stdout.write(JSON.stringify(seedScript(process.argv[1])))" $SEED > seed.json
+vudo run sprout.wasm --script seed.json --capabilities world_input --capabilities world_time
+```
+```text
+  Tick: 360
+  Fuel used: 4192765
+  State hash: 486f7a78b08f191b052bcedfd295491a1701ecb3a60f9f96ce23a29aae9c12ad
+```
+
+A bare `.wasm` file has no signed manifest to grant it anything, so you grant the two things it reads yourself: input (the seed) and time (the ticks). Without them, `vudo run` refuses with `CAPABILITY_DENIED`.
+
+## See the same Spirit in the browser
+
+Open [the share page for that seed](https://imagine.univrs.io/spirit/d6e4dcb9a96e1a182e91040f2a9b9fe90c671c399a35e5ee6907f6769498b86f). Your browser grows the network from the seed and names it **Tarand, Second Lantern**. The name comes from the final state hash, so anyone who opens the link gets the same name.
+
+## Change one bit
+
+Change the last digit of the seed from `f` to `e` and grow it again:
+
+```text
+  Tick: 360
+  State hash: 261afd67d438129874bf56f11e5ca6b08a5ad27e507a5d1e5fa96136a0e90708
+```
+
+A completely different hash, so a different network and a different name. Nobody can guess a seed from its Spirit, and nobody can grow your Spirit without your seed.
+
+## Summon your own
+
+On [imagine.univrs.io](https://imagine.univrs.io/), **Summon** gives you a Spirit with a random seed. Your browser grows it, and a nexus node runs the same session and records the hash it reached. That record is the **witness**. When the two hashes match, the page says so. The witness proves the Spirit grew from its seed; it doesn't make anyone its owner.
+
+Your Spirit's link is yours to share. To regrow your Spirit yourself, as you did above, you need its seed.

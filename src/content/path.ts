@@ -125,11 +125,13 @@ export const stages: Stage[] = [
     {
         slug: "make-it-yours",
         title: "Make it yours",
-        endsWith: "A lasting Spirit on imagine.univrs.io",
-        status: { kind: "elsewhere" },
-        lessons: [],
+        endsWith: "A Spirit grown on your machine, the same as in the browser, and one of your own on imagine.univrs.io",
+        status: { kind: "open" },
+        lessons: [
+            { slug: "07-grow-a-spirit", dir: "world", title: "Grow a Spirit Yourself" },
+        ],
         links: [
-            { label: "imagine.univrs.io", href: "https://imagine.univrs.io/", what: "Plant your own Spirit." },
+            { label: "imagine.univrs.io", href: "https://imagine.univrs.io/", what: "Summon your own Spirit." },
             { label: "Identity track", href: "/tutorials/identity", what: "Keys and identity for the Spirits you publish." },
         ],
     },
