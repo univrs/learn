@@ -1,0 +1,113 @@
+name: Follow the DOL compiler
+
+# vudo.univrs.io builds DOL for the browser from each dol release. This copies a
+# new build into learn, runs every check, and ships it, so the version on every
+# page follows the release without anyone typing it.
+# If a check fails (usually a lesson that the new release changes), it opens a
+# pull request instead, for a person to update the lesson.
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  repository_dispatch:
+    types: [dol-browser-build]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: dol-update
+
+jobs:
+  update:
+    # Playwright 1.57 has no Chromium build for ubuntu-latest (26.04).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: univrs/vudo.univrs.io
+          path: .vudo
+
+      - name: Copy vudo's compiler
+        id: sync
+        run: |
+          node scripts/sync-dol-compiler.mjs --from .vudo --commit HEAD
+          if git diff --quiet -- src/vendor/vudo ':(exclude)src/vendor/vudo/lock.json'; then
+            echo "Already on vudo's build."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          version=$(node -p "require('./src/vendor/vudo/build-info.json').dol_version")
+          short=$(git -C .vudo rev-parse --short HEAD)
+          branch="auto/dol-$version-$short"
+          if git ls-remote --exit-code origin "refs/heads/$branch" > /dev/null; then
+            echo "$branch already has a pull request waiting for a person."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          {
+            echo "changed=true"
+            echo "version=$version"
+            echo "short=$short"
+            echo "branch=$branch"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@v4
+        if: steps.sync.outputs.changed == 'true'
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Commit the new compiler
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "${{ steps.sync.outputs.branch }}"
+          git add src/vendor/vudo
+          git commit -m "chore: run DOL ${{ steps.sync.outputs.version }} in the browser (vudo.univrs.io ${{ steps.sync.outputs.short }})"
+          git push origin HEAD
+
+      - name: Check, as on every pull request
+        id: check
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run build
+          npm run test:unit 2>&1 | tee unit.log
+          npx playwright install --with-deps chromium
+          npx vite preview --port 4173 --strictPort &
+          BASE_URL=http://localhost:4173 npx playwright test tests/e2e/playground.spec.ts tests/e2e/lessons.spec.ts --reporter=list
+
+      - name: Merge and deploy
+        if: steps.sync.outputs.changed == 'true' && steps.check.outcome == 'success'
+        run: |
+          gh pr create --head "${{ steps.sync.outputs.branch }}" \
+            --title "chore: run DOL ${{ steps.sync.outputs.version }} in the browser" \
+            --body "Copied from univrs/vudo.univrs.io@${{ steps.sync.outputs.short }}. Build, unit tests and browser tests passed in [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}), so it merges and deploys."
+          gh pr merge "${{ steps.sync.outputs.branch }}" --squash --delete-branch
+          gh workflow run deploy.yml --ref main
+
+      - name: Open a pull request for a person
+        if: failure() && steps.sync.outputs.changed == 'true'
+        run: |
+          {
+            echo "Copied from univrs/vudo.univrs.io@${{ steps.sync.outputs.short }}. A check failed in [this run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}), so this waits for a person."
+            echo
+            echo "Usually a lesson's label no longer matches the compiler, or a page names an older DOL version. Failing tests:"
+            echo
+            echo '```'
+            grep -E "^not ok|works in|still fails|should give|should be valid|older DOL|pages/.*: " unit.log 2>/dev/null | head -40 || true
+            echo '```'
+          } > body.md
+          gh pr create --head "${{ steps.sync.outputs.branch }}" \
+            --title "chore: run DOL ${{ steps.sync.outputs.version }} in the browser (lessons need updating)" \
+            --body-file body.md
