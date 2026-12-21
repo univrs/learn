@@ -1,0 +1,7 @@
+{
+  "repo": "univrs/vudo",
+  "path": "vudo/vudo_cli/templates/dol-world/src/main.dol",
+  "commit": "d2b9c0b62685b82a541eac5e020eb1b0344df383",
+  "sha256": "3923f77ae73c1694bd795654b15334741171194c8c0b3713e10a8737e3582e41",
+  "why": "What `vudo new --template dol-world` creates. The Build a world lessons quote it; tests/world-lessons.test.mjs checks every quote against this copy."
+}

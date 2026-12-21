@@ -115,7 +115,7 @@ function PathLessonPage() {
                         <ChevronRight className="w-4 h-4" />
                         <span style={{ color: "var(--text-primary)" }}>Lesson {li + 1} of {stage.lessons.length}</span>
                     </div>
-                    <LessonContent slug={lesson.slug} />
+                    <LessonContent slug={lesson.slug} dir={lesson.dir} />
                     <LessonNav prev={target(li - 1)} next={next} />
                 </div>
             </section>

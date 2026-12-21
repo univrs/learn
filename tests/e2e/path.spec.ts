@@ -33,3 +33,12 @@ for (const width of [390, 1280]) {
     }
   });
 }
+
+test('Build a world is open, and its lessons show the template code', async ({ page }) => {
+  await page.goto('/path');
+  await expect(page.locator('#build-a-world')).toContainText('Open');
+  await page.locator('#build-a-world').getByRole('link', { name: 'Your First World' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Your First World');
+  await expect(page.locator('pre').filter({ hasText: 'sex fun step()' })).toBeVisible();
+  await expect(page.locator('a[rel="next"]')).toHaveAttribute('href', '/path/build-a-world/02-change-and-test');
+});

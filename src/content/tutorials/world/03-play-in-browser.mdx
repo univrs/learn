@@ -1,0 +1,30 @@
+# Play It in Your Browser
+
+From your project folder:
+
+```bash
+vudo serve --open
+```
+```text
+Player: my-world (my-world.wasm, 6986 bytes)
+  session run (ticks) golden 9a8bfb78b60902e3…
+  session idle-600-ticks (ticks) golden 9a8bfb78b60902e3…
+  session hold-d (script) golden 6bb2f5dd04ba4f1e…
+Serving http://127.0.0.1:8686/  (127.0.0.1 only; Ctrl-C to stop)
+```
+
+The page opens at [127.0.0.1:8686](http://127.0.0.1:8686/). Only your own machine can reach it.
+
+## What you see
+
+- **The world**: your gold triangle, drawn with WebGPU, or WebGL2 where WebGPU isn't available.
+- **The world panel**: the tick, frames a second and the live state hash.
+- **Sessions**: every session in `vudo.toml` is replayed in the browser, as `vudo test` does it, and marked **HEADLESS MATCH** when it reaches its golden. Then one plays where you can watch it. Choose **hold-d** and **REPLAY SESSION** to watch your test drive the triangle.
+- **PLAY LIVE**: click the view, then hold A and D.
+- **DENY RENDER**: stops drawing. The tick and the state hash go on exactly as before, because what the world remembers never depends on how it looks.
+
+After you edit `src/main.dol`, run `vudo build` and reload the page.
+
+## What you've built
+
+A world written only in DOL, about 7 KB of WebAssembly. It has tests that pin its behaviour to state hashes, and you can play it in a browser. The next stage signs it and runs it on the mesh, where other nodes can check those same hashes.

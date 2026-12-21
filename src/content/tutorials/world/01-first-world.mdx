@@ -1,0 +1,101 @@
+# Your First World
+
+A **world** is a program that a VUDO node steps forward one tick at a time. You write it in DOL. Every tick ends with a **state hash**: a fingerprint of everything the world remembers. Two machines that run the same world with the same input reach the same hashes. That's what lets anyone check a run.
+
+In this lesson you create a world on your machine, build it, test it and run it.
+
+## Install vudo
+
+You need [Rust](https://rustup.rs) once, to install the `vudo` command. Your world itself is pure DOL: building it needs no Rust.
+
+```bash
+cargo install --git https://github.com/univrs/vudo vudo_cli --locked --rev d2b9c0b
+vudo --version
+```
+
+`--rev d2b9c0b` installs the version these lessons were tested with.
+
+## Create the world
+
+```bash
+vudo new my-world --template dol-world
+cd my-world
+```
+
+The first time, `vudo new` also creates your **author key**, which signs everything you publish. It lives in `~/.config/vudo/keys/default.key`, outside your project. Never commit it.
+
+| File | What it is |
+|---|---|
+| `src/main.dol` | The whole world, in DOL |
+| `vudo.toml` | The project file every `vudo` command reads, including its tests |
+| `manifest.toml` | The description of your world that gets signed when you publish |
+
+## What's in main.dol
+
+The world is a gold triangle on a line. Hold D and it moves right; hold A and it moves left. Near the top of `src/main.dol` is everything the world remembers:
+
+```dol
+// Committed world state
+sex var TICK: i64 = 0
+sex var POS: i64 = 0
+sex var PRESSES: i64 = 0
+```
+
+`sex` marks code with **side effects**: these variables live on from one tick to the next. And this is one tick:
+
+```dol
+// One authoritative tick.
+sex fun step() {
+    if RIGHT == 1 {
+        POS = POS + 1
+    }
+    if LEFT == 1 {
+        POS = POS - 1
+    }
+    if POS > 60 {
+        POS = 60
+    }
+    if POS < -60 {
+        POS = -60
+    }
+    TICK = TICK + 1
+    commit()
+}
+```
+
+`commit()` hashes `TICK`, `POS` and `PRESSES` with SHA-256, which is also written in DOL further down the file. The rest of the file reads the keyboard and draws the triangle. Drawing never changes the hash.
+
+## Build, test, run
+
+```bash
+vudo build
+```
+```text
+✓ Built Spirit package: "./my-world.wasm" (6986 bytes)
+```
+
+DOL compiled straight to a WebAssembly module of under 7 KB.
+
+```bash
+vudo test
+```
+```text
+Running world golden tests (./vudo.toml) against "./my-world.wasm"
+  golden idle-600-ticks (init + tick() x 600) ... ok (tick 600, 9a8bfb78b60902e3)
+
+Test result: ok. 1 passed, 0 failed, 1 total
+```
+
+A **golden** is a known-good state hash at a given tick. `vudo test` runs each test session on a fresh copy of the world and fails if any hash differs. This one runs 600 ticks with nobody touching the keys.
+
+```bash
+vudo run
+```
+```text
+  Session: init + tick() x 600
+  Tick: 600
+  Fuel used: 14224697
+  State hash: 9a8bfb78b60902e366c81526f24bd09abff190ba5f6423390855e3a313314ee1
+```
+
+Your hash is the same as the one above, on any machine. **Fuel** counts the work the world did. A node gives each run a fuel budget, set in `manifest.toml`, and stops any run that goes over it.
