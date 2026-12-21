@@ -4,6 +4,7 @@ import { Menu, X, Github, ExternalLink } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 
 const navigation = [
+  { name: 'Learn', href: '/path' },
   { name: 'DOL', href: '/dol' },
   { name: 'LLVM', href: '/llvm' },
   { name: 'Skills', href: '/skills' },

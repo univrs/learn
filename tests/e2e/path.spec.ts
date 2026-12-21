@@ -1,0 +1,35 @@
+import { test, expect } from '@playwright/test';
+
+test('the path lists eight stages, and the menu leads to it', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('navigation').getByRole('link', { name: 'Learn' }).first().click();
+  await expect(page).toHaveURL(/\/path$/);
+  await expect(page.locator('ol > li.card')).toHaveCount(8);
+  await expect(page.locator('#rules-that-hold')).toContainText('Roadmap phase 1');
+});
+
+test('Speak DOL runs in the path order, and a read lesson gets a tick', async ({ page }) => {
+  await page.goto('/path/speak-dol/002-values-types');
+  await expect(page.locator('.dol-repl').first()).toBeVisible();
+  await expect(page.getByRole('link', { name: /Traits and Constraints/ })).toHaveAttribute('href', '/path/speak-dol/006-traits-constraints');
+  await page.getByRole('link', { name: /Traits and Constraints/ }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Traits and Constraints');
+  await page.goto('/path');
+  await expect(page.locator('#speak-dol').getByLabel('read')).toHaveCount(2);
+});
+
+test('the last lesson of a stage leads to the next stage', async ({ page }) => {
+  await page.goto('/path/speak-dol/008-modules-imports');
+  await expect(page.locator('a[rel="next"]')).toHaveAttribute('href', '/path#build-a-world');
+});
+
+for (const width of [390, 1280]) {
+  test(`no sideways scroll at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const url of ['/path', '/path/speak-dol/001-hello-dol']) {
+      await page.goto(url);
+      await page.waitForLoadState('networkidle');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), url).toBe(true);
+    }
+  });
+}
