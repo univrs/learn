@@ -89,7 +89,7 @@ jobs:
           npm run test:unit 2>&1 | tee unit.log
           npx playwright install --with-deps chromium
           npx vite preview --port 4173 --strictPort &
-          BASE_URL=http://localhost:4173 npx playwright test tests/e2e/playground.spec.ts tests/e2e/lessons.spec.ts --reporter=list
+          BASE_URL=http://localhost:4173 npx playwright test tests/e2e/playground.spec.ts tests/e2e/lessons.spec.ts tests/e2e/path.spec.ts --reporter=list
 
       - name: Merge and deploy
         if: steps.sync.outputs.changed == 'true' && steps.check.outcome == 'success'
