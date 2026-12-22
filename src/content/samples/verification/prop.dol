@@ -1,0 +1,10 @@
+// lesson: planned
+/// A claim about one balance
+fun never_negative(balance: i64) -> prop {
+  return balance >= 0
+}
+
+/// A claim about every value: forall gives a prop
+fun adding_zero_keeps_it(balance: i64) -> prop {
+  return forall b: i64. never_negative(b) implies never_negative(b + 0)
+}

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 const lessons = ['001-hello-dol', '002-values-types', '003-functions', '004-control-flow', '005-collections',
-  '006-traits-constraints', '007-error-handling', '008-modules-imports'];
+  '006-traits-constraints', '007-error-handling', '008-modules-imports', '009-verification'];
 
 for (const lesson of lessons) {
   test(`${lesson}: samples show, nothing breaks, no sideways scroll on a phone`, async ({ page }) => {
@@ -31,4 +31,16 @@ test('a planned sample says so and has no Run button', async ({ page }) => {
   const planned = page.locator('.dol-repl', { hasText: 'Map.new()' });
   await expect(planned).toContainText('Not in DOL yet');
   await expect(planned.getByRole('button')).toHaveCount(0);
+});
+
+test('the verification page labels each feature and links the trusted base', async ({ page }) => {
+  await page.goto('/dol/tutorials/009-verification');
+  await expect(page.getByRole('heading', { name: 'What DOL Can Prove', level: 1 })).toBeVisible();
+  await expect(page.getByText('Reference lesson')).toBeVisible();
+  // Every DOL sample here is ahead of the browser compiler, so none has a Run button.
+  const samples = page.locator('.dol-repl');
+  await expect(samples).toHaveCount(4);
+  await expect(samples.getByRole('button', { name: 'Run' })).toHaveCount(0);
+  await expect(page.getByText('no DOL source is proved today', { exact: false }).first()).toBeVisible();
+  await expect(page.locator('a[href="https://github.com/univrs/dol/blob/main/docs/TRUSTED_BASE.md"]')).toBeVisible();
 });

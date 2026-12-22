@@ -1,0 +1,13 @@
+// lesson: planned
+gen Account {
+  has balance: u64
+}
+
+fun withdraw(acct: Account, amount: u64) -> u64
+    requires { acct.balance >= amount }
+    ensures { acct.balance == old(acct.balance) - amount }
+    ensures { result == acct.balance }
+{
+  acct.balance = acct.balance - amount
+  return acct.balance
+}

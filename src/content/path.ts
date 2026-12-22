@@ -65,6 +65,7 @@ export const stages: Stage[] = [
         links: [
             { label: "Collections", href: "/dol/tutorials/005-collections", what: "Reference: lists, and the planned Map and list methods." },
             { label: "Error Handling", href: "/dol/tutorials/007-error-handling", what: "Reference: checking first today, and the planned Option and Result." },
+            { label: "What DOL Can Prove", href: "/dol/tutorials/009-verification", what: "Reference: prop and decide, contracts, rules that run, and what verified means." },
         ],
     },
     {
@@ -112,7 +113,9 @@ export const stages: Stage[] = [
         endsWith: "A world whose rules are checked every tick, with each break recorded",
         status: { kind: "gate", opensWhen: "Roadmap phase 1: rules that run" },
         lessons: [],
-        links: [],
+        links: [
+            { label: "What DOL Can Prove", href: "/dol/tutorials/009-verification", what: "Today: how rules will run and how laws will be proved, with each feature's status." },
+        ],
     },
     {
         slug: "norms-and-possible-worlds",

@@ -63,6 +63,12 @@ const tutorials = [
         description: "Organize DOL specs into reusable modules",
         duration: "15 min",
     },
+    {
+        slug: "009-verification",
+        title: "What DOL Can Prove",
+        description: "Props and decide, contracts, rules that run, and what verified means",
+        duration: "20 min",
+    },
 ];
 
 export default function DOLTutorial() {
