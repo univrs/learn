@@ -1,0 +1,146 @@
+---
+title: "What DOL Can Prove"
+description: "Props and decide, contracts, rules that run, and what verified means"
+lesson: 9
+track: "dol-fundamentals"
+duration: "20 minutes"
+concepts: ["prop", "decide", "requires / ensures", "holds", "Lean", "trusted base"]
+---
+
+# What DOL Can Prove
+
+A DOL model can make two kinds of statement about a system. Some are checked while it runs: "the counter never goes above 10, at every tick". Others are proved once, for every case: "this transfer never creates credits". This page covers how DOL keeps those two apart, what is built today, and what "verified" will mean when proofs arrive.
+
+Every feature here carries its status:
+
+| Status | Meaning |
+|---|---|
+| **On dol main** | Merged in the compiler's source, not yet in a release, and not in this site's browser compiler |
+| **Proposed** | Designed in an RFC; the compiler doesn't accept it yet |
+| **Planned** | A step on the [DOL platform maturity roadmap](https://github.com/univrs/dol/pull/104), not designed in detail |
+
+> **The short version: no DOL source is proved today.** The proofs that exist are about Lean models written by hand. Generating Lean from DOL is roadmap step L4.
+
+## Two kinds of truth: `bool` and `prop`
+
+> **On dol main** (dol #110), checked by `dol-check`. The browser compiler can't build `prop` yet, so the samples below are marked *Not in DOL yet* and don't run here.
+
+A `bool` is a value the program computes: `true` or `false`, now. A `prop` is a claim, which may talk about every possible value. `forall`, `exists` and `implies` give a `prop`:
+
+<Dol src="verification/prop" />
+
+The first function's claim could be computed for one balance. The second one ranges over every `i64`, so no program can check it by trying them all. It can only be proved.
+
+That's why the conversion goes one way. A `bool` is accepted wherever a `prop` is expected, since a computed fact is also a claim. A `prop` becomes a `bool` only when you ask for it with `decide(...)`:
+
+<Dol src="verification/decide" />
+
+Returning a `prop` where a `bool` is expected is a type error. For a function that returns `a implies c` as a `bool`, `dol-check` on dol main says:
+
+> return type mismatch: expected Bool, found Prop; a prop becomes a bool only through decide(...)
+
+`decide` marks the places where a claim is computed instead of proved. When proofs arrive, those are the places a reader knows were only checked.
+
+## Rules that run: `holds`
+
+> **Proposed** in [RFC 0007](https://github.com/univrs/dol/pull/120) (roadmap step L3). Today a `rule` documents intent and nothing runs it.
+
+A rule gains checks written as `holds { ... }`. Each one is a `bool` expression over the world's state, and the rule holds when all of them hold. Plain sentences such as `value never overflows` stay documentation:
+
+<Dol src="verification/rule-holds" />
+
+The world calls `check_rules(TICK)` after every tick it commits. A broken rule is written into the world's log as a *rule violation* at that tick, and the world keeps running. A check that crashes or runs too long is logged as a *rule failure* instead. Either way, anyone who replays the run sees the same events at the same ticks.
+
+A `holds` check is tested at every tick of one run. It says nothing about runs that never happened.
+
+## Contracts: `requires` and `ensures`
+
+> **Proposed** in [RFC 0006](https://github.com/univrs/dol/pull/119) (roadmap step L14, which waits for L4). The compiler doesn't accept contracts yet.
+
+A function can state what it needs and what it promises:
+
+<Dol src="verification/contract" />
+
+- `requires` is what must be true when the function is called.
+- `ensures` is what the function promises when it returns. Inside it, `result` is the returned value, and `old(e)` is the value of `e` before the call. A bare name like `acct.balance` means its value after the call.
+- Each clause is a `prop`, and may call only pure functions: ones that touch no global and change nothing they were given.
+
+Contracts are proved, not run. By default the compiled WebAssembly contains no check for them at all.
+
+## How a claim becomes a theorem
+
+> **Planned**: roadmap step L4 (Lean codegen and proof gate). The file `src/codegen/lean.rs` doesn't exist yet.
+
+DOL's verification backend is [Lean 4](https://lean-lang.org/). With L4, the compiler translates a model into Lean:
+
+| In DOL | In Lean |
+|---|---|
+| `gen` | `structure` |
+| `trait` with `law`s | a `class`, whose laws are theorems to prove |
+| a rule's `holds` clauses | a `Prop` about the world's state, and a theorem that each step keeps it |
+| a function's contracts | a theorem: for all inputs, `requires` implies `ensures` |
+
+For `withdraw` above, RFC 0006 sketches the generated theorem like this:
+
+```lean
+theorem withdraw_spec (acct : Account) (amount : UInt64)
+    (pre : acct.balance ≥ amount) :
+    let (acct', r) := withdraw acct amount
+    acct'.balance = acct.balance - amount ∧ r = acct'.balance := by
+  …
+```
+
+The proof after `by` is written in Lean, or found by a tactic when that's enough. Lean's kernel then checks it. A *proof gate* in CI rejects any proof that skips a step with `sorry`, adds its own axioms, or uses `native_decide`. A theorem that isn't proved fails the build.
+
+Two rules keep this honest:
+- **Write the contract or law first**, then the code.
+- **Never weaken a contract or law** to get a proof or a build through.
+
+## What "verified" means
+
+When DOL calls something proved, the claim rests on a list of parts. dol keeps that list in [docs/TRUSTED_BASE.md](https://github.com/univrs/dol/blob/main/docs/TRUSTED_BASE.md), and every page or release note that says *verified* must be true under it.
+
+| Kind | What | Today |
+|---|---|---|
+| **Proved** | Lean's kernel checked a proof | Lean models written by hand: last-writer-wins merge laws, and conservation of credits in a ledger. Nothing generated from DOL source |
+| **Trusted** | Believed without proof | Lean's kernel, its pinned toolchain and three standard axioms. The DOL front end (parser, type checker, lowering). The hand-written Lean models. The Lean code generator, once it exists |
+| **Tested** | Checked by examples, not proved | The WebAssembly the compiler emits, world Spirits and their state hashes, the VUDO VM and its host functions |
+
+The known holes are listed there too, such as the two code emitters, floating-point differences between hosts, and laws that are parsed but neither proved nor run yet.
+
+## Where proofs stop
+
+A DOL model travels a long way before it runs on the mesh. Here is what backs each step:
+
+| Step | What happens | Backed by |
+|---|---|---|
+| DOL source → checked model | Parsed and type-checked | Trusted: the front end |
+| Model → Lean | Laws and contracts become theorems (L4) | Trusted: the code generator. Planned |
+| Lean theorems | Proved | **Proved**: Lean's kernel |
+| Model → WebAssembly Spirit | Compiled | Tested |
+| Spirit in the VUDO VM | Runs tick by tick; rule checks log events (L3) | Tested: golden state hashes, replay |
+| Spirit on DOLOS hosts on nexus.univrs.io | Signed, fetched and run by nodes | Tested: hosts compare state hashes |
+
+Proofs stop at the Lean model. Nothing proves that the WebAssembly does what the Lean model says, so the steps below Lean are backed by tests, replay and matching hashes. When several hosts reach the same state hash, they agree on what happened. That's strong evidence the run is reproducible, but it isn't a proof that the run is correct.
+
+## A comparison: Rattle
+
+In December 2026 Anthropic released [Rattle](https://github.com/anthropics/rattle), a research preview of a Rust-like language with dependent types. Everything in this section is Anthropic's own description of it.
+
+- Rattle functions carry `requires` and `ensures` contracts, written in AnTT, Rattle's own proof checker.
+- Contracts are proved over the compiler's intermediate code, and verified backends carry the proofs down to x86-64 Linux executables.
+- Like DOL's plan, the front end that turns source into intermediate code is trusted, not proved, and its threat model lists every assumption.
+- Its demos include a verified zlib and a verified ray tracer. Its speed comparisons are, in its own words, preliminary.
+- It is unmaintained, not accepting contributions and not security audited, and it targets only x86-64 Linux.
+
+DOL takes ideas from it: the contract shape, the naming question for `result` and the state before a call (Rattle writes `.now`), and a trusted-base page modelled on its threat model.
+
+**Lean stays DOL's backend.** DOL Spirits are WebAssembly that run in the VUDO VM, on any host. A backend for one processor and one operating system doesn't fit that. Lean is pinned, widely used, has a small kernel, and already checks DOL's existing proofs. If AnTT ever checks DOL's generated Lean a second time, its result will sit beside Lean's, not replace it.
+
+## Key Takeaways
+
+- A `bool` is computed; a `prop` is a claim. `decide(...)` is the only way from `prop` to `bool` (on dol main).
+- `holds` checks run inside a world at every tick and log each break (proposed, L3).
+- `requires` and `ensures` are proved, not run (proposed, L14).
+- Proofs happen in Lean, behind a gate that rejects `sorry` and extra axioms (planned, L4).
+- No DOL source is proved today. Below Lean, everything is backed by tests, replay and matching state hashes.

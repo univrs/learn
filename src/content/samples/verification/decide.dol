@@ -1,0 +1,11 @@
+// lesson: planned = 1
+fun fits(amount: i64, balance: i64) -> prop {
+  return amount <= balance
+}
+
+fun main() -> i64 {
+  if decide(fits(30, 100)) {
+    return 1
+  }
+  return 0
+}

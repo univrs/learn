@@ -68,6 +68,14 @@ const tutorials = [
         link: pathAddress("008-modules-imports") ?? "/dol/tutorials/008-modules-imports",
         duration: "15 min",
     },
+    {
+        number: "09",
+        title: "What DOL Can Prove",
+        description: "Props and decide, contracts, rules that run, and what verified means",
+        topics: ["prop", "decide", "requires / ensures", "holds", "Lean"],
+        link: "/dol/tutorials/009-verification",
+        duration: "20 min",
+    },
 ];
 
 export default function DOLLearn() {
