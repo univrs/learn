@@ -4,6 +4,7 @@ import { FileCode, BookOpen, Library, Code2, ArrowRight, Sparkles, Package, Gith
 
 import { DOL_VERSION } from "../../lib/dol/version";
 import { cells } from "../../content/samples/cells";
+import DOLRepl from "../../components/DOLRepl";
 import DOLLearn from "./Learn";
 import DOLReference from "./Reference";
 import DOLStdlib from "./Stdlib";
@@ -262,34 +263,13 @@ function DOLOverview() {
                     >
                         Quick Example
                     </h2>
-                    <div
-                        className="rounded-xl overflow-hidden"
-                        style={{
-                            backgroundColor: "var(--bg-secondary)",
-                            border: "1px solid var(--border-subtle)",
-                        }}
-                    >
-                        <div
-                            className="px-4 py-2 flex items-center gap-2"
-                            style={{
-                                backgroundColor: "var(--bg-tertiary)",
-                                borderBottom: "1px solid var(--border-subtle)",
-                            }}
-                        >
-                            <span
-                                className="text-xs font-mono"
-                                style={{ color: "var(--soft-gray)" }}
-                            >
-                                example.dol
-                            </span>
-                        </div>
-                        <pre
-                            className="p-6 text-sm font-mono overflow-x-auto"
-                            style={{ color: "var(--glow-cyan)" }}
-                        >
-                            {cells.hello.source}
-                        </pre>
-                    </div>
+                    <DOLRepl
+                        title="Hello DOL"
+                        description="Declare a gen, build one, and read a field. Press Run: it compiles in your browser."
+                        cell={cells.hello}
+                        expectedOutput="Hello from DOL!"
+                        height="480px"
+                    />
                 </div>
             </section>
 

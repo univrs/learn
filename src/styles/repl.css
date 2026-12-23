@@ -200,7 +200,8 @@
 .dol-repl-line-numbers span {
   padding: 0 0.75rem;
   font-size: 0.8125rem;
-  line-height: 1.6;
+  /* Same line box as the code (0.875rem x 1.6), so numbers stay beside their lines. */
+  line-height: calc(0.875rem * 1.6);
   color: var(--repl-text-muted);
 }
 

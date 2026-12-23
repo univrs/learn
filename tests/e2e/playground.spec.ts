@@ -62,3 +62,23 @@ test('the Run label is readable under the pointer, in both modes', async ({ page
     }), { message: colorScheme }).toBeGreaterThan(4.5);
   }
 });
+
+test('the first example on /dol runs in the browser', async ({ page }) => {
+  await page.goto('/dol');
+  await expect(box(page).getByRole('textbox')).toHaveValue(/gen Message \{/);
+  await expect(box(page).getByRole('textbox')).not.toHaveValue(/\bhas\b/);
+  await run(page);
+  await expect(output(page)).toContainText('Hello from DOL! : string');
+});
+
+test('each line number sits beside its line of code', async ({ page }) => {
+  await page.goto('/dol');
+  const numbers = box(page).locator('.dol-repl-line-numbers span');
+  const pre = box(page).locator('.dol-repl-pre');
+  const last = await numbers.last().boundingBox();
+  const first = await numbers.first().boundingBox();
+  const count = await numbers.count();
+  const codeLine = await pre.evaluate((el) => parseFloat(getComputedStyle(el).lineHeight));
+  // The last number is (count - 1) code lines below the first.
+  expect(Math.abs((last!.y - first!.y) - (count - 1) * codeLine)).toBeLessThan(2);
+});
