@@ -23,7 +23,7 @@ test('prelude functions are callable', () =>
 test('main() that returns nothing', () => ran('fun main() { let x = 1 }', null, null));
 
 test('a declaration alone is checked, not run', async () => {
-  assert.deepEqual(await runDol(dol, 'gen Point { has x: i64  has y: i64 }'),
+  assert.deepEqual(await runDol(dol, 'gen Point { x: i64  y: i64 }'),
     { status: 'checked', declarations: ['gen Point'] });
   assert.deepEqual(await runDol(dol, 'pub fun square(x: i64) -> i64 { x * x }'),
     { status: 'checked', declarations: ['fun square'] });

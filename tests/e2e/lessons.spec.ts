@@ -37,10 +37,13 @@ test('the verification page labels each feature and links the trusted base', asy
   await page.goto('/dol/tutorials/009-verification');
   await expect(page.getByRole('heading', { name: 'What DOL Can Prove', level: 1 })).toBeVisible();
   await expect(page.getByText('Reference lesson')).toBeVisible();
-  // Every DOL sample here is ahead of the browser compiler, so none has a Run button.
+  // Since DOL 0.9.0, prop is checked and decide and a holds rule run; contracts don't.
   const samples = page.locator('.dol-repl');
-  await expect(samples).toHaveCount(3);
-  await expect(samples.getByRole('button', { name: 'Run' })).toHaveCount(0);
+  await expect(samples).toHaveCount(4);
+  await expect(samples.getByRole('button', { name: 'Run' })).toHaveCount(3);
+  const rule = page.locator('.dol-repl', { hasText: 'rule counter.in_range' });
+  await rule.getByRole('button', { name: 'Run' }).click();
+  await expect(rule.getByRole('status')).toContainText('3');
   await expect(page.getByText('no DOL source is proved today', { exact: false }).first()).toBeVisible();
   await expect(page.locator('a[href="https://github.com/univrs/dol/blob/main/docs/TRUSTED_BASE.md"]')).toBeVisible();
 });

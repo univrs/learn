@@ -2,15 +2,11 @@
 // with the compiler readers use, and nothing in it looks like a check that
 // the compiler then ignores.
 //
-// - No `rule` / `constraint`: no released compiler runs a rule (`holds { }`
-//   checks come with the next DOL release), so a rule shown today checks
-//   nothing. Invariants go in the docs block until then.
+// - Every `rule` has a `holds { }` check (DOL 0.9 compiles each to an export
+//   `dol_rule.<name>`); a rule without one checks nothing. No `constraint`.
 // - No prose statements (`x is y`, `x derives from y`, `x requires y`,
 //   `x never y`, `x matches y`, `emits`): they compile to nothing.
 //   Say it with typed fields, constants and functions, or in docs.
-// - No `uses` and no trait `law` until a released compiler (0.9) gives them
-//   meaning: in 0.8.5 they change nothing a reader can run (ruling
-//   2026-12-23). Relax this when the sites move to 0.9.
 // - No placeholders (`Type1`, `GeneName`, …): show code that compiles as is.
 // - Pages show DOL only through samples (<Dol src="pages/…" />), which
 //   tests/dol-samples.test.mjs runs; a page never carries DOL inline.
@@ -47,25 +43,32 @@ function lessonBlocks() {
   )
 }
 
-const RULE = /^\s*(pub\s+)?(rule|constraint)\s+[\w.]+[^{]*\{/
+const CONSTRAINT = /^\s*(pub\s+)?constraint\s+[\w.]+[^{]*\{/
+const RULE_START = /(^|\n)\s*(pub\s+)?rule\s+([\w.]+)[^{\n]*\{/g
+
+/** Rules in `src` with no `holds { }` inside their braces, by name. */
+function rulesWithoutHolds(src) {
+  return [...src.matchAll(RULE_START)].flatMap((m) => {
+    let depth = 1
+    let i = m.index + m[0].length
+    for (; i < src.length && depth > 0; i++) depth += src[i] === '{' ? 1 : src[i] === '}' ? -1 : 0
+    return /\bholds\s*\{/.test(src.slice(m.index, i)) ? [] : [m[3]]
+  })
+}
 const PROSE =
   /^\s*((adds|deprecates)\s+)?(forall\s+\w+\s+|each\s+)?[A-Za-z_][\w.]*\s+(is|derives\s+from|requires|never|matches|emits)\s+[A-Za-z_][\w.]*\s*(\}|`|$)/
-const NOT_YET = /^\s*(uses\s+[A-Za-z_][\w.]*\s*$|law\s+\w+)/
 const PLACEHOLDER = /\b(Type1|Type2|ReturnType|GeneName|function_name|param1|param2|field1|field2|value1|value2|variableName)\b/
 
-test('no DOL on learn declares a rule, which no released compiler runs', () => {
-  assert.deepEqual(hits(dolSources, RULE), [])
-  assert.deepEqual(lessonBlocks().filter((b) => b.src.split('\n').some((l) => RULE.test(l))).map((b) => b.f), [])
+test('every rule on learn has a holds check, and no constraint is left', () => {
+  assert.deepEqual(hits(dolSources, CONSTRAINT), [])
+  const texts = [...dolSources.map((f) => ({ f, src: readFileSync(f, 'utf8') })), ...lessonBlocks()]
+  assert.deepEqual(texts.flatMap(({ f, src }) => rulesWithoutHolds(src).map((n) => `${f}: rule ${n}`)), [])
+  assert.ok(texts.some(({ src }) => RULE_START.test(src) && rulesWithoutHolds(src).length === 0), 'no rule sample at all')
 })
 
 test('no DOL on learn uses prose statements that compile to nothing', () => {
   assert.deepEqual(hits(dolSources, PROSE), [])
   assert.deepEqual(lessonBlocks().filter((b) => b.src.split('\n').some((l) => PROSE.test(l))).map((b) => b.f), [])
-})
-
-test('no DOL on learn uses `uses` or trait `law`, which do nothing in 0.8.5', () => {
-  assert.deepEqual(hits(dolSources, NOT_YET), [])
-  assert.deepEqual(lessonBlocks().filter((b) => b.src.split('\n').some((l) => NOT_YET.test(l))).map((b) => b.f), [])
 })
 
 test('no DOL on learn uses placeholder names', () => {

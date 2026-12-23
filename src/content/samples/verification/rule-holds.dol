@@ -1,0 +1,15 @@
+// lesson: runs = 3
+sex var COUNT: i64 = 0
+
+rule counter.in_range {
+    holds { COUNT >= 0 && COUNT < 10 }
+}
+
+docs {
+    The counter stays between 0 and 9.
+}
+
+sex fun main() -> i64 {
+    COUNT = COUNT + 3
+    COUNT
+}

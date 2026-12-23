@@ -1,0 +1,22 @@
+// lesson: runs = 70
+sex var BALANCE: i64 = 100
+
+rule account.never_negative {
+    holds { BALANCE >= 0 }
+}
+
+docs {
+    The account never goes below zero.
+}
+
+fun after_spend(balance: i64, amount: i64) -> i64 {
+    if amount > balance {
+        return balance
+    }
+    balance - amount
+}
+
+sex fun main() -> i64 {
+    BALANCE = after_spend(BALANCE, 30)
+    BALANCE
+}

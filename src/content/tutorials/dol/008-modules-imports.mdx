@@ -27,7 +27,7 @@ The module declaration includes:
 
 Use the `use` statement to import from other modules.
 
-> **Imports aren't followed yet.** DOL 0.8.5 reads `use` lines and then ignores them, even when the module doesn't exist. Programs made of several files are planned.
+> **Imports aren't followed yet.** DOL 0.9.0 reads `use` lines and then ignores them, even when the module doesn't exist. Programs made of several files are planned.
 
 
 <Dol src="modules-imports/use" />
@@ -40,7 +40,7 @@ Use the `use` statement to import from other modules.
 
 Items are private by default. Use `pub` to make them public:
 
-> **Note (DOL 0.8.5):** `pub` is accepted by the parser but not yet enforced — the AST currently records every item as private, so visibility is a documentation convention for now.
+> **Note (DOL 0.9.0):** `pub` is recorded in the AST but not yet enforced across modules, so visibility is a documentation convention for now.
 
 <Dol src="modules-imports/public-private" />
 
@@ -103,7 +103,7 @@ The header reads `evo name @ new_version > parent_version`. (`evolves` is the de
 
 ## Visibility Modifiers
 
-DOL's syntax has several visibility levels. In DOL 0.8.5 these modifiers are parsed but **not enforced** (every item is recorded as private), so the table describes intent:
+DOL's syntax has several visibility levels. In DOL 0.9.0 these modifiers are recorded but **not enforced**, so the table describes intent:
 
 | Modifier | Visibility |
 |----------|------------|

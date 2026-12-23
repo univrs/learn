@@ -18,7 +18,7 @@ DOL uses the `fun` keyword for functions:
 <Dol src="functions/rectangle-area" />
 
 The syntax:
-- `pub` (optional) - marks the function public (accepted by the parser; not yet recorded in the DOL 0.8.5 AST)
+- `pub` (optional) - marks the function public
 - `fun` - keyword for function definition
 - `area` - function name
 - `(width: i64, height: i64)` - parameters with types
@@ -57,15 +57,15 @@ Use `return` for early returns:
 
 ## Parameters with Defaults
 
-> **Planned — not implemented in DOL 0.8.5.** Default parameter values (`greeting: string = "Hello"`) are not accepted by the parser. Pass every argument explicitly.
+> **Planned — not implemented in DOL 0.9.0.** Default parameter values (`greeting: string = "Hello"`) are not accepted by the parser. Pass every argument explicitly.
 
 ## Constructor Functions
 
-Small functions that build a gene are a common pattern. Returning a gene from a function doesn't work yet, so create it in the function that uses it. The planned form:
+Small functions that build a gen value are a common pattern:
 
 <Dol src="functions/constructor" />
 
-> **Planned — not implemented in DOL 0.8.5.** Generic functions with type parameters (`fun identity<T>(x: T) -> T`) are not accepted by the parser.
+> **Parses in DOL 0.9.0, doesn't run yet.** Generic functions with type parameters (`fun identity<T>(x: T) -> T`) are accepted by the parser, but the compiler can't turn a type parameter into WASM yet.
 
 ## Lambda Expressions
 
@@ -79,7 +79,7 @@ A lambda can use values from around it:
 
 ## Function Types
 
-A function can take a lambda as a parameter. Function types are written `(i64) -> i64`. (Type aliases such as `type BinaryOp = (i64, i64) -> i64` are **planned — not implemented in DOL 0.8.5**.)
+A function can take a lambda as a parameter. Function types are written `(i64) -> i64`. (Type aliases such as `type BinaryOp = (i64, i64) -> i64` are **planned — not implemented in DOL 0.9.0**.)
 
 Higher-order functions accept or return functions:
 
@@ -97,7 +97,7 @@ Functions are pure unless they are marked `sex`, for side effects. World Spirits
 - Functions can create genes and read their fields. Methods that use `this` can't run yet
 - Only `sex` functions can change state held in a `sex var`
 - The last expression (without semicolon) is returned
-- Use `pub` to mark public items (not yet enforced in DOL 0.8.5)
+- Use `pub` to mark public items (not yet enforced in DOL 0.9.0)
 - Lambdas: `|params| expression` or `|params| { block }`
 - Generic functions (`fun name<T>`) and default parameters are planned, not yet implemented
 

@@ -23,7 +23,7 @@ Traits name capabilities. They can return any DOL type:
 
 ### Implementing Traits
 
-> **Planned — not implemented in DOL 0.8.5.** There is no syntax yet for a gen to declare that it implements a trait (`implements` / `impl` blocks do not parse). A gen can define methods directly with `fun` inside its body.
+> **Planned — not implemented in DOL 0.9.0.** There is no syntax yet for a gen to declare that it implements a trait (`implements` / `impl` blocks do not parse). A gen can define methods directly with `fun` inside its body.
 
 ## State Machines
 
@@ -35,11 +35,11 @@ A transition can depend on what happened:
 
 <Dol src="traits-constraints/delivery" />
 
-> **Enums:** a `gen` can declare `type: enum { Pending, Delivered }`, but `match` on enum variants is planned and does not compile in DOL 0.8.5. Numbered states, as above, run today.
+> **Enums:** since DOL 0.9.0 a `gen` can declare `type: enum { Pending, Delivered }` and `match` on its variants. Numbered states, as above, work too.
 
 ## Constraints
 
-A constraint is something that must stay true. In DOL 0.8.5 you write it as a function that returns `bool`, which you can call and test:
+A constraint is something that must stay true. You can write it as a function that returns `bool`, which you can call and test:
 
 <Dol src="traits-constraints/allocation" />
 
@@ -47,7 +47,11 @@ When a constraint is broken, the function says so:
 
 <Dol src="traits-constraints/integrity" />
 
-> **Rules that run are coming.** The next DOL release adds `rule name { holds { … } }`: the compiler turns each `holds` check into code that a world runs after every tick, and every break is recorded. DOL 0.8.5 does not have it yet, so until then write an invariant as a `bool` function and put it in words in `docs`.
+A `rule` states the invariant over a world's state. Since DOL 0.9.0, the compiler turns each `holds { … }` check into code that a world runs after every tick it commits, and every break is recorded in the world's log:
+
+<Dol src="traits-constraints/rule" />
+
+A rule must have at least one `holds` check: without one it checks nothing.
 
 ## Combining Traits and Constraints
 
@@ -57,7 +61,7 @@ A complete specification combines data, behavior and invariants:
 
 ## Trait Bounds
 
-> **Planned — not implemented in DOL 0.8.5.** Generic functions with trait bounds (`fun sort<T: Comparable>(...)`) do not parse yet.
+> **Parses in DOL 0.9.0, doesn't run yet.** Generic functions with trait bounds (`fun sort<T: Comparable>(...)`) are accepted by the parser, but the compiler can't turn a type parameter into WASM yet.
 
 ## System Declarations
 

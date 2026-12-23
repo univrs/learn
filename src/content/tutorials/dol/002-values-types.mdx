@@ -30,11 +30,11 @@ DOL includes these primitive types. Programs can run with `i32`, `i64`, `u64`, `
 | `string` | UTF-8 text | `"hello"` |
 | `()` | Unit/no value | `()` |
 
-The older PascalCase names (`Int64`, `String`, `Bool`, `Void`, ...) still parse in DOL 0.8.5 and mean the same types, but are deprecated.
+DOL 0.9 removed the older PascalCase names (`Int64`, `String`, `Bool`, `Void`, ...): write `i64`, `string`, `bool`. `dol-migrate 0.8-to-0.9` rewrites old code.
 
 ### Converting between number types
 
-`as` converts a value to another type. Converting a decimal to an integer drops the fraction, so `3.75 as i64` is `3`. Casts between `i64`, `u64`, `f64` and `bool` are coming in DOL 0.9.0:
+`as` converts a value to another type. Converting a decimal to an integer drops the fraction, so `3.75 as i64` is `3`. Casts between `i64`, `u64`, `f64` and `bool` work the way Rust's `as` does:
 
 <Dol src="values-types/cast" />
 
@@ -46,7 +46,7 @@ Here is a gen from the DOL compiler itself:
 
 Things to notice:
 - `module ... @ version` declares the module and version
-- `pub` marks the gen as public (note: in DOL 0.8.5 the parser accepts `pub` but does not yet record it in the AST)
+- `pub` marks the gen as public
 - Fields use `name: Type` syntax
 - `///` provides inline documentation
 
@@ -75,7 +75,7 @@ Enum variants can also carry data:
 
 ## Generic Types
 
-Type parameters on genes are accepted by the parser. **Note:** in DOL 0.8.5 they are parsed and then discarded (not yet recorded in the AST or checked), so treat this as documentation of intent:
+Type parameters on genes are accepted by the parser. **Note:** in DOL 0.9.0 they are parsed and then discarded (not yet recorded in the AST or checked), so treat this as documentation of intent:
 
 <Dol src="values-types/generic-field" />
 
@@ -101,7 +101,7 @@ Inside genes and traits, `Self` refers to the current type. The compiler reads m
 
 ## Reference Types and Type Aliases
 
-> **Planned — not implemented in DOL 0.8.5.** Reference types (`&T`), slice types (`[T]`) and type aliases (`type NodeId = u64`) are not accepted by the parser. Use named genes or `type Name { ... }` declarations instead.
+> **Planned — not implemented in DOL 0.9.0.** Reference types (`&T`), slice types (`[T]`) and type aliases (`type NodeId = u64`) are not accepted by the parser. Use named genes or `type Name { ... }` declarations instead.
 
 ## Key Takeaways
 
@@ -109,7 +109,7 @@ Inside genes and traits, `Self` refers to the current type. The compiler reads m
 - Primitive types: integers, floats, strings, booleans
 - Collection types: `Vec<T>`, `Map<K,V>`, `Option<T>`
 - Define enums with `type: enum { ... }`
-- Generic parameters (`gen Name<T> { ... }`) parse, but are not yet enforced in DOL 0.8.5
+- Generic parameters (`gen Name<T> { ... }`) parse, but are not yet enforced in DOL 0.9.0
 - Default values: `field: Type = default`
 - Recursive types use `Box<T>`
 
