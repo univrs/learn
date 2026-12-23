@@ -1,8 +1,8 @@
 // lesson: checks
-gen hello.world {
-  message has content
+gen Message {
+  content: string
 }
 
 docs {
-  Description of the gen goes here...
+  What a Message is, why it exists, and how to use it.
 }

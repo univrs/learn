@@ -66,21 +66,22 @@ gen Circle { has radius: f64 }
   // Playground
   hello: {
     source: `// Welcome to DOL!
-// Genes are the fundamental building blocks
+// A gen declares a kind of thing and its fields: name: type
 
-gen hello.world {
-  message has content
-  message has sender
-  message has timestamp
+gen Message {
+  sender: string
+  content: string
+  sent_at: i64
 }
 
 docs {
-  The hello.world gen defines a simple message
-  with content, sender, and timestamp properties.
+  A message: who sent it, what it says, and when.
 }
 
+// main() builds a Message and returns one of its fields
 fun main() -> string {
-  "Hello from DOL!"
+  let m = Message { sender: "Ada", content: "Hello from DOL!", sent_at: 1 }
+  m.content
 }`,
     expect: 'Hello from DOL!',
   },

@@ -1,17 +1,16 @@
-// lesson: checks
-gen hello.world {
-  message has content
-  message has sender
-  message has timestamp
+// lesson: runs = Hello from DOL!
+gen Message {
+  sender: string
+  content: string
+  sent_at: i64
 }
 
 docs {
-  The hello.world gen is the simplest possible DOL example. It defines
-  a message entity with three essential properties: content (what the
-  message says), sender (who sent it), and timestamp (when it was sent).
+  A message: who sent it, what it says, and when it was sent.
+  sent_at counts seconds since the start of the world.
+}
 
-  This demonstrates the basic pattern:
-  - gen <domain>.<name> declares a new gene
-  - <entity> has <property> declares properties
-  - docs explains the intent and usage
+fun main() -> string {
+  let m = Message { sender: "Ada", content: "Hello from DOL!", sent_at: 1 }
+  m.content
 }

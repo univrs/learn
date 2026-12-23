@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { FileCode, BookOpen, Library, Code2, ArrowRight, Sparkles, Package, Github, Terminal } from "lucide-react";
 
 import { DOL_VERSION } from "../../lib/dol/version";
+import { cells } from "../../content/samples/cells";
 import DOLLearn from "./Learn";
 import DOLReference from "./Reference";
 import DOLStdlib from "./Stdlib";
@@ -286,16 +287,7 @@ function DOLOverview() {
                             className="p-6 text-sm font-mono overflow-x-auto"
                             style={{ color: "var(--glow-cyan)" }}
                         >
-                            {`gen hello.world {
-  message has content
-  message has sender
-  message has timestamp
-}
-
-docs {
-  The hello.world gen defines a message entity
-  with three essential properties.
-}`}
+                            {cells.hello.source}
                         </pre>
                     </div>
                 </div>
