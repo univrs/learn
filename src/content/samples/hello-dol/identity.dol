@@ -1,13 +1,13 @@
 // lesson: checks
-gen identity.cryptographic {
-  identity has keypair
-  identity has algorithm
+gen Identity {
+  public_key: string
+  algorithm: string
 
   identity is immutable
   identity is verifiable
 }
 
 docs {
-  A cryptographic identity is an entity that cannot change (immutable)
-  and can be verified through cryptographic proofs (verifiable).
+  A cryptographic identity: it never changes (immutable), and anyone can
+  check a signature against its public key (verifiable).
 }

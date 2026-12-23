@@ -1,30 +1,23 @@
 // lesson: checks
-gen container.exists {
-  container has identity
-  container has status
-  container has boundaries
-  container has resources
-  container has image
+gen Container {
+  id: string
+  status: string
+  image: string
+  cpu_millis: i64
+  memory_mb: i64
 }
 
 docs {
-  The container gen defines the essential properties of a container in
-  the Univrs platform. A container is an isolated execution environment
-  that encapsulates a workload.
+  A container is an isolated execution environment that runs one workload
+  on the Univrs platform.
 
-  Identity: Every container has a unique cryptographic identity derived
-  from an Ed25519 keypair. This identity is immutable for the container's
-  lifetime and serves as the basis for all authentication.
+  id: a unique identity, fixed for the container's lifetime.
 
-  State: Containers exist in discrete states (created, running, paused,
-  stopped, archived). State transitions are atomic and authenticated.
+  status: one of created, running, paused, stopped or archived.
 
-  Boundaries: Resource isolation is enforced through Linux namespaces and
-  cgroups. A container cannot escape its boundaries.
+  image: the OCI image its filesystem comes from. The image never
+  changes; changes at run time go to copy-on-write layers.
 
-  Resources: CPU, memory, network, and storage allocations are declared
-  and enforced. Resource limits are constraints, not suggestions.
-
-  Image: The container's filesystem derives from an OCI-compliant image.
-  The image is immutable; runtime changes use copy-on-write layers.
+  cpu_millis and memory_mb: the CPU (in thousandths of a core) and the
+  memory (in megabytes) the container may use. They are limits, not hints.
 }

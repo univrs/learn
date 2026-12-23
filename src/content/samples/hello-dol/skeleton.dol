@@ -1,4 +1,4 @@
 // lesson: checks
-gen hello.world {
-  // properties go here
+gen Message {
+  // fields go here, one per line: name: type
 }

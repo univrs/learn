@@ -1,6 +1,6 @@
 // lesson: checks
-gen account.user {
-  // Your declarations here...
+gen Account {
+  // Your fields here: name: type
 }
 
 docs {
