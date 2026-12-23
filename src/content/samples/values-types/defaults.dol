@@ -9,3 +9,7 @@ pub gen GeneDecl {
   doc: Option<string>
   span: Span
 }
+
+docs {
+  A parsed gen declaration. Fields with a default can be left out.
+}

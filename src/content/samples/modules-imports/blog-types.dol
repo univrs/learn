@@ -18,6 +18,14 @@ pub gen Author {
   // Add fields: id, name, email, bio
 }
 
+docs {
+  The person who writes posts.
+}
+
 pub gen Comment {
   // Add fields: id, post_id, author_id, content, created_at
+}
+
+docs {
+  A reader's reply to a post.
 }

@@ -4,6 +4,14 @@ pub gen Post {
   tags: Vec<string>
 }
 
+docs {
+  A blog post with its tags.
+}
+
 pub gen Blog {
   posts: Vec<Post>
+}
+
+docs {
+  A blog: a list of posts.
 }

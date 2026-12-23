@@ -11,3 +11,7 @@ pub gen Span {
   end: u32
   file_id: u32
 }
+
+docs {
+  Where a token starts and ends in a source file.
+}

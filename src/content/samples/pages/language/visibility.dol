@@ -1,8 +1,16 @@
 // lesson: runs = true
 pub gen Container { id: string }
 
+docs {
+  A container with an id.
+}
+
 pub(spirit) trait Helper {
   fun id() -> string
+}
+
+docs {
+  Gives the id of what it is attached to.
 }
 
 pub(parent) fun same_id(a: string, b: string) -> bool {

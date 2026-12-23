@@ -3,3 +3,7 @@ gen Buffer<T = u8> {
     data: Vec<T>
     size: u64
 }
+
+docs {
+  A buffer of items, bytes unless you say otherwise.
+}

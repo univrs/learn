@@ -3,3 +3,7 @@ trait Serializable<T: Clone + Hash + Eq> {
     fun to_bytes(value: T) -> Vec<u8>
     fun from_bytes(bytes: Vec<u8>) -> Option<T>
 }
+
+docs {
+  Turns a value into bytes and back.
+}

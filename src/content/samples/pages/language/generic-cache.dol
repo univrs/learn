@@ -3,3 +3,7 @@ gen Cache<K, V> {
     store: Map<K, Option<V>>
     history: Vec<Result<V, Error>>
 }
+
+docs {
+  Values stored by key, with a history of results.
+}

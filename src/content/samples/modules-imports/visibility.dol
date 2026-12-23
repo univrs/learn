@@ -6,9 +6,17 @@ gen PrivateHelper {
   data: string
 }
 
+docs {
+  Visible only inside this module.
+}
+
 // Public to parent module only
 pub(super) gen ParentVisible {
   value: i64
+}
+
+docs {
+  Visible to the parent module.
 }
 
 // Public within package
@@ -16,7 +24,15 @@ pub(crate) gen PackageVisible {
   config: Config
 }
 
+docs {
+  Visible anywhere in this package.
+}
+
 // Fully public
 pub gen PublicAPI {
   result: Result<Data, Error>
+}
+
+docs {
+  Visible to everyone.
 }

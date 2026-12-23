@@ -5,3 +5,7 @@ pub gen GeneDecl {
   doc: Option<string>
   span: Span
 }
+
+docs {
+  A parsed gen declaration. Its type and doc text are optional.
+}

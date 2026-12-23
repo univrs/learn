@@ -16,3 +16,7 @@ use dol.ast.*
 pub gen Example {
   span: Span
 }
+
+docs {
+  Uses an imported type as a field.
+}

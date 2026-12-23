@@ -6,10 +6,18 @@ gen Toleration {
     effect: string
 }
 
+docs {
+  Lets a workload run on a node that has a matching taint.
+}
+
 gen Predicate {
     node_selector: string
     node_affinity: string
     tolerations: Vec<Toleration>
+}
+
+docs {
+  What a node must offer before a workload can be placed on it.
 }
 
 trait scheduling.filter {

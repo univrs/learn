@@ -22,3 +22,7 @@ pub gen Ordering {
     Greater
   }
 }
+
+docs {
+  How two values compare: less, equal or greater.
+}
