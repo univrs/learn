@@ -120,9 +120,9 @@ export default function DOLExamples() {
             <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
 {`/// 3D position vector
 pub gen Vec3 {
-  has x: f64
-  has y: f64
-  has z: f64
+  x: f64
+  y: f64
+  z: f64
 
   fun magnitude() -> f64 {
     return (this.x * this.x + this.y * this.y + this.z * this.z).sqrt()
@@ -159,10 +159,10 @@ pub gen Vec3 {
             <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
 {`/// Elemental nutrients (Redfield ratio)
 pub gen Nutrient {
-  has carbon: f64
-  has nitrogen: f64
-  has phosphorus: f64
-  has water: f64
+  carbon: f64
+  nitrogen: f64
+  phosphorus: f64
+  water: f64
 
   rule non_negative {
     this.carbon >= 0.0 &&
@@ -252,13 +252,13 @@ pub gen Nutrient {
             <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
 {`/// Species in an ecosystem
 pub gen Species {
-  has id: u64
-  has name: string
-  has role: TrophicRole
-  has population: u64
-  has birth_rate: f64
-  has death_rate: f64
-  has carrying_capacity: u64
+  id: u64
+  name: string
+  role: TrophicRole
+  population: u64
+  birth_rate: f64
+  death_rate: f64
+  carrying_capacity: u64
 
   /// Logistic growth rate
   fun growth_rate() -> f64 {
@@ -271,11 +271,11 @@ pub gen Species {
 
 /// Predator-prey interaction
 pub gen Interaction {
-  has predator: u64
-  has prey: u64
-  has attack_rate: f64
-  has handling_time: f64
-  has conversion_efficiency: f64
+  predator: u64
+  prey: u64
+  attack_rate: f64
+  handling_time: f64
+  conversion_efficiency: f64
 
   /// Holling Type II functional response
   fun predation_rate(prey_density: f64) -> f64 {
@@ -304,9 +304,9 @@ pub gen Interaction {
             <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
 {`// Eukaryote evolved from Organism (via endosymbiosis)
 evo Eukaryote @ 2.0.0 > 1.0.0 {
-  adds Eukaryote has nucleus
-  adds Eukaryote has mitochondria
-  adds Eukaryote has endomembrane_system
+  adds nucleus: bool
+  adds mitochondria: u64
+  adds endomembrane_system: bool
   because "Eukaryotes gained membrane-bound organelles via endosymbiosis"
 }
 

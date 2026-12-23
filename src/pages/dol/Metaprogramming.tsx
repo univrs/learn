@@ -289,8 +289,8 @@ original = '(a + b * c)
                                 style={{ color: "var(--text-primary)" }}
                             >
 {`gen Person {
-    has name: string
-    has age: i64
+    name: string
+    age: i64
 }
 
 fun inspect(person: Person) {
@@ -329,10 +329,10 @@ fun inspect(person: Person) {
                                 style={{ color: "var(--text-primary)" }}
                             >
 {`gen TypeInfo {
-    has name: string
-    has kind: TypeKind
-    has fields: Vec<FieldInfo>
-    has methods: Vec<MethodInfo>
+    name: string
+    kind: TypeKind
+    fields: Vec<FieldInfo>
+    methods: Vec<MethodInfo>
 
     fun implements(trait: Trait) -> bool
     fun size() -> u64
@@ -340,9 +340,9 @@ fun inspect(person: Person) {
 }
 
 gen FieldInfo {
-    has name: string
-    has type_name: string
-    has is_public: bool
+    name: string
+    type_name: string
+    is_public: bool
 }`}
                             </pre>
                         </div>
@@ -475,8 +475,8 @@ parsed = [| create_user name_result age_result email_result |]
                             >
 {`#[derive(Debug, Clone)]
 gen Container {
-    has id: u64
-    has name: string
+    id: u64
+    name: string
 }
 
 // Conditional compilation

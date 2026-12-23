@@ -198,7 +198,7 @@ export PATH="$PATH:$(pwd)/target/release"`}
                             {`module hello @ 1.0.0
 
 pub gen Greeting {
-    has message: string = "Hello, World!"
+    message: string = "Hello, World!"
 
     fun display() -> string {
         return this.message

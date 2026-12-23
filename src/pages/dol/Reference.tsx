@@ -83,16 +83,16 @@ export default function DOLReference() {
             <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
               <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
 {`gen scheduling.resources {
-    // Node-level resource capacity
-    node has cpu_capacity
-    node has memory_capacity
-    node has gpu_capacity
+    // Node-level resource capacity (CPU in millicores, memory in bytes)
+    cpu_capacity: u64
+    memory_capacity: u64
+    gpu_capacity: u64
 
     // Container resource requests and limits
-    container has cpu_request
-    container has memory_request
-    container has cpu_limit
-    container has memory_limit
+    cpu_request: u64
+    memory_request: u64
+    cpu_limit: u64
+    memory_limit: u64
 
     // Resource derivation relationships
     allocatable derives from capacity
@@ -121,7 +121,7 @@ docs {
               </pre>
             </div>
             <p className="mt-3 text-sm" style={{ color: 'var(--soft-gray)' }}>
-              Allowed statements: <code>has</code>, <code>is</code>, <code>derives from</code>, <code>requires</code>, <code>each</code>
+              Allowed statements: fields (<code>name: type</code>), <code>is</code>, <code>derives from</code>, <code>requires</code>, <code>each</code>
             </p>
           </div>
 
@@ -133,24 +133,28 @@ docs {
             </p>
             <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
               <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-gold)' }}>
-{`trait scheduling.filter {
+{`gen Toleration {
+    key: string
+    operator: string
+    value: string
+    effect: string
+}
+
+gen Predicate {
+    node_selector: string
+    node_affinity: string
+    tolerations: Vec<Toleration>
+}
+
+trait scheduling.filter {
     uses scheduling.resources
     uses scheduling.nodes
 
-    filter has predicates
-    filter has node_pool
-    filter has eligible_nodes
+    predicates: Vec<Predicate>
+    node_pool: Vec<string>
+    eligible_nodes: Vec<string>
 
-    predicate has node_selector
-    predicate has node_affinity
-    predicate has tolerations
-
-    toleration has key
-    toleration has operator
-    toleration has value
-    toleration has effect
-
-    filter has resource_feasibility_check
+    resource_feasibility_check: bool
     resource_feasibility_check requires cpu_capacity
     resource_feasibility_check requires memory_capacity
 
@@ -170,7 +174,7 @@ docs {
               </pre>
             </div>
             <p className="mt-3 text-sm" style={{ color: 'var(--soft-gray)' }}>
-              Allowed statements: <code>uses</code>, <code>has</code>, <code>is</code>, <code>requires</code>, <code>emits</code>, <code>matches</code>, <code>never</code>, plus quantifiers <code>each</code>/<code>all</code>/<code>no</code>
+              Allowed statements: <code>uses</code>, fields (<code>name: type</code>), <code>is</code>, <code>requires</code>, <code>emits</code>, <code>matches</code>, <code>never</code>, plus quantifiers <code>each</code>/<code>all</code>/<code>no</code>
             </p>
           </div>
 
@@ -187,15 +191,15 @@ docs {
     node_status requires ready
     resource_requests is bounded_by_limits
 
-    anti_affinity_rules has enforcement
+    anti_affinity_rules requires enforcement
     enforcement is hard
     enforcement is soft
 
-    pod_spreading has topology_constraint
+    pod_spreading requires topology_constraint
     topology_constraint requires domain_key
 
     taints requires matching_tolerations
-    matching_tolerations has operator
+    matching_tolerations requires operator
     operator is equal
     operator is present
 

@@ -342,10 +342,10 @@ export default function DOLLearn() {
                             className="p-6 text-sm font-mono overflow-x-auto"
                             style={{ color: "var(--glow-cyan)" }}
                         >
-                            {`gen container.exists {
-  container has identifier
-  container has name
-  container has created_at
+                            {`gen Container {
+  id: string
+  name: string
+  created_at: i64
 
   container is entity
   container is persistent

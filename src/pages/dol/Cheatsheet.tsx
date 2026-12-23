@@ -35,7 +35,7 @@ const sections = [
         title: "Gen Body",
         items: [
             { syntax: "type: enum { A, B, C }", desc: "Enum variants" },
-            { syntax: "has field: Type = default", desc: "Field with default" },
+            { syntax: "field: Type = default", desc: "Field with default" },
             { syntax: "rule name { predicate }", desc: "Invariant rule (parsed; nested rule body is currently discarded)" },
             { syntax: "fun method() -> Type { body }", desc: "Method definition" },
             { syntax: "docs { documentation }", desc: "Required docs" },
@@ -44,7 +44,6 @@ const sections = [
     {
         title: "DOL Statements",
         items: [
-            { syntax: "entity has property", desc: "Property declaration" },
             { syntax: "entity is state", desc: "State/quality assertion" },
             { syntax: "entity derives from source", desc: "Ancestry/origin" },
             { syntax: "uses dependency", desc: "Import dependency" },

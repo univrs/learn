@@ -8,9 +8,9 @@ const steps = [
     href: '/dol/learn',
     code: `// Define a system gene
 gen Position {
-  has x: f64
-  has y: f64
-  has z: f64
+  x: f64
+  y: f64
+  z: f64
 }`,
   },
   {
