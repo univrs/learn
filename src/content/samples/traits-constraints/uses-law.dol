@@ -1,4 +1,4 @@
-// lesson: needs 0.9.0
+// lesson: checks
 gen Container {
   id: string
   cpu_millis: i64

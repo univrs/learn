@@ -1,9 +1,13 @@
-// lesson: planned
+// lesson: runs = 16
 pub gen Shape {
   type: enum {
     Square { side: i64 },
     Empty
   }
+}
+
+docs {
+  A shape: a square with a side, or nothing.
 }
 
 pub fun area(shape: Shape) -> i64 {

@@ -1,4 +1,4 @@
-// lesson: needs 0.9.0
+// lesson: checks
 sex var TICK: i64 = 0
 sex var COUNT: i64 = 0
 

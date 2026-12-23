@@ -29,7 +29,7 @@ A trait can build on a gen with `uses`, and state a **law**: a property every im
 
 ### Implementing Traits
 
-> **Planned — not implemented in DOL 0.8.5.** There is no syntax yet for a gen to declare that it implements a trait (`implements` / `impl` blocks do not parse). A gen can define methods directly with `fun` inside its body.
+> **Planned — not implemented in DOL 0.9.0.** There is no syntax yet for a gen to declare that it implements a trait (`implements` / `impl` blocks do not parse). A gen can define methods directly with `fun` inside its body.
 
 ## State Machines
 
@@ -41,7 +41,7 @@ A transition can depend on what happened:
 
 <Dol src="traits-constraints/delivery" />
 
-> **Enums:** a `gen` can declare `type: enum { Pending, Delivered }`, but `match` on enum variants is planned and does not compile in DOL 0.8.5. Numbered states, as above, run today.
+> **Enums:** a `gen` can also declare `type: enum { Pending, Delivered }`, and since DOL 0.9.0 `match` on its variants runs (see lesson 4).
 
 ## Constraints
 
@@ -69,7 +69,7 @@ A complete specification combines data, behavior and invariants:
 
 ## Trait Bounds
 
-> **Planned — not implemented in DOL 0.8.5.** Generic functions with trait bounds (`fun sort<T: Comparable>(...)`) do not parse yet.
+> **Not ready yet.** Generic functions with trait bounds (`fun sort<T: Comparable>(...)`) parse in DOL 0.9.0, but don't compile to WebAssembly yet.
 
 ## System Declarations
 

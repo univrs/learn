@@ -1,4 +1,4 @@
-// lesson: needs 0.9.0
+// lesson: checks
 sex var COUNT: i64 = 0
 
 rule counter.in_range {

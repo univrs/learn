@@ -1,4 +1,4 @@
-// lesson: planned
+// lesson: checks
 /// A claim about one balance
 fun never_negative(balance: i64) -> prop {
   return balance >= 0
