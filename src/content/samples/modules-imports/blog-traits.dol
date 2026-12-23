@@ -3,14 +3,12 @@ mod blog.traits @ 1.0.0
 
 use blog.types.{ Post }
 
+// Post states: 0 draft, 1 published, 2 archived.
 pub trait Publishable {
-  uses Post
+  fun publish() -> i64
+  fun archive() -> i64
 
-  post is draft
-  post is published
-  post is archived
-
-  // Add transitions and constraints
+  // Add the functions a publishable post needs
 }
 
 docs {

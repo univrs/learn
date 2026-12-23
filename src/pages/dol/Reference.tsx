@@ -2,14 +2,16 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { Code2, ChevronRight } from 'lucide-react'
 import { DOL_VERSION } from '../../lib/dol/version'
+import Dol from '../../components/Dol'
 
 const keywords = {
   declarations: ['gen', 'trait', 'rule', 'system', 'evo', 'docs', 'fun', 'sex', 'type', 'const', 'module', 'use'],
   deprecated: ['gene', 'constraint', 'evolves', 'exegesis'],
-  predicates: ['has', 'is', 'derives', 'from', 'requires', 'uses', 'emits', 'matches', 'never'],
+  dependencies: ['requires'],
+  'prose (compiles to nothing; leaving in 0.9)': ['has', 'is', 'derives', 'from', 'emits', 'matches', 'never', 'each', 'all', 'no'],
+  'no effect until 0.9': ['uses', 'law'],
   evolution: ['adds', 'deprecates', 'removes', 'because'],
   tests: ['test', 'given', 'when', 'then', 'always'],
-  quantifiers: ['each', 'all', 'no'],
 }
 
 const operators = [
@@ -81,47 +83,10 @@ export default function DOLReference() {
               Genes are the atomic units of DOL. They declare fundamental truths that cannot be decomposed further.
             </p>
             <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
-              <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-{`gen scheduling.resources {
-    // Node-level resource capacity (CPU in millicores, memory in bytes)
-    cpu_capacity: u64
-    memory_capacity: u64
-    gpu_capacity: u64
-
-    // Container resource requests and limits
-    cpu_request: u64
-    memory_request: u64
-    cpu_limit: u64
-    memory_limit: u64
-
-    // Resource derivation relationships
-    allocatable derives from capacity
-    allocatable derives from reserved
-
-    // Resource quality constraints
-    each cpu_capacity is quantifiable
-    each cpu_capacity is non_negative
-    each cpu_capacity is measured_in millicores
-
-    each request is non_negative
-    each limit is non_negative
-    each limit is_greater_than_or_equal_to request
-
-    // Resource compressibility
-    cpu is compressible
-    memory is incompressible
-}
-
-docs {
-    The scheduling.resources gen defines the comprehensive resource model
-    for container orchestration. CPU is measured in millicores (1000m = 1 core),
-    memory in bytes. Compressible resources (CPU) are throttled when exceeded;
-    incompressible resources (memory) cause OOM-kill.
-}`}
-              </pre>
+              <Dol src="pages/reference/resources" />
             </div>
             <p className="mt-3 text-sm" style={{ color: 'var(--soft-gray)' }}>
-              Allowed statements: fields (<code>name: type</code>), <code>is</code>, <code>derives from</code>, <code>requires</code>, <code>each</code>
+              A gen holds typed fields (<code>name: type</code>). Facts that are not fields go in <code>docs</code>; checks you can run go in functions
             </p>
           </div>
 
@@ -132,96 +97,24 @@ docs {
               Traits compose genes and declare behaviors. They represent composable capabilities.
             </p>
             <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
-              <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-gold)' }}>
-{`gen Toleration {
-    key: string
-    operator: string
-    value: string
-    effect: string
-}
-
-gen Predicate {
-    node_selector: string
-    node_affinity: string
-    tolerations: Vec<Toleration>
-}
-
-trait scheduling.filter {
-    uses scheduling.resources
-    uses scheduling.nodes
-
-    predicates: Vec<Predicate>
-    node_pool: Vec<string>
-    eligible_nodes: Vec<string>
-
-    resource_feasibility_check: bool
-    resource_feasibility_check requires cpu_capacity
-    resource_feasibility_check requires memory_capacity
-
-    each filter is deterministic
-    each filter is parallelizable
-    each filter is stateless
-
-    filter requires node_pool
-    filter emits eligible_nodes
-}
-
-docs {
-    The scheduling filter trait defines the first phase of pod scheduling:
-    node filtering. It eliminates nodes that cannot satisfy workload
-    requirements, reducing the search space for scoring and selection.
-}`}
-              </pre>
+              <Dol src="pages/reference/filter" />
             </div>
             <p className="mt-3 text-sm" style={{ color: 'var(--soft-gray)' }}>
-              Allowed statements: <code>uses</code>, fields (<code>name: type</code>), <code>is</code>, <code>requires</code>, <code>emits</code>, <code>matches</code>, <code>never</code>, plus quantifiers <code>each</code>/<code>all</code>/<code>no</code>
+              A trait lists typed function signatures (<code>fun name(args) -&gt; type</code>), with <code>docs</code> for what they promise
             </p>
           </div>
 
-          {/* Constraint */}
+          {/* Invariant */}
           <div className="mb-12">
-            <h3 className="text-xl font-normal mb-4" style={{ color: 'var(--spore-purple)' }}>Rule Declarations</h3>
+            <h3 className="text-xl font-normal mb-4" style={{ color: 'var(--spore-purple)' }}>Invariants</h3>
             <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-              Rules (formerly <code>constraint</code>, now deprecated) declare invariants that must always hold true in the system.
+              An invariant is something that must always hold. In DOL {DOL_VERSION}, write it as a function that returns <code>bool</code>, so you can run it. <code>rule name {'{'} holds {'{'} … {'}'} {'}'}</code>, which checks a rule on every tick of a world, comes with the next DOL release; a <code>rule</code> without <code>holds</code> checks nothing.
             </p>
             <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
-              <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--spore-purple)' }}>
-{`rule scheduling.feasibility {
-    node_capacity never exceeded
-    node_status requires ready
-    resource_requests is bounded_by_limits
-
-    anti_affinity_rules requires enforcement
-    enforcement is hard
-    enforcement is soft
-
-    pod_spreading requires topology_constraint
-    topology_constraint requires domain_key
-
-    taints requires matching_tolerations
-    matching_tolerations requires operator
-    operator is equal
-    operator is present
-
-    volume_affinity requires available_zone
-
-    pod_priority is comparable
-    preemption requires lower_priority_target
-
-    scheduling_decision is atomic
-    scheduling_decision requires validation
-    binding_conflict emits reschedule
-}
-
-docs {
-    The scheduling.feasibility rule defines invariants for pod placement.
-    A node cannot accept a pod if capacity is exceeded, status is not ready,
-    taints lack matching tolerations, or anti-affinity rules are violated.
-}`}
-              </pre>
+              <Dol src="pages/reference/feasibility" />
             </div>
             <p className="mt-3 text-sm" style={{ color: 'var(--soft-gray)' }}>
-              Allowed statements: <code>never</code>, <code>requires</code>, <code>has</code>, <code>is</code>, <code>emits</code>, <code>matches</code>
+              Change the numbers in <code>main</code> and run it again to see the invariant hold.
             </p>
           </div>
 
@@ -232,29 +125,10 @@ docs {
               Systems are top-level compositions that bring together traits with version requirements.
             </p>
             <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
-              <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-primary)' }}>
-{`system scheduling.scheduler @0.1.0 {
-    requires scheduling.resources >= 0.0.1
-    requires scheduling.filter >= 0.0.1
-    requires scheduling.score >= 0.0.1
-    requires scheduling.select >= 0.0.1
-    requires scheduling.bind >= 0.0.1
-
-    uses state.concurrency
-    uses event.emission
-    uses error.handling
-}
-
-docs {
-    The scheduling.scheduler system composes the complete pod scheduling
-    pipeline: filter -> score -> select -> bind. Given a pending pod and
-    available nodes, the scheduler determines optimal placement satisfying
-    resource constraints, affinity rules, and system-wide objectives.
-}`}
-              </pre>
+              <Dol src="pages/reference/scheduler" />
             </div>
             <p className="mt-3 text-sm" style={{ color: 'var(--soft-gray)' }}>
-              Allowed statements: <code>requires</code> (with version constraints), <code>uses</code>
+              Allowed statements: <code>requires</code> (with version constraints) and <code>state</code> fields
             </p>
           </div>
         </div>

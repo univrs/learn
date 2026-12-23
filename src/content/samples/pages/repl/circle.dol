@@ -1,0 +1,12 @@
+// lesson: checks
+gen Circle { radius: f64 }
+
+pub fun circleArea() -> f64 {
+    let c = Circle { radius: 5.0 }
+    3.14159 * c.radius * c.radius
+}
+
+pub fun circleCircumference() -> f64 {
+    let c = Circle { radius: 5.0 }
+    2.0 * 3.14159 * c.radius
+}

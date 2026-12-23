@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock, ArrowRight, ArrowLeft, CheckCircle, Lightbulb, Code } from "lucide-react";
 import DOLRepl from "../../../components/DOLRepl";
 import { cells } from "../../../content/samples/cells";
+import Dol from '../../../components/Dol'
 
 export default function ReplFunctions() {
     return (
@@ -76,12 +77,7 @@ export default function ReplFunctions() {
                             className="p-4 rounded-lg mb-6"
                             style={{ backgroundColor: "var(--bg-secondary)", border: "1px solid var(--border-subtle)" }}
                         >
-                            <pre className="text-sm font-mono" style={{ color: "var(--glow-cyan)" }}>
-{`pub fun function_name(param1: Type1, param2: Type2) -> ReturnType {
-    // function body
-    expression  // last expression is the return value
-}`}
-                            </pre>
+                            <Dol src="pages/repl/fun-syntax" />
                         </div>
 
                         <div className="grid sm:grid-cols-2 gap-4">

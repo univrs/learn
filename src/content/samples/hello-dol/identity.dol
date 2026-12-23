@@ -2,12 +2,10 @@
 gen Identity {
   public_key: string
   algorithm: string
-
-  identity is immutable
-  identity is verifiable
 }
 
 docs {
-  A cryptographic identity: it never changes (immutable), and anyone can
-  check a signature against its public key (verifiable).
+  A cryptographic identity. It never changes once created, and anyone can
+  check a signature against its public key. Facts like these, which are
+  not fields, belong in docs.
 }

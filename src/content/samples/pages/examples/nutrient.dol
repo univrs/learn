@@ -1,0 +1,25 @@
+// lesson: runs = true
+/// Elemental nutrients (Redfield ratio)
+pub gen Nutrient {
+  carbon: f64
+  nitrogen: f64
+  phosphorus: f64
+  water: f64
+}
+
+docs {
+  Nutrient package following ecological stoichiometry.
+  The Redfield ratio (C:N:P = 106:16:1) constrains valid
+  nutrient compositions for biological realism.
+}
+
+/// No amount is negative, and carbon per nitrogen stays between 6 and 10
+pub fun valid_nutrient(carbon: f64, nitrogen: f64, phosphorus: f64, water: f64) -> bool {
+  let amounts_ok = carbon >= 0.0 && nitrogen >= 0.0 && phosphorus >= 0.0 && water >= 0.0
+  let ratio_ok = nitrogen <= 0.0 || (carbon / nitrogen >= 6.0 && carbon / nitrogen <= 10.0)
+  amounts_ok && ratio_ok
+}
+
+fun main() -> bool {
+  valid_nutrient(106.0, 16.0, 1.0, 0.0)
+}

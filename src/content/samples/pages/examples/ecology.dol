@@ -1,0 +1,29 @@
+// lesson: runs = 1.0
+/// Species in an ecosystem
+pub gen Species {
+  id: u64
+  name: string
+  population: f64
+  birth_rate: f64
+  death_rate: f64
+  carrying_capacity: f64
+}
+
+docs {
+  A population with logistic growth toward its carrying capacity.
+}
+
+/// Logistic growth rate
+pub fun growth_rate(birth_rate: f64, death_rate: f64, population: f64, capacity: f64) -> f64 {
+  let r = birth_rate - death_rate
+  r * population * (1.0 - population / capacity)
+}
+
+/// Holling Type II functional response
+pub fun predation_rate(attack_rate: f64, handling_time: f64, prey_density: f64) -> f64 {
+  (attack_rate * prey_density) / (1.0 + attack_rate * handling_time * prey_density)
+}
+
+fun main() -> f64 {
+  predation_rate(0.5, 0.5, 4.0)
+}

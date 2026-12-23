@@ -1,0 +1,19 @@
+// lesson: checks
+pub system MyceliumNetwork @ 0.1.0 {
+  requires hyphal.growth >= 0.1.0
+  requires nutrient.transport >= 0.1.0
+
+  state nodes: Map<u64, MyceliumNode>
+  state edges: Vec<HyphalSegment>
+  state total_biomass: f64
+  state generation: u64
+}
+
+docs {
+  Complete mycelium network simulation combining:
+  - Hyphal tip extension toward nutrients
+  - Branching at high-nutrient locations
+  - Anastomosis (network fusion)
+  - Nutrient transport through network
+  Every node can reach every other node through the network.
+}

@@ -1,0 +1,29 @@
+// lesson: runs = true
+gen scheduling.resources {
+    // Node-level resource capacity (CPU in millicores, memory in bytes)
+    cpu_capacity: u64
+    memory_capacity: u64
+    gpu_capacity: u64
+
+    // Container resource requests and limits
+    cpu_request: u64
+    memory_request: u64
+    cpu_limit: u64
+    memory_limit: u64
+}
+
+docs {
+    The scheduling.resources gen defines the comprehensive resource model
+    for container orchestration. CPU is measured in millicores (1000m = 1 core),
+    memory in bytes. Compressible resources (CPU) are throttled when exceeded;
+    incompressible resources (memory) cause OOM-kill.
+}
+
+/// A request is sound when it is not negative and fits under its limit
+pub fun request_ok(request: i64, limit: i64) -> bool {
+    request >= 0 && request <= limit
+}
+
+fun main() -> bool {
+    request_ok(500, 1000)
+}

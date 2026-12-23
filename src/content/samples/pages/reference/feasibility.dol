@@ -1,0 +1,16 @@
+// lesson: runs = false
+/// Can this node accept the pod?
+pub fun feasible(node_ready: bool, cpu_free: i64, cpu_request: i64, memory_free: i64, memory_request: i64, taints_tolerated: bool) -> bool {
+    node_ready && cpu_request <= cpu_free && memory_request <= memory_free && taints_tolerated
+}
+
+docs {
+    The scheduling invariant for pod placement. A node cannot accept a pod
+    if its capacity would be exceeded, its status is not ready, or its taints
+    lack matching tolerations. Here the node has only 256 MB free for a
+    512 MB request, so the pod does not fit.
+}
+
+fun main() -> bool {
+    feasible(true, 2000, 500, 256, 512, true)
+}

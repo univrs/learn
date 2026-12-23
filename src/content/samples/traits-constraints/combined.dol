@@ -1,41 +1,34 @@
-// lesson: checks
-gen Container {
+// lesson: runs = true
+pub gen Container {
   id: string
-  status: string
   image: string
+  state: i64
   cpu_millis: i64
   memory_mb: i64
 }
 
 docs {
-  The container gen defines essential container properties.
+  The container gen defines essential container properties. state is
+  one of the lifecycle states (0 created to 4 stopped).
 }
 
-trait container.lifecycle {
-  uses Container
+pub trait Lifecycle {
+  fun start() -> i64
+  fun stop() -> i64
 
-  container is created
-  container is starting
-  container is running
-  container is stopping
-  container is stopped
-  container is removing
-  container is removed
-
-  forall transition emits event
+  docs {
+    Something that can be started and stopped; each returns the new state.
+  }
 }
 
-docs {
-  Container lifecycle manages state transitions.
-}
-
-rule container.integrity {
-  state matches declared
-  id never changes
-  boundaries never expand
-  resources never exceeds
+pub fun within_limits(cpu_millis: i64, memory_mb: i64, max_cpu: i64, max_mb: i64) -> bool {
+  cpu_millis <= max_cpu && memory_mb <= max_mb
 }
 
 docs {
-  Container integrity ensures runtime matches specification.
+  The container's resource invariant, as a function you can call.
+}
+
+pub fun main() -> bool {
+  within_limits(500, 256, 1000, 512)
 }

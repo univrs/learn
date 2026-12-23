@@ -1,21 +1,26 @@
-// lesson: checks
-trait container.lifecycle {
-  uses container.exists
-
-  container is created
-  container is starting
-  container is running
-  container is stopping
-  container is stopped
-  container is removing
-  container is removed
-
-  forall transition emits event
-}
+// lesson: runs = 2
+// Container states, numbered in lifecycle order.
+const CREATED: i64 = 0
+const STARTING: i64 = 1
+const RUNNING: i64 = 2
+const STOPPING: i64 = 3
+const STOPPED: i64 = 4
 
 docs {
-  The container lifecycle defines the state machine that governs
-  container execution. Transitions between states are atomic and
-  emit events for observability. The lifecycle ensures predictable
-  behavior from creation through removal.
+  A container moves through its states in one direction: created,
+  starting, running, stopping, stopped. next gives the state after
+  a transition; a stopped container stays stopped.
+}
+
+pub fun next(state: i64) -> i64 {
+  match state {
+    0 => STARTING,
+    1 => RUNNING,
+    2 => STOPPING,
+    _ => STOPPED
+  }
+}
+
+pub fun main() -> i64 {
+  next(next(CREATED))
 }

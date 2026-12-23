@@ -1,12 +1,14 @@
-// lesson: checks
-rule resource.allocation {
-  used never exceeds_allocation
-  allocated never exceeds_maximum
-  allocated never falls_below_minimum
+// lesson: runs = true
+pub fun allocation_ok(used: i64, allocated: i64, minimum: i64, maximum: i64) -> bool {
+  used <= allocated && allocated >= minimum && allocated <= maximum
 }
 
 docs {
-  Resource allocation constraints ensure resources stay within
-  defined bounds. Used resources cannot exceed allocation, and
-  allocation must stay between minimum and maximum limits.
+  An allocation is sound when what is used fits in what is
+  allocated, and the allocation stays between its minimum and
+  maximum.
+}
+
+pub fun main() -> bool {
+  allocation_ok(3, 4, 1, 8)
 }

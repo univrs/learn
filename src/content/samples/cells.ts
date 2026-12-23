@@ -103,8 +103,9 @@ fun main() -> string {
 }`,
     expect: 'Ada',
   },
-  rule: {
-    source: `// Rules declare invariants (rule replaces the deprecated constraint keyword)
+  invariant: {
+    source: `// An invariant is a function that returns bool:
+// you can call it, and test it.
 gen Product {
   id: i64
   name: string
@@ -112,19 +113,18 @@ gen Product {
 }
 
 docs {
-  A product for sale.
+  A product for sale. Its price is never negative
+  and its name is never empty.
 }
 
-rule product.valid {
-  price never negative
-  name never empty
+pub fun valid_product(name: string, price: f64) -> bool {
+  price >= 0.0 && name != ""
 }
 
-docs {
-  Products must have positive prices
-  and non-empty names.
+fun main() -> bool {
+  valid_product("tea", 3.5)
 }`,
-    expect: 'checked',
+    expect: 'true',
   },
   counter: {
     source: `// Functions use the fun keyword.
@@ -146,7 +146,7 @@ fun main() -> i64 {
   },
   orderSystem: {
     source: `// Complete System Pattern
-// Demonstrates genes, traits, rules, and systems
+// Demonstrates genes, traits, and systems
 
 module order.system @ 1.0.0
 
@@ -171,25 +171,24 @@ pub gen OrderStatus {
   }
 }
 
-// Trait for orderable items
-trait order.valid {
-  uses Order
-  items: Vec<OrderItem>
-  items never empty
-  total never negative
+// What an order offers
+pub trait Orderable {
+  fun total() -> f64
+  fun item_count() -> i64
 }
 
 // System composition
 system order.service @1.0.0 {
-  requires order.valid >= 0.0.1
+  requires order.model >= 0.0.1
 
-  uses Order
+  orders: Vec<Order>
   persistence: string
 }
 
 docs {
-  Order system with status tracking,
-  validation rules, and service composition.
+  Order system with status tracking and service
+  composition. Every order has at least one item,
+  and its total is never negative.
 }`,
     expect: 'checked',
   },

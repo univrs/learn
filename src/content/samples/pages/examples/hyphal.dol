@@ -1,0 +1,20 @@
+// lesson: checks
+pub trait Hyphal {
+  /// Extend toward nutrient gradient
+  fun extend(gradient: Gradient<Nutrient>) -> Self
+
+  /// Branch into multiple hyphae
+  fun branch(factor: f64) -> Vec<Self>
+
+  /// Fuse with another hypha (anastomosis)
+  fun fuse(other: Self) -> Option<Self>
+
+  docs {
+    Hyphal trait encodes fungal growth behaviors:
+    - Chemotropic extension toward nutrients
+    - Branching to explore space
+    - Anastomosis (fusion) to form networks
+    Mass is conserved: what a hypha absorbs is transported
+    or stored, and branching divides potential, never creates it.
+  }
+}

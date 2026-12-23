@@ -1,0 +1,14 @@
+// lesson: checks
+// Pure function
+fun add(x: i64, y: i64) -> i64 {
+    return x + y
+}
+
+// Host import (bodiless sex fun): links against the VUDO VM's "vudo" module
+sex fun host_log(level: i32, msg: string) -> i32
+
+// Effectful function (IO/side effects)
+sex fun greet() -> i64 {
+    // level 2 = Info
+    return host_log(2, "Hello, World!")
+}

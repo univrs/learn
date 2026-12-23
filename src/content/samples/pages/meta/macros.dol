@@ -1,0 +1,26 @@
+// lesson: planned
+#[derive(Debug, Clone)]
+gen Container {
+    id: u64
+    name: string
+}
+
+// Conditional compilation
+#[cfg(target.wasm)]
+fun platform_init() { wasm_init() }
+
+#[cfg(target.native)]
+fun platform_init() { native_init() }
+
+fun macro_examples() {
+    // Debug printing
+    let value = #dbg(compute_something())  // Prints and returns
+
+    // Assertions
+    #assert(count > 0, "count must be positive")
+    #assert_eq(expected, actual)
+
+    // String operations
+    let msg = #format("Hello, {}!", name)
+    let combined = #concat("pre", "fix", "_name")
+}

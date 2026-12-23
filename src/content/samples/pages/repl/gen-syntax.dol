@@ -1,0 +1,5 @@
+// lesson: checks
+gen Point {
+    x: f64
+    y: f64
+}

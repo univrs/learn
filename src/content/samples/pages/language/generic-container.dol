@@ -1,0 +1,5 @@
+// lesson: checks
+gen Container<T> {
+    items: Vec<T>
+    capacity: u64
+}

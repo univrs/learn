@@ -91,20 +91,20 @@ dol-parse example.dol
 dol-check example.dol
 ```
 
-## The `is` Statement
+## Facts in `docs`
 
-A gen body can also state facts about the thing with `is`:
+A gen's fields are what a value holds. Facts about the thing that are not fields, such as "it never changes", go in its `docs` block:
 
 <Dol src="hello-dol/identity" />
 
-`identity is immutable` records a claim in the specification: it is checked as part of the gen, and kept for readers and tools. It does not create a field or change what a value holds.
+Older DOL also wrote such facts as statements (`identity is immutable`). The compiler kept them but turned them into nothing, so they are being retired: write the fact in `docs`, or as a function you can run (lesson 6).
 
 ## Key Takeaways
 
 - DOL is a **specification language**, not a general-purpose programming language
 - A **gen** declares a kind of thing; build one with `Name { field: value }` and read a field with `.field`
 - A **field** is a name and a type: `content: string`
-- The `is` statement records a fact about the thing: `identity is immutable`
+- Facts that are not fields go in `docs`
 - **Exegesis matters** - every declaration should be explained in a `docs` block (enforced by `dol-check --require-exegesis`)
 
 ## Practice Exercise

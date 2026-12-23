@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { BookText, ChevronRight } from 'lucide-react'
 import { DOL_VERSION } from '../../lib/dol/version'
+import Dol from '../../components/Dol'
 
 const primitiveTypes = [
   { type: 'i8', description: 'Signed 8-bit integer', rust: 'i8', range: '-128 to 127' },
@@ -119,11 +120,7 @@ export default function DOLLanguage() {
               className="rounded-xl overflow-hidden"
               style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border-subtle)' }}
             >
-              <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-                {`module container.lifecycle @ 1.0.0
-
-// Module contents follow...`}
-              </pre>
+              <Dol src="pages/language/module" />
             </div>
           </div>
 
@@ -191,13 +188,7 @@ use system.orchestration.{ scheduler, allocator }`}
               className="rounded-xl overflow-hidden mt-4"
               style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border-subtle)' }}
             >
-              <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-                {`pub gen Container { id: string }
-
-pub(spirit) trait internal.helper { uses Container }
-
-pub(parent) rule local.invariant { id never changes }`}
-              </pre>
+              <Dol src="pages/language/visibility" />
             </div>
           </div>
         </div>
@@ -216,7 +207,7 @@ pub(parent) rule local.invariant { id never changes }`}
                 gen
               </h3>
               <p className="text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>
-                Atomic type definitions with fields and rules. Cannot be decomposed further.
+                Atomic type definitions with typed fields. Cannot be decomposed further.
               </p>
               <code className="text-xs" style={{ color: 'var(--soft-gray)' }}>
                 gen name &#123; /* statements */ &#125;
@@ -228,7 +219,7 @@ pub(parent) rule local.invariant { id never changes }`}
                 trait
               </h3>
               <p className="text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>
-                Interface contracts defining methods and behavioral laws. Composable capabilities.
+                Interface contracts: typed function signatures. Composable capabilities.
               </p>
               <code className="text-xs" style={{ color: 'var(--soft-gray)' }}>
                 trait name &#123; /* behaviors */ &#125;
@@ -240,10 +231,10 @@ pub(parent) rule local.invariant { id never changes }`}
                 rule
               </h3>
               <p className="text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>
-                Named invariants that must always hold. Express business rules and system guarantees.
+                Named invariants checked by <code>holds {'{'} … {'}'}</code>, coming with the next DOL release. Until then, write an invariant as a function that returns <code>bool</code>.
               </p>
               <code className="text-xs" style={{ color: 'var(--soft-gray)' }}>
-                rule name &#123; /* invariants */ &#125;
+                rule name &#123; holds &#123; expr &#125; &#125;
               </code>
             </div>
 
@@ -395,12 +386,7 @@ pub(parent) rule local.invariant { id never changes }`}
                 className="rounded-xl overflow-hidden"
                 style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}
               >
-                <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-                  {`gen Container<T> {
-    items: Vec<T>
-    capacity: u64
-}`}
-                </pre>
+                <Dol src="pages/language/generic-container" />
               </div>
             </div>
 
@@ -412,12 +398,7 @@ pub(parent) rule local.invariant { id never changes }`}
                 className="rounded-xl overflow-hidden"
                 style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}
               >
-                <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-                  {`gen SortedList<T: Comparable> {
-    items: Vec<T>
-    items is sorted
-}`}
-                </pre>
+                <Dol src="pages/language/generic-sorted" />
               </div>
             </div>
 
@@ -429,12 +410,7 @@ pub(parent) rule local.invariant { id never changes }`}
                 className="rounded-xl overflow-hidden"
                 style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}
               >
-                <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-                  {`gen Buffer<T = u8> {
-    data: Vec<T>
-    size: u64
-}`}
-                </pre>
+                <Dol src="pages/language/generic-buffer" />
               </div>
             </div>
 
@@ -446,12 +422,7 @@ pub(parent) rule local.invariant { id never changes }`}
                 className="rounded-xl overflow-hidden"
                 style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}
               >
-                <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-                  {`gen Cache<K, V> {
-    store: Map<K, Option<V>>
-    history: Vec<Result<V, Error>>
-}`}
-                </pre>
+                <Dol src="pages/language/generic-cache" />
               </div>
             </div>
           </div>
@@ -464,12 +435,7 @@ pub(parent) rule local.invariant { id never changes }`}
               className="rounded-xl overflow-hidden"
               style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border-subtle)' }}
             >
-              <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-                {`trait Serializable<T: Clone + Hash + Eq> {
-    fun to_bytes(value: T) -> Vec<u8>
-    fun from_bytes(bytes: Vec<u8>) -> Option<T>
-}`}
-              </pre>
+              <Dol src="pages/language/generic-serializable" />
             </div>
           </div>
         </div>
@@ -704,31 +670,7 @@ for user in users {
               className="rounded-xl overflow-hidden"
               style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border-subtle)' }}
             >
-              <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-                {`// Pure function
-fun add(x: i64, y: i64) -> i64 {
-    return x + y
-}
-
-// Host import (bodiless sex fun): links against the VUDO VM's "vudo" module
-sex fun host_log(level: i32, msg: string) -> i32
-
-// Effectful function (IO/side effects)
-sex fun greet() -> i64 {
-    // level 2 = Info
-    return host_log(2, "Hello, World!")
-}
-
-// Effect block in a pure function
-// (parsed; not yet supported by the WASM backend)
-fun compute_with_log(x: i64) -> i64 {
-    let result = x * 2
-    sex {
-        host_log(2, "computed")
-    }
-    return result
-}`}
-              </pre>
+              <Dol src="pages/language/functions" />
             </div>
           </div>
         </div>

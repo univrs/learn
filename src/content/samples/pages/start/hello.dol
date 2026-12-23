@@ -1,0 +1,15 @@
+// lesson: runs = Hello, World!
+module hello @ 1.0.0
+
+pub gen Greeting {
+  message: string
+}
+
+docs {
+  A simple greeting demonstrating DOL basics.
+}
+
+fun main() -> string {
+  let greeting = Greeting { message: "Hello, World!" }
+  greeting.message
+}

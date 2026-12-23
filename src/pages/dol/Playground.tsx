@@ -127,12 +127,12 @@ export default function DOLPlayground() {
                             />
                         </div>
 
-                        {/* Constraints Example */}
+                        {/* Invariant Example */}
                         <div>
                             <DOLRepl
-                                title="Adding Rules"
-                                description="Declare invariants with rules. A rule is checked, not run"
-                                cell={cells.rule}
+                                title="Invariants"
+                                description="Write an invariant as a function that returns bool, then call it"
+                                cell={cells.invariant}
                                 height="320px"
                             />
                         </div>

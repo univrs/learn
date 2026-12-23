@@ -1,0 +1,19 @@
+// lesson: planned
+gen Person {
+    name: string
+    age: i64
+}
+
+fun inspect(person: Person) {
+    let info = ?Person
+    // info.name == "Person"
+    // info.fields == [
+    //   { name: "name", type: "string" },
+    //   { name: "age", type: "i64" }
+    // ]
+
+    // Check trait implementation
+    if info.implements(Serializable) {
+        serialize(person)
+    }
+}

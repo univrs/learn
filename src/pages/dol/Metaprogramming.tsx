@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Code2, ChevronRight, FileCode, Sparkles, Cpu, Layers } from "lucide-react";
 import { DOL_VERSION } from '../../lib/dol/version'
+import Dol from '../../components/Dol'
 
 const macros = [
     { name: "#derive(Trait, ...)", description: "Generate trait implementations" },
@@ -144,25 +145,7 @@ export default function DOLMetaprogramming() {
                                     example.dol
                                 </span>
                             </div>
-                            <pre
-                                className="p-6 text-sm font-mono overflow-x-auto"
-                                style={{ color: "var(--text-primary)" }}
-                            >
-{`// Quote captures expressions as AST
-fun quote_examples() {
-    let ast = '(1 + 2 * 3)           // Quoted<i64>
-    let expr = '{ x + y }            // Quoted expression
-    let block = '{
-        if condition { a } else { b }
-    }
-}
-
-// The type system tracks quoted expressions
-fun transform(code: Quoted<Expr>) -> Quoted<Expr> {
-    // AST manipulation here
-    return code
-}`}
-                            </pre>
+                            <Dol src="pages/meta/quote" />
                         </div>
                     </div>
 
@@ -284,29 +267,7 @@ original = '(a + b * c)
                                     Using Reflect
                                 </span>
                             </div>
-                            <pre
-                                className="p-6 text-sm font-mono overflow-x-auto"
-                                style={{ color: "var(--text-primary)" }}
-                            >
-{`gen Person {
-    name: string
-    age: i64
-}
-
-fun inspect(person: Person) {
-    let info = ?Person
-    // info.name == "Person"
-    // info.fields == [
-    //   { name: "name", type: "string" },
-    //   { name: "age", type: "i64" }
-    // ]
-
-    // Check trait implementation
-    if info.implements(Serializable) {
-        serialize(person)
-    }
-}`}
-                            </pre>
+                            <Dol src="pages/meta/reflect" />
                         </div>
 
                         <div
@@ -324,27 +285,7 @@ fun inspect(person: Person) {
                                     TypeInfo Structure
                                 </span>
                             </div>
-                            <pre
-                                className="p-6 text-sm font-mono overflow-x-auto"
-                                style={{ color: "var(--text-primary)" }}
-                            >
-{`gen TypeInfo {
-    name: string
-    kind: TypeKind
-    fields: Vec<FieldInfo>
-    methods: Vec<MethodInfo>
-
-    fun implements(trait: Trait) -> bool
-    fun size() -> u64
-    fun is_primitive() -> bool
-}
-
-gen FieldInfo {
-    name: string
-    type_name: string
-    is_public: bool
-}`}
-                            </pre>
+                            <Dol src="pages/meta/typeinfo" />
                         </div>
                     </div>
                 </div>
@@ -469,36 +410,7 @@ parsed = [| create_user name_result age_result email_result |]
                                     Macro Examples
                                 </span>
                             </div>
-                            <pre
-                                className="p-6 text-sm font-mono overflow-x-auto"
-                                style={{ color: "var(--text-primary)" }}
-                            >
-{`#[derive(Debug, Clone)]
-gen Container {
-    id: u64
-    name: string
-}
-
-// Conditional compilation
-#[cfg(target.wasm)]
-fun platform_init() { wasm_init() }
-
-#[cfg(target.native)]
-fun platform_init() { native_init() }
-
-fun macro_examples() {
-    // Debug printing
-    let value = #dbg(compute_something())  // Prints and returns
-
-    // Assertions
-    #assert(count > 0, "count must be positive")
-    #assert_eq(expected, actual)
-
-    // String operations
-    let msg = #format("Hello, {}!", name)
-    let combined = #concat("pre", "fix", "_name")
-}`}
-                            </pre>
+                            <Dol src="pages/meta/macros" />
                         </div>
                     </div>
 

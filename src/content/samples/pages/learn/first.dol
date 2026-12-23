@@ -1,0 +1,19 @@
+// lesson: runs = 60
+gen Container {
+  id: string
+  name: string
+  created_at: i64
+}
+
+docs {
+  A container exists in the system and has a unique identifier.
+  This is the most basic property of any container.
+}
+
+pub fun age(created_at: i64, now: i64) -> i64 {
+  now - created_at
+}
+
+fun main() -> i64 {
+  age(100, 160)
+}

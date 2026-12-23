@@ -1,0 +1,15 @@
+// lesson: checks
+system scheduling.scheduler @0.1.0 {
+    requires scheduling.resources >= 0.0.1
+    requires scheduling.filter >= 0.0.1
+    requires scheduling.score >= 0.0.1
+    requires scheduling.select >= 0.0.1
+    requires scheduling.bind >= 0.0.1
+}
+
+docs {
+    The scheduling.scheduler system composes the complete pod scheduling
+    pipeline: filter -> score -> select -> bind. Given a pending pod and
+    available nodes, the scheduler determines optimal placement satisfying
+    resource constraints, affinity rules, and system-wide objectives.
+}
