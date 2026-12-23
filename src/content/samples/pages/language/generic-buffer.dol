@@ -1,0 +1,5 @@
+// lesson: checks
+gen Buffer<T = u8> {
+    data: Vec<T>
+    size: u64
+}

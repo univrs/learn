@@ -3,7 +3,6 @@ system greeting.service @0.1.0 {
   requires entity.greetable >= 0.0.1
   requires greeting.protocol >= 0.0.1
 
-  uses Message
 
   templates: Vec<string>
   history: Vec<Message>
@@ -13,7 +12,7 @@ docs {
   The greeting service orchestrates salutations across the Univrs platform.
   It depends on the greetable trait (any entity that can receive greetings)
   and the greeting protocol (standard formats and delivery mechanisms).
-  The service uses the Message gen for basic message structure.
+  Its history holds Message values.
 
   Templates provide customizable greeting formats. History maintains
   an audit trail of all greetings sent, enabling replay and analysis.

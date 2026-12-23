@@ -1,0 +1,8 @@
+// lesson: checks
+gen SortedList<T: Comparable> {
+    items: Vec<T>
+}
+
+docs {
+    The items are kept in ascending order.
+}

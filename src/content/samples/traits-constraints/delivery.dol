@@ -1,19 +1,26 @@
-// lesson: checks
-trait message.delivery {
-  uses Message
-
-  message is pending
-  message is delivered
-  message is failed
-  message is retrying
-
-  attempts: i64
-  last_error: string
-}
+// lesson: runs = 3
+// Message delivery states.
+const PENDING: i64 = 0
+const DELIVERED: i64 = 1
+const RETRYING: i64 = 2
+const FAILED: i64 = 3
 
 docs {
-  Message delivery tracks the state of message transmission.
-  Messages start pending, transition to delivered on success,
-  or to failed/retrying on error. The delivery state machine
-  ensures reliable message handling.
+  A message starts pending. A send either delivers it or fails;
+  a failed send is retried until max_attempts sends have failed,
+  and then the message has failed for good.
+}
+
+pub fun after_send(delivered: bool, attempts: i64, max_attempts: i64) -> i64 {
+  if delivered {
+    DELIVERED
+  } else if attempts < max_attempts {
+    RETRYING
+  } else {
+    FAILED
+  }
+}
+
+pub fun main() -> i64 {
+  after_send(false, 3, 3)
 }

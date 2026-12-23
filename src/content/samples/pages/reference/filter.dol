@@ -1,0 +1,28 @@
+// lesson: checks
+gen Toleration {
+    key: string
+    operator: string
+    value: string
+    effect: string
+}
+
+gen Predicate {
+    node_selector: string
+    node_affinity: string
+    tolerations: Vec<Toleration>
+}
+
+trait scheduling.filter {
+    /// The nodes from the pool that can run the workload
+    fun eligible_nodes(node_pool: Vec<string>, predicates: Vec<Predicate>) -> Vec<string>
+
+    /// Whether one node has room for the requested CPU and memory
+    fun fits(node: string, cpu_millis: i64, memory_bytes: i64) -> bool
+}
+
+docs {
+    The scheduling filter trait defines the first phase of pod scheduling:
+    node filtering. It eliminates nodes that cannot satisfy workload
+    requirements, reducing the search space for scoring and selection.
+    Each filter is deterministic and stateless, so filters can run in parallel.
+}

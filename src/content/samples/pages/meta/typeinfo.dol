@@ -1,0 +1,17 @@
+// lesson: checks
+gen TypeInfo {
+    name: string
+    kind: TypeKind
+    fields: Vec<FieldInfo>
+    methods: Vec<MethodInfo>
+
+    fun implements(trait: Trait) -> bool
+    fun size() -> u64
+    fun is_primitive() -> bool
+}
+
+gen FieldInfo {
+    name: string
+    type_name: string
+    is_public: bool
+}

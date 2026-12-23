@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { Zap, ChevronRight, Code2, ExternalLink } from "lucide-react";
 import { DOL_VERSION } from '../../lib/dol/version'
+import Dol from '../../components/Dol'
 
 const nextSteps = [
     {
@@ -191,24 +192,7 @@ export PATH="$PATH:$(pwd)/target/release"`}
                                 hello.dol
                             </span>
                         </div>
-                        <pre
-                            className="p-6 text-sm font-mono overflow-x-auto"
-                            style={{ color: "var(--glow-cyan)" }}
-                        >
-                            {`module hello @ 1.0.0
-
-pub gen Greeting {
-    message: string = "Hello, World!"
-
-    fun display() -> string {
-        return this.message
-    }
-}
-
-docs {
-    A simple greeting demonstrating DOL basics.
-}`}
-                        </pre>
+                        <Dol src="pages/start/hello" />
                     </div>
                     <div className="mt-6 grid md:grid-cols-3 gap-4">
                         <div className="card">
@@ -236,7 +220,7 @@ docs {
                                 className="text-sm mt-2"
                                 style={{ color: "var(--text-secondary)" }}
                             >
-                                Public gen with properties and methods
+                                Public gen with typed fields
                             </p>
                         </div>
                         <div className="card">

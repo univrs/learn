@@ -4,84 +4,54 @@ description: "Define behaviors and declare invariants in DOL"
 lesson: 6
 track: "dol-fundamentals"
 duration: "25 minutes"
-concepts: ["trait", "constraint", "uses", "is", "matches", "never", "invariants"]
+concepts: ["trait", "state machines", "const", "invariants", "bool functions"]
 ---
 
 # Traits and Constraints
 
-DOL's ontology system goes beyond genes. **Traits** define behaviors and state machines, while **rules** declare invariants: what should always be true. Together, they describe a system and the limits it should stay within.
+DOL's ontology system goes beyond genes. **Traits** describe behavior: the functions something offers. **Constraints** are the invariants a system must keep. Every example on this page compiles, and the ones with a `main` run in your browser.
 
 ## Traits
 
-A **trait** defines behaviors, states, and transitions that entities can exhibit:
-
-<Dol src="traits-constraints/lifecycle" />
-
-### Trait Syntax
-
-A trait declaration includes:
-- `trait domain.name { }` - declares the trait
-- `uses gene.name` - depends on another gene
-- `entity is state` - declares possible states
-- `docs { }` - explains the trait's purpose
-
-### State Declarations
-
-The `is` predicate declares states an entity can be in:
-
-<Dol src="traits-constraints/delivery" />
-
-### Composing Traits
-
-Traits can build on other traits using `uses`:
-
-<Dol src="traits-constraints/observable" />
-
-## Constraints
-
-**Rules** state invariants. They are declared with the `rule` keyword (the older `constraint` keyword still parses but emits a deprecation warning).
-
-> **Rules don't run yet.** DOL 0.8.5 checks that a rule is written correctly, then ignores it, so nothing stops a program from breaking it. Running rules is planned: then rules are checked on every tick of a world, and each break is recorded. Until then, a rule records what you intend.
-
-
-<Dol src="traits-constraints/integrity" />
-
-### Constraint Keywords
-
-Rule bodies are made of the same predicates as other declarations:
-
-| Predicate | Meaning |
-|---------|---------|
-| `matches` | Value must match the declared specification |
-| `never` | Action is prohibited |
-| `is` | State that must hold |
-| `requires` | Prerequisite condition |
-
-### Property Constraints
-
-Ensure properties maintain specific relationships:
-
-<Dol src="traits-constraints/allocation" />
-
-### Identity Constraints
-
-Protect immutable aspects of entities:
-
-<Dol src="traits-constraints/identity" />
-
-## Typed Traits
-
-Traits can include typed declarations:
+A **trait** lists typed function signatures, with a `docs` block that says what they mean:
 
 <Dol src="traits-constraints/typed-traits" />
+
+Traits name capabilities. They can return any DOL type:
+
+<Dol src="traits-constraints/observable" />
 
 ### Implementing Traits
 
 > **Planned — not implemented in DOL 0.8.5.** There is no syntax yet for a gen to declare that it implements a trait (`implements` / `impl` blocks do not parse). A gen can define methods directly with `fun` inside its body.
 
+## State Machines
+
+A lifecycle is a set of states and the transitions between them. Name the states with `const`, and write each transition as a function, so the state machine runs:
+
+<Dol src="traits-constraints/lifecycle" />
+
+A transition can depend on what happened:
+
+<Dol src="traits-constraints/delivery" />
+
+> **Enums:** a `gen` can declare `type: enum { Pending, Delivered }`, but `match` on enum variants is planned and does not compile in DOL 0.8.5. Numbered states, as above, run today.
+
+## Constraints
+
+A constraint is something that must stay true. In DOL 0.8.5 you write it as a function that returns `bool`, which you can call and test:
+
+<Dol src="traits-constraints/allocation" />
+
+When a constraint is broken, the function says so:
+
+<Dol src="traits-constraints/integrity" />
+
+> **Rules that run are coming.** The next DOL release adds `rule name { holds { … } }`: the compiler turns each `holds` check into code that a world runs after every tick, and every break is recorded. DOL 0.8.5 does not have it yet, so until then write an invariant as a `bool` function and put it in words in `docs`.
+
 ## Combining Traits and Constraints
 
-A complete specification often uses both:
+A complete specification combines data, behavior and invariants:
 
 <Dol src="traits-constraints/combined" />
 
@@ -89,28 +59,22 @@ A complete specification often uses both:
 
 > **Planned — not implemented in DOL 0.8.5.** Generic functions with trait bounds (`fun sort<T: Comparable>(...)`) do not parse yet.
 
-## System Constraints
+## System Declarations
 
-Systems declare their requirements and state:
+Systems declare the versions they depend on and the state they hold:
 
 <Dol src="traits-constraints/system" />
 
-> **Note (DOL 0.8.5):** a `rule name { ... }` block nested inside a `gen` or `system` is accepted, but only its name is kept and its body is discarded. Write invariants as top-level `rule` declarations.
-
 ## Key Takeaways
 
-- **Traits** define behaviors and state machines with `trait name { }`
-- Use `is` to declare states: `entity is state`
-- Use `uses` to compose traits: `uses other.trait`
-- **Rules** declare invariants with `rule name { }` (`constraint` is the deprecated pre-v0.8 keyword). Checking them while a world runs is planned; until then they document intent
-- Use `matches` for equality: `state matches declared`
-- Use `never` for prohibitions: `property never changes`
-- Use `forall` for quantified predicates: `forall transition emits event`
-- Traits can include method signatures (`fun hash() -> u64`)
-- Combine traits and constraints for complete specifications
+- **Traits** list typed function signatures: `fun hash() -> u64`
+- Write a **state machine** as named `const` states plus a transition function
+- Write a **constraint** as a function that returns `bool`, and explain it in `docs`
+- `rule … { holds { … } }` checks arrive with the next DOL release
+- Systems declare dependencies with `requires name >= version`
 
 ## Practice Exercise
 
-Create a trait and constraint for a user authentication system:
+Finish `may_log_in`: an account may log in while it is not locked and has fewer than `max_failures` failed logins. With the arguments in `main`, it should give `true`.
 
 <Dol src="traits-constraints/practice" />

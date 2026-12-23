@@ -1,0 +1,14 @@
+// lesson: runs = true
+pub gen Container { id: string }
+
+pub(spirit) trait Helper {
+  fun id() -> string
+}
+
+pub(parent) fun same_id(a: string, b: string) -> bool {
+  a == b
+}
+
+fun main() -> bool {
+  same_id("web-1", "web-1")
+}

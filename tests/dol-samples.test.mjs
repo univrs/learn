@@ -19,12 +19,20 @@ for (const name of names) {
   });
 }
 
-test('lessons show DOL only through tested samples, and every sample is used', () => {
+test('lessons and pages show DOL only through tested samples, and every sample is used', () => {
   const used = new Set();
   for (const f of readdirSync(lessons).filter((f) => f.endsWith('.mdx'))) {
     const text = readFileSync(new URL(f, lessons), 'utf8');
     assert.doesNotMatch(text, /```dol/, `${f} has an untested DOL block`);
     for (const [, src] of text.matchAll(/<Dol src="([^"]+)" \/>/g)) {
+      assert.ok(existsSync(new URL(`${src}.dol`, samples)), `${f}: no sample ${src}`);
+      used.add(src);
+    }
+  }
+  // Pages show samples too: every page sample lives under pages/.
+  const pages = new URL('../src/pages/', import.meta.url);
+  for (const f of readdirSync(pages, { recursive: true }).filter((f) => f.endsWith('.tsx'))) {
+    for (const [, src] of readFileSync(new URL(f, pages), 'utf8').matchAll(/<Dol src="([^"]+)" \/>/g)) {
       assert.ok(existsSync(new URL(`${src}.dol`, samples)), `${f}: no sample ${src}`);
       used.add(src);
     }

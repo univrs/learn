@@ -1,0 +1,13 @@
+// lesson: checks
+// Eukaryote evolved from Organism (via endosymbiosis)
+evo Eukaryote @ 2.0.0 > 1.0.0 {
+  adds nucleus: bool
+  adds mitochondria: u64
+  adds endomembrane_system: bool
+  because "Eukaryotes gained membrane-bound organelles via endosymbiosis"
+}
+
+docs {
+  Eukaryotes: complex cells with membrane-bound organelles.
+  Evolved ~2 billion years ago via endosymbiosis.
+}

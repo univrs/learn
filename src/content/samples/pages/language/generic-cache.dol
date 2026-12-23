@@ -1,0 +1,5 @@
+// lesson: checks
+gen Cache<K, V> {
+    store: Map<K, Option<V>>
+    history: Vec<Result<V, Error>>
+}

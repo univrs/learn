@@ -2,13 +2,14 @@ import { pathAddress } from "./Tutorial";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { BookOpen, ArrowRight, ChevronRight, Clock, GraduationCap } from "lucide-react";
+import Dol from '../../components/Dol'
 
 const tutorials = [
     {
         number: "01",
         title: "Hello DOL",
         description: "Write your first DOL specification and learn the core concepts",
-        topics: ["genes", "exegesis", "has predicate", "qualified identifiers"],
+        topics: ["genes", "fields", "docs", "qualified identifiers"],
         link: pathAddress("001-hello-dol") ?? "/dol/tutorials/001-hello-dol",
         duration: "15 min",
     },
@@ -48,7 +49,7 @@ const tutorials = [
         number: "06",
         title: "Traits and Constraints",
         description: "Define behaviors and declare invariants in DOL",
-        topics: ["trait", "constraint", "uses", "never", "invariants"],
+        topics: ["trait", "state machines", "invariants", "bool functions"],
         link: pathAddress("006-traits-constraints") ?? "/dol/tutorials/006-traits-constraints",
         duration: "25 min",
     },
@@ -338,24 +339,7 @@ export default function DOLLearn() {
                                 my-first.dol
                             </span>
                         </div>
-                        <pre
-                            className="p-6 text-sm font-mono overflow-x-auto"
-                            style={{ color: "var(--glow-cyan)" }}
-                        >
-                            {`gen Container {
-  id: string
-  name: string
-  created_at: i64
-
-  container is entity
-  container is persistent
-}
-
-docs {
-  A container exists in the system and has a unique identifier.
-  This is the most basic property of any container.
-}`}
-                        </pre>
+                        <Dol src="pages/learn/first" />
                     </div>
                     <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                         <div
@@ -400,13 +384,13 @@ docs {
                                 className="text-xs"
                                 style={{ color: "var(--spore-purple)" }}
                             >
-                                container is entity
+                                fun age(…) -&gt; i64
                             </code>
                             <p
                                 className="mt-1"
                                 style={{ color: "var(--text-secondary)" }}
                             >
-                                States a fact that always holds for it
+                                Adds behavior you can run
                             </p>
                         </div>
                         <div

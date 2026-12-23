@@ -6,8 +6,8 @@ system mycelium.network @0.2.0 {
   // Minimum version
   requires nutrient.model >= 0.0.1
 
-  uses MyceliumNode
-  uses HyphalSegment
+  state nodes: Vec<MyceliumNode>
+  state hyphae: Vec<HyphalSegment>
 }
 
 docs {

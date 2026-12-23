@@ -3,6 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { ChevronRight, Clock, ArrowRight, ArrowLeft, CheckCircle, Lightbulb, Boxes, Trophy } from "lucide-react";
 import DOLRepl from "../../../components/DOLRepl";
 import { cells } from "../../../content/samples/cells";
+import Dol from '../../../components/Dol'
 
 export default function ReplGenes() {
     return (
@@ -77,12 +78,7 @@ export default function ReplGenes() {
                             className="p-4 rounded-lg mb-6"
                             style={{ backgroundColor: "var(--bg-secondary)", border: "1px solid var(--border-subtle)" }}
                         >
-                            <pre className="text-sm font-mono" style={{ color: "var(--glow-cyan)" }}>
-{`gen GeneName {
-    field1: Type1
-    field2: Type2
-}`}
-                            </pre>
+                            <Dol src="pages/repl/gen-syntax" />
                         </div>
 
                         <div className="grid sm:grid-cols-2 gap-4">
@@ -182,7 +178,7 @@ export default function ReplGenes() {
                             style={{ backgroundColor: "var(--bg-secondary)", border: "1px solid var(--border-subtle)" }}
                         >
                             <pre className="text-sm font-mono" style={{ color: "var(--glow-cyan)" }}>
-{`let variableName = GeneName { field1: value1, field2: value2 }`}
+{`let p = Point { x: 1.0, y: 2.0 }`}
                             </pre>
                         </div>
 
@@ -195,8 +191,8 @@ export default function ReplGenes() {
                             style={{ backgroundColor: "var(--bg-secondary)", border: "1px solid var(--border-subtle)" }}
                         >
                             <pre className="text-sm font-mono" style={{ color: "var(--glow-cyan)" }}>
-{`variableName.field1  // Access field1
-variableName.field2  // Access field2`}
+{`p.x  // Access field x
+p.y  // Access field y`}
                             </pre>
                         </div>
                     </div>
@@ -307,22 +303,7 @@ Defined function 'calcPerimeter'
                             <summary className="text-sm cursor-pointer" style={{ color: "var(--glow-cyan)" }}>
                                 Show Solution
                             </summary>
-                            <pre
-                                className="mt-2 p-3 rounded text-sm font-mono overflow-x-auto"
-                                style={{ backgroundColor: "var(--moss)", color: "var(--glow-cyan)" }}
-                            >
-{`gen Circle { radius: f64 }
-
-pub fun circleArea() -> f64 {
-    let c = Circle { radius: 5.0 }
-    3.14159 * c.radius * c.radius
-}
-
-pub fun circleCircumference() -> f64 {
-    let c = Circle { radius: 5.0 }
-    2.0 * 3.14159 * c.radius
-}`}
-                            </pre>
+                            <Dol src="pages/repl/circle" />
                         </details>
                     </div>
 
@@ -337,8 +318,8 @@ pub fun circleCircumference() -> f64 {
                         </h3>
                         <ul className="space-y-2">
                             {[
-                                "Genes are defined with 'gen GeneName { field: Type }'",
-                                "Create gene instances with 'GeneName { field: value }'",
+                                "Genes are defined with 'gen Point { x: f64 }'",
+                                "Create gene instances with 'Point { x: 1.0 }'",
                                 "Access fields with dot notation: instance.field",
                                 "Gene instances must be created inside functions in the REPL",
                                 "Genes persist in the session and can be used across functions",

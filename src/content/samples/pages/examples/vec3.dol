@@ -1,0 +1,21 @@
+// lesson: runs = 25.0
+/// 3D position vector
+pub gen Vec3 {
+  x: f64
+  y: f64
+  z: f64
+}
+
+docs {
+  Three-dimensional vector for spatial positioning.
+  Used for hyphal growth direction, nutrient gradients, etc.
+}
+
+/// The squared length of a vector
+pub fun length_squared(x: f64, y: f64, z: f64) -> f64 {
+  x * x + y * y + z * z
+}
+
+fun main() -> f64 {
+  length_squared(3.0, 4.0, 0.0)
+}

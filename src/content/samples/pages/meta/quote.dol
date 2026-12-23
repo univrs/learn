@@ -1,0 +1,15 @@
+// lesson: planned
+// Quote captures expressions as AST
+fun quote_examples() {
+    let ast = '(1 + 2 * 3)           // Quoted<i64>
+    let expr = '{ x + y }            // Quoted expression
+    let block = '{
+        if condition { a } else { b }
+    }
+}
+
+// The type system tracks quoted expressions
+fun transform(code: Quoted<Expr>) -> Quoted<Expr> {
+    // AST manipulation here
+    return code
+}

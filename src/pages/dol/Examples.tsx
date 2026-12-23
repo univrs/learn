@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { Code2, ChevronRight, FileCode, Network, Sprout, Dna, ArrowRight } from 'lucide-react'
 import { DOL_VERSION } from '../../lib/dol/version'
+import Dol from '../../components/Dol'
 
 const modules = [
   {
@@ -82,7 +83,7 @@ export default function DOLExamples() {
           </p>
           <p className="mb-6 text-sm" style={{ color: 'var(--soft-gray)' }}>
             Status note (DOL 0.8.5): in the repository, only <code>types.dol</code> and <code>mod.dol</code> in <code>examples/stdlib/biology</code> parse as whole files;
-            the others fail partway through. The snippets on this page have been adapted so that each one parses as a whole file.
+            the others fail partway through. The snippets on this page have been adapted so that each one compiles, and most of them run: press Run.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {modules.map((module) => (
@@ -111,34 +112,13 @@ export default function DOLExamples() {
             Pattern: Typed Fields with Defaults
           </h2>
           <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
-            DOL genes can have strongly-typed fields with default values, methods, and constraints.
+            DOL genes have strongly-typed fields; behavior goes in functions you can run.
           </p>
           <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
             <div className="px-4 py-2 flex items-center gap-2" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
               <span className="text-xs font-mono" style={{ color: 'var(--soft-gray)' }}>types.dol</span>
             </div>
-            <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
-{`/// 3D position vector
-pub gen Vec3 {
-  x: f64
-  y: f64
-  z: f64
-
-  fun magnitude() -> f64 {
-    return (this.x * this.x + this.y * this.y + this.z * this.z).sqrt()
-  }
-
-  fun normalize() -> Vec3 {
-    mag = this.magnitude()
-    return Vec3 { x: this.x / mag, y: this.y / mag, z: this.z / mag }
-  }
-
-  docs {
-    Three-dimensional vector for spatial positioning.
-    Used for hyphal growth direction, nutrient gradients, etc.
-  }
-}`}
-            </pre>
+            <Dol src="pages/examples/vec3" />
           </div>
         </div>
       </section>
@@ -150,88 +130,31 @@ pub gen Vec3 {
             Pattern: Scientific Constraints
           </h2>
           <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
-            Model real-world phenomena like ecological stoichiometry (Redfield ratio) as DOL constraints.
+            Model real-world phenomena like ecological stoichiometry (Redfield ratio) as a DOL function that checks them.
           </p>
           <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border-subtle)' }}>
             <div className="px-4 py-2 flex items-center gap-2" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
               <span className="text-xs font-mono" style={{ color: 'var(--soft-gray)' }}>types.dol</span>
             </div>
-            <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
-{`/// Elemental nutrients (Redfield ratio)
-pub gen Nutrient {
-  carbon: f64
-  nitrogen: f64
-  phosphorus: f64
-  water: f64
-
-  rule non_negative {
-    this.carbon >= 0.0 &&
-    this.nitrogen >= 0.0 &&
-    this.phosphorus >= 0.0 &&
-    this.water >= 0.0
-  }
-
-  rule stoichiometry {
-    // Redfield ratio: C:N:P ≈ 106:16:1
-    this.nitrogen > 0.0 implies (
-      this.carbon / this.nitrogen >= 6.0 &&
-      this.carbon / this.nitrogen <= 10.0
-    )
-  }
-
-  docs {
-    Nutrient package following ecological stoichiometry.
-    The Redfield ratio (C:N:P ≈ 106:16:1) constrains valid
-    nutrient compositions for biological realism.
-  }
-}`}
-            </pre>
+            <Dol src="pages/examples/nutrient" />
           </div>
         </div>
       </section>
 
-      {/* Key Pattern: Traits and Laws */}
+      {/* Key Pattern: Traits */}
       <section className="py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-light mb-6" style={{ color: 'var(--text-primary)' }}>
-            Pattern: Traits with Biological Laws
+            Pattern: Traits for Biological Behavior
           </h2>
           <p className="mb-6" style={{ color: 'var(--text-secondary)' }}>
-            Traits define behavioral contracts with laws that state biological principles like mass conservation.
+            Traits define behavioral contracts as typed function signatures; principles like mass conservation are stated in their docs.
           </p>
           <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
             <div className="px-4 py-2 flex items-center gap-2" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
               <span className="text-xs font-mono" style={{ color: 'var(--soft-gray)' }}>hyphal.dol</span>
             </div>
-            <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
-{`pub trait Hyphal {
-  /// Extend toward nutrient gradient
-  fun extend(gradient: Gradient<Nutrient>) -> Self
-
-  /// Branch into multiple hyphae
-  fun branch(factor: f64) -> Vec<Self>
-
-  /// Fuse with another hypha (anastomosis)
-  fun fuse(other: Self) -> Option<Self>
-
-  /// Mass in = mass out + mass stored
-  law conservation_of_mass(h: Self) {
-    h.absorbed_mass() == h.transported_mass() + h.stored_mass()
-  }
-
-  /// Branching distributes potential, doesn't create it
-  law branching_conserves_potential(h: Self, factor: f64) {
-    sum(h.branch(factor).map(|b| b.branching_potential)) <= h.branching_potential
-  }
-
-  docs {
-    Hyphal trait encodes fungal growth behaviors:
-    - Chemotropic extension toward nutrients
-    - Branching to explore space
-    - Anastomosis (fusion) to form networks
-  }
-}`}
-            </pre>
+            <Dol src="pages/examples/hyphal" />
           </div>
         </div>
       </section>
@@ -249,41 +172,7 @@ pub gen Nutrient {
             <div className="px-4 py-2 flex items-center gap-2" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
               <span className="text-xs font-mono" style={{ color: 'var(--soft-gray)' }}>ecosystem.dol</span>
             </div>
-            <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
-{`/// Species in an ecosystem
-pub gen Species {
-  id: u64
-  name: string
-  role: TrophicRole
-  population: u64
-  birth_rate: f64
-  death_rate: f64
-  carrying_capacity: u64
-
-  /// Logistic growth rate
-  fun growth_rate() -> f64 {
-    r = this.birth_rate - this.death_rate
-    k = this.carrying_capacity as f64
-    n = this.population as f64
-    return r * n * (1.0 - n / k)
-  }
-}
-
-/// Predator-prey interaction
-pub gen Interaction {
-  predator: u64
-  prey: u64
-  attack_rate: f64
-  handling_time: f64
-  conversion_efficiency: f64
-
-  /// Holling Type II functional response
-  fun predation_rate(prey_density: f64) -> f64 {
-    return (this.attack_rate * prey_density) /
-           (1.0 + this.attack_rate * this.handling_time * prey_density)
-  }
-}`}
-            </pre>
+            <Dol src="pages/examples/ecology" />
           </div>
         </div>
       </section>
@@ -301,20 +190,7 @@ pub gen Interaction {
             <div className="px-4 py-2 flex items-center gap-2" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
               <span className="text-xs font-mono" style={{ color: 'var(--soft-gray)' }}>evolution.dol</span>
             </div>
-            <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
-{`// Eukaryote evolved from Organism (via endosymbiosis)
-evo Eukaryote @ 2.0.0 > 1.0.0 {
-  adds nucleus: bool
-  adds mitochondria: u64
-  adds endomembrane_system: bool
-  because "Eukaryotes gained membrane-bound organelles via endosymbiosis"
-}
-
-docs {
-  Eukaryotes: complex cells with membrane-bound organelles.
-  Evolved ~2 billion years ago via endosymbiosis.
-}`}
-            </pre>
+            <Dol src="pages/examples/eukaryote" />
           </div>
         </div>
       </section>
@@ -332,52 +208,7 @@ docs {
             <div className="px-4 py-2 flex items-center gap-2" style={{ borderBottom: '1px solid var(--border-subtle)' }}>
               <span className="text-xs font-mono" style={{ color: 'var(--soft-gray)' }}>mycelium.dol</span>
             </div>
-            <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--text-secondary)' }}>
-{`pub system MyceliumNetwork {
-  uses Hyphal
-  uses Transport
-  uses Evolvable
-
-  state nodes: Map<u64, MyceliumNode>
-  state edges: Vec<HyphalSegment>
-  state total_biomass: f64
-  state generation: u64
-
-  rule network_connected {
-    // Network must be fully connected
-    forall node1, node2 in this.nodes.values().
-      exists_path(node1, node2)
-  }
-
-  /// Initialize network from spore
-  pub fun from_spore(position: Vec3) -> MyceliumNetwork {
-    initial_tip = HyphalTip {
-      position: position,
-      direction: Vec3 { x: 0.0, y: 0.0, z: 1.0 },
-      age: 0.0,
-      branching_potential: 1.0,
-      nutrients_absorbed: Nutrient.zero()
-    }
-    // ... initialize network
-  }
-
-  /// Grow network one time step
-  pub fun grow(nutrient_field: Gradient<Nutrient>) -> MyceliumNetwork {
-    // Extend tips toward nutrients
-    // Branch when potential is high
-    // Fuse when tips meet (anastomosis)
-    // ...
-  }
-
-  docs {
-    Complete mycelium network simulation combining:
-    - Hyphal tip extension toward nutrients
-    - Branching at high-nutrient locations
-    - Anastomosis (network fusion)
-    - Nutrient transport through network
-  }
-}`}
-            </pre>
+            <Dol src="pages/examples/network" />
           </div>
         </div>
       </section>

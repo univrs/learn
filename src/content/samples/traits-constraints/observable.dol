@@ -1,14 +1,10 @@
 // lesson: checks
-trait container.observable {
-  uses container.lifecycle
+pub trait Observable {
+  fun metrics() -> Map<string, i64>
+  fun logs() -> Vec<string>
+  fun traces() -> Vec<string>
 
-  container emits metrics
-  container emits logs
-  container emits traces
-}
-
-docs {
-  Observable containers emit telemetry data. This trait
-  extends lifecycle to add observability requirements.
-  All state transitions produce structured events.
+  docs {
+    Something that reports its metrics, logs and traces.
+  }
 }

@@ -1,0 +1,10 @@
+// lesson: checks
+module container.lifecycle @ 1.0.0
+
+pub gen Container {
+  id: string
+}
+
+docs {
+  The module header names the module and its version.
+}

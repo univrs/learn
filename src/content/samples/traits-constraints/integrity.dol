@@ -1,21 +1,15 @@
-// lesson: checks
-rule container.integrity {
-  state matches declared
-  identity never changes
-  boundaries never expand
-  resources never exceeds
+// lesson: runs = false
+pub fun intact(declared_id: string, current_id: string, declared_mb: i64, used_mb: i64) -> bool {
+  declared_id == current_id && used_mb <= declared_mb
 }
 
 docs {
-  Container integrity constraints ensure that runtime behavior exactly matches
-  the ontological declarations made at creation time. This prevents the common
-  failure mode where containers drift from their intended specifications through
-  mutation, resource creep, or boundary violations. By requiring state to match
-  declared properties, we guarantee that what the system believes about a
-  container remains true throughout its lifecycle. The immutability of identity
-  ensures containers cannot masquerade as other entities, while fixed boundaries
-  prevent unauthorized expansion that could compromise isolation. Resource limits
-  protect the system from container overreach that could destabilize other
-  components. Together, these constraints form an invariant bridge between
-  ontology and runtime, making the abstract concrete and the declared enforceable.
+  A container is intact while it keeps the identity it was declared
+  with and uses no more memory than it declared. An invariant you can
+  call is a function that returns bool: here the container has grown
+  past its declared 256 MB, so it is not intact.
+}
+
+pub fun main() -> bool {
+  intact("web-1", "web-1", 256, 300)
 }

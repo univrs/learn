@@ -1,37 +1,32 @@
-// lesson: checks
-gen Account {
+// lesson: runs = false
+pub gen Account {
   username: string
   email: string
   password_hash: string
-  created_at: i64
-  last_login: i64
+  failed_logins: i64
+  locked: bool
 }
 
 docs {
   User account with authentication credentials.
 }
 
-trait user.authentication {
-  uses Account
+pub trait Authentication {
+  fun log_in(password: string) -> bool
+  fun lock() -> bool
 
-  // Add states for:
-  // - user is active
-  // - user is suspended
-  // - user is locked
-  // - session states
+  docs {
+    // Your explanation here
+  }
 }
 
-docs {
-  // Your explanation here
+// An account may log in while it is not locked and has fewer than
+// max_failures failed logins.
+pub fun may_log_in(locked: bool, failed_logins: i64, max_failures: i64) -> bool {
+  // Your code here
+  false
 }
 
-rule user.security {
-  // Add rules for:
-  // - password_hash never exposed
-  // - email matches pattern
-  // - username never changes
-}
-
-docs {
-  // Your explanation here
+pub fun main() -> bool {
+  may_log_in(false, 1, 3)
 }
