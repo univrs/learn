@@ -79,8 +79,8 @@ export default function ReplGenes() {
                         >
                             <pre className="text-sm font-mono" style={{ color: "var(--glow-cyan)" }}>
 {`gen GeneName {
-    has field1: Type1
-    has field2: Type2
+    field1: Type1
+    field2: Type2
 }`}
                             </pre>
                         </div>
@@ -88,7 +88,7 @@ export default function ReplGenes() {
                         <div className="grid sm:grid-cols-2 gap-4">
                             {[
                                 { part: "gen", desc: "Keyword to define a gene (data structure)" },
-                                { part: "has field: Type", desc: "Declare a field with its type" },
+                                { part: "field: Type", desc: "Declare a field with its type" },
                             ].map((item) => (
                                 <div
                                     key={item.part}
@@ -130,7 +130,7 @@ export default function ReplGenes() {
                             <div>
                                 <p className="text-sm" style={{ color: "var(--text-secondary)" }}>
                                     <strong style={{ color: "var(--text-primary)" }}>Note:</strong>{" "}
-                                    In the REPL, you can put multiple <code className="px-1 rounded text-xs" style={{ backgroundColor: "var(--moss)" }}>has</code> declarations
+                                    In the REPL, you can put multiple fields
                                     on one line, separated by spaces. In regular DOL files, you'd typically
                                     put each on its own line.
                                 </p>
@@ -249,7 +249,7 @@ variableName.field2  // Access field2`}
                                 REPL Session
                             </h4>
                             <pre className="text-sm font-mono overflow-x-auto" style={{ color: "var(--glow-cyan)" }}>
-{`>>> gen Rectangle { has width: i64  has height: i64 }
+{`>>> gen Rectangle { width: i64  height: i64 }
 Defined gene 'Rectangle'
 
 >>> pub fun calcArea() -> i64 {
@@ -311,7 +311,7 @@ Defined function 'calcPerimeter'
                                 className="mt-2 p-3 rounded text-sm font-mono overflow-x-auto"
                                 style={{ backgroundColor: "var(--moss)", color: "var(--glow-cyan)" }}
                             >
-{`gen Circle { has radius: f64 }
+{`gen Circle { radius: f64 }
 
 pub fun circleArea() -> f64 {
     let c = Circle { radius: 5.0 }
@@ -337,7 +337,7 @@ pub fun circleCircumference() -> f64 {
                         </h3>
                         <ul className="space-y-2">
                             {[
-                                "Genes are defined with 'gen GeneName { has field: Type }'",
+                                "Genes are defined with 'gen GeneName { field: Type }'",
                                 "Create gene instances with 'GeneName { field: value }'",
                                 "Access fields with dot notation: instance.field",
                                 "Gene instances must be created inside functions in the REPL",

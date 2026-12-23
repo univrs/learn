@@ -192,11 +192,11 @@ use system.orchestration.{ scheduler, allocator }`}
               style={{ backgroundColor: 'var(--bg-tertiary)', border: '1px solid var(--border-subtle)' }}
             >
               <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
-                {`pub gen container.exists { container has id }
+                {`pub gen Container { id: string }
 
-pub(spirit) trait internal.helper { uses container.exists }
+pub(spirit) trait internal.helper { uses Container }
 
-pub(parent) rule local.invariant { container has id }`}
+pub(parent) rule local.invariant { id never changes }`}
               </pre>
             </div>
           </div>
@@ -397,8 +397,8 @@ pub(parent) rule local.invariant { container has id }`}
               >
                 <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
                   {`gen Container<T> {
-    has items: Vec<T>
-    has capacity: u64
+    items: Vec<T>
+    capacity: u64
 }`}
                 </pre>
               </div>
@@ -414,7 +414,7 @@ pub(parent) rule local.invariant { container has id }`}
               >
                 <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
                   {`gen SortedList<T: Comparable> {
-    has items: Vec<T>
+    items: Vec<T>
     items is sorted
 }`}
                 </pre>
@@ -431,8 +431,8 @@ pub(parent) rule local.invariant { container has id }`}
               >
                 <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
                   {`gen Buffer<T = u8> {
-    has data: Vec<T>
-    has size: u64
+    data: Vec<T>
+    size: u64
 }`}
                 </pre>
               </div>
@@ -448,8 +448,8 @@ pub(parent) rule local.invariant { container has id }`}
               >
                 <pre className="p-6 text-sm font-mono overflow-x-auto" style={{ color: 'var(--glow-cyan)' }}>
                   {`gen Cache<K, V> {
-    has store: Map<K, Option<V>>
-    has history: Vec<Result<V, Error>>
+    store: Map<K, Option<V>>
+    history: Vec<Result<V, Error>>
 }`}
                 </pre>
               </div>
