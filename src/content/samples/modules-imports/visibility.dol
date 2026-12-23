@@ -3,20 +3,20 @@ mod myproject.internal @ 1.0.0
 
 // Private - only this mod
 gen PrivateHelper {
-  has data: string
+  data: string
 }
 
 // Public to parent module only
 pub(super) gen ParentVisible {
-  has value: i64
+  value: i64
 }
 
 // Public within package
 pub(crate) gen PackageVisible {
-  has config: Config
+  config: Config
 }
 
 // Fully public
 pub gen PublicAPI {
-  has result: Result<Data, Error>
+  result: Result<Data, Error>
 }

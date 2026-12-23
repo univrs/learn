@@ -2,12 +2,12 @@
 mod blog.types @ 1.0.0
 
 pub gen Post {
-  has id: u64
-  has title: string
-  has content: string
-  has author_id: u64
-  has published_at: Option<u64>
-  has tags: Vec<string>
+  id: u64
+  title: string
+  content: string
+  author_id: u64
+  published_at: Option<u64>
+  tags: Vec<string>
 
   docs {
     A blog post with optional publication date.

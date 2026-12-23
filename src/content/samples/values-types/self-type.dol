@@ -1,7 +1,7 @@
 // lesson: planned
 pub gen Point {
-  has x: f64
-  has y: f64
+  x: f64
+  y: f64
 
   fun distance_squared(other: Self) -> f64 {
     val dx = this.x - other.x

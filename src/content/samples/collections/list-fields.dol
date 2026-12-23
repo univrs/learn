@@ -1,9 +1,9 @@
 // lesson: checks
 pub gen MyceliumNode {
-  has id: u64
-  has tips: Vec<HyphalTip>
-  has connections: Vec<u64>
-  has stored_nutrients: Nutrient
+  id: u64
+  tips: Vec<HyphalTip>
+  connections: Vec<u64>
+  stored_nutrients: Nutrient
 
   docs {
     A node in the mycelium network graph.

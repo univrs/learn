@@ -1,9 +1,9 @@
 // lesson: checks
 pub gen GeneDecl {
-  has name: string
-  has type_def: Option<TypeExpr>
-  has exegesis: Option<string>
-  has span: Span
+  name: string
+  type_def: Option<TypeExpr>
+  doc: Option<string>
+  span: Span
 
   docs {
     A gen declaration with optional type definition
@@ -12,10 +12,10 @@ pub gen GeneDecl {
 }
 
 pub gen UserProfile {
-  has username: string
-  has email: string
-  has bio: Option<string>
-  has avatar_url: Option<string>
+  username: string
+  email: string
+  bio: Option<string>
+  avatar_url: Option<string>
 
   docs {
     User profile where bio and avatar are optional.

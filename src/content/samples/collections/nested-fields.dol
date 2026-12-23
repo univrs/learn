@@ -1,9 +1,9 @@
 // lesson: checks
 pub gen Post {
-  has title: string
-  has tags: Vec<string>
+  title: string
+  tags: Vec<string>
 }
 
 pub gen Blog {
-  has posts: Vec<Post>
+  posts: Vec<Post>
 }

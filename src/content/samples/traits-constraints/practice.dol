@@ -1,10 +1,10 @@
 // lesson: checks
-gen user.account {
-  user has username
-  user has email
-  user has password_hash
-  user has created_at
-  user has last_login
+gen Account {
+  username: string
+  email: string
+  password_hash: string
+  created_at: i64
+  last_login: i64
 }
 
 docs {
@@ -12,7 +12,7 @@ docs {
 }
 
 trait user.authentication {
-  uses user.account
+  uses Account
 
   // Add states for:
   // - user is active

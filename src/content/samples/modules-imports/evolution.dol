@@ -3,8 +3,8 @@ evo container.lifecycle @ 0.0.2 > 0.0.1 {
   // Added new state
   adds container is pausing
 
-  // Deprecated property
-  deprecates container has status
+  // Deprecated field
+  deprecates status: string
 
   // Removed property
   removes legacy_timeout

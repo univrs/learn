@@ -1,10 +1,10 @@
 // lesson: checks
 /// Generic field within a gene
 pub gen Field<T> {
-  has name: string
-  has value: T
-  has is_pub: bool = false
-  has span: Span
+  name: string
+  value: T
+  is_pub: bool = false
+  span: Span
 }
 
 docs {

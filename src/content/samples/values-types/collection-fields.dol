@@ -1,8 +1,8 @@
 // lesson: checks
 pub gen Container {
-  has tags: Vec<string>
-  has metadata: Map<string, string>
-  has resources: Option<ResourceSpec>
+  tags: Vec<string>
+  metadata: Map<string, string>
+  resources: Option<ResourceSpec>
 }
 
 docs {
