@@ -1,7 +1,11 @@
-// lesson: planned
+// lesson: runs = 0
 pub gen Point {
   x: i64
   y: i64
+}
+
+docs {
+  A point on a grid.
 }
 
 /// Create the point where the axes cross

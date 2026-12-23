@@ -21,9 +21,15 @@ Traits name capabilities. They can return any DOL type:
 
 <Dol src="traits-constraints/observable" />
 
+### Uses and Laws
+
+A trait can build on a gen with `uses`, and state a **law**: a property every implementation must keep. `dol-check --verify` proves laws in Lean:
+
+<Dol src="traits-constraints/uses-law" />
+
 ### Implementing Traits
 
-> **Planned — not implemented in DOL 0.8.5.** There is no syntax yet for a gen to declare that it implements a trait (`implements` / `impl` blocks do not parse). A gen can define methods directly with `fun` inside its body.
+> **Planned — not implemented in DOL 0.9.0.** There is no syntax yet for a gen to declare that it implements a trait (`implements` / `impl` blocks do not parse). A gen can define methods directly with `fun` inside its body.
 
 ## State Machines
 
@@ -35,11 +41,11 @@ A transition can depend on what happened:
 
 <Dol src="traits-constraints/delivery" />
 
-> **Enums:** a `gen` can declare `type: enum { Pending, Delivered }`, but `match` on enum variants is planned and does not compile in DOL 0.8.5. Numbered states, as above, run today.
+> **Enums:** a `gen` can also declare `type: enum { Pending, Delivered }`, and since DOL 0.9.0 `match` on its variants runs (see lesson 4).
 
 ## Constraints
 
-A constraint is something that must stay true. In DOL 0.8.5 you write it as a function that returns `bool`, which you can call and test:
+A constraint is something that must stay true. The simplest way to write one is a function that returns `bool`, which you can call and test:
 
 <Dol src="traits-constraints/allocation" />
 
@@ -47,7 +53,13 @@ When a constraint is broken, the function says so:
 
 <Dol src="traits-constraints/integrity" />
 
-> **Rules that run are coming.** The next DOL release adds `rule name { holds { … } }`: the compiler turns each `holds` check into code that a world runs after every tick, and every break is recorded. DOL 0.8.5 does not have it yet, so until then write an invariant as a `bool` function and put it in words in `docs`.
+## Rules
+
+A **rule** names a constraint the compiler checks for you. Each `holds { … }` is a `bool` expression over the world's state, and the rule holds when all of its checks hold:
+
+<Dol src="traits-constraints/rule-holds" />
+
+The compiler turns each `holds` check into code that a world runs after every tick it commits. A broken check is recorded in the world's log at that tick, and the world keeps running. A rule needs at least one `holds` check and a `docs` block; a rule with neither does not compile.
 
 ## Combining Traits and Constraints
 
@@ -57,7 +69,7 @@ A complete specification combines data, behavior and invariants:
 
 ## Trait Bounds
 
-> **Planned — not implemented in DOL 0.8.5.** Generic functions with trait bounds (`fun sort<T: Comparable>(...)`) do not parse yet.
+> **Not ready yet.** Generic functions with trait bounds (`fun sort<T: Comparable>(...)`) parse in DOL 0.9.0, but don't compile to WebAssembly yet.
 
 ## System Declarations
 
@@ -70,7 +82,8 @@ Systems declare the versions they depend on and the state they hold:
 - **Traits** list typed function signatures: `fun hash() -> u64`
 - Write a **state machine** as named `const` states plus a transition function
 - Write a **constraint** as a function that returns `bool`, and explain it in `docs`
-- `rule … { holds { … } }` checks arrive with the next DOL release
+- A **rule** checks its `holds { … }` expressions after every tick
+- `uses` builds a trait on a gen; a `law` states what every implementation keeps
 - Systems declare dependencies with `requires name >= version`
 
 ## Practice Exercise

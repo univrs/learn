@@ -23,7 +23,7 @@ Every feature here carries its status:
 
 ## Two kinds of truth: `bool` and `prop`
 
-> **On dol main** (dol #110), checked by `dol-check`. The browser compiler can't build `prop` yet, so the samples below are marked *Not in DOL yet* and don't run here.
+> **Since DOL 0.9.0** (dol #110). The browser compiler checks a `prop`, and runs a `decide(...)`.
 
 A `bool` is a value the program computes: `true` or `false`, now. A `prop` is a claim, which may talk about every possible value. `forall`, `exists` and `implies` give a `prop`:
 
@@ -35,7 +35,7 @@ That's why the conversion goes one way. A `bool` is accepted wherever a `prop` i
 
 <Dol src="verification/decide" />
 
-Returning a `prop` where a `bool` is expected is a type error. For a function that returns `a implies c` as a `bool`, `dol-check` on dol main says:
+Returning a `prop` where a `bool` is expected is a type error. For a function that returns `a implies c` as a `bool`, `dol-check` says:
 
 > return type mismatch: expected Bool, found Prop; a prop becomes a bool only through decide(...)
 
@@ -43,9 +43,9 @@ Returning a `prop` where a `bool` is expected is a type error. For a function th
 
 ## Rules that run: `holds`
 
-> **Coming in the next DOL release** ([RFC 0007](https://github.com/univrs/dol/pull/120), roadmap step L3). DOL 0.8.5 does not accept `holds`, and a `rule` without it checks nothing, so this page shows no rule code until the release is out.
+Since DOL 0.9.0 ([RFC 0007](https://github.com/univrs/dol/pull/120), roadmap step L3), a rule carries checks written as `holds { ... }`. Each one is a `bool` expression over the world's state, such as `COUNT >= 0`, and the rule holds when all of them hold:
 
-A rule will carry checks written as `holds { ... }`. Each one is a `bool` expression over the world's state, such as `COUNT >= 0`, and the rule holds when all of them hold.
+<Dol src="verification/rule-holds" />
 
 The world calls `check_rules(TICK)` after every tick it commits. A broken rule is written into the world's log as a *rule violation* at that tick, and the world keeps running. A check that crashes or runs too long is logged as a *rule failure* instead. Either way, anyone who replays the run sees the same events at the same ticks.
 

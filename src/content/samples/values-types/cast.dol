@@ -1,4 +1,4 @@
-// lesson: needs 0.9.0 = 3
+// lesson: runs = 3
 fun main() -> i64 {
     let width: f64 = 3.75
     return width as i64

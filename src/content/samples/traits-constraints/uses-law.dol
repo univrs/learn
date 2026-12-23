@@ -1,0 +1,26 @@
+// lesson: checks
+gen Container {
+  id: string
+  cpu_millis: i64
+}
+
+docs {
+  A container and the CPU it asks for, in thousandths of a core.
+}
+
+trait container.lifecycle {
+  uses Container
+
+  fun is_created() -> bool
+  fun is_running() -> bool
+
+  law running_was_created {
+    forall c: Self.
+      c.is_running() implies c.is_created()
+  }
+}
+
+docs {
+  The states a container moves through. A running container was created
+  first: the law says so, and dol-check --verify proves it in Lean.
+}

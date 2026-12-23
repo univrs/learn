@@ -1,4 +1,4 @@
-// lesson: planned = 1
+// lesson: runs = 1
 fun fits(amount: i64, balance: i64) -> prop {
   return amount <= balance
 }

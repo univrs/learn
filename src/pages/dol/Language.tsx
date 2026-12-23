@@ -155,8 +155,8 @@ use system.orchestration.{ scheduler, allocator }`}
               Visibility Modifiers
             </h3>
             <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-              Control which declarations are visible to other modules. Note: in DOL 0.8.5 these modifiers are
-              parsed but not yet recorded or enforced (every declaration is treated as private in the AST).
+              Control which declarations are visible to other modules. Note: DOL 0.9.0 records these modifiers but
+              does not enforce them yet, because imports are not followed.
             </p>
             <div className="grid md:grid-cols-3 gap-4">
               <div className="card">
@@ -231,7 +231,7 @@ use system.orchestration.{ scheduler, allocator }`}
                 rule
               </h3>
               <p className="text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>
-                Named invariants checked by <code>holds {'{'} … {'}'}</code>, coming with the next DOL release. Until then, write an invariant as a function that returns <code>bool</code>.
+                Named invariants checked by <code>holds {'{'} … {'}'}</code> after every tick of a world. A rule needs at least one <code>holds</code> check and a <code>docs</code> block.
               </p>
               <code className="text-xs" style={{ color: 'var(--soft-gray)' }}>
                 rule name &#123; holds &#123; expr &#125; &#125;
@@ -372,9 +372,9 @@ use system.orchestration.{ scheduler, allocator }`}
             Generics
           </h2>
           <p className="mb-8" style={{ color: 'var(--text-secondary)' }}>
-            Status in DOL 0.8.5: type parameters on gen and trait are parsed but not yet recorded in the AST, so they
-            are not checked or used by code generation. Generic functions (<code>fun first&lt;T&gt;(...)</code>) are
-            planned — not implemented.
+            Status in DOL 0.9.0: type parameters on gen and trait are recorded, but not checked or used by code
+            generation. Generic functions (<code>fun first&lt;T&gt;(...)</code>) parse, but don't compile to
+            WebAssembly yet.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8">

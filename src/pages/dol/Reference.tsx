@@ -3,13 +3,13 @@ import { Helmet } from 'react-helmet-async'
 import { Code2, ChevronRight } from 'lucide-react'
 import { DOL_VERSION } from '../../lib/dol/version'
 import Dol from '../../components/Dol'
+import { pathAddress } from './Tutorial'
 
 const keywords = {
   declarations: ['gen', 'trait', 'rule', 'system', 'evo', 'docs', 'fun', 'sex', 'type', 'const', 'module', 'use'],
-  deprecated: ['gene', 'constraint', 'evolves', 'exegesis'],
+  'trait and rule bodies': ['uses', 'law', 'holds'],
   dependencies: ['requires'],
-  'prose (compiles to nothing; leaving in 0.9)': ['has', 'is', 'derives', 'from', 'emits', 'matches', 'never', 'each', 'all', 'no'],
-  'no effect until 0.9': ['uses', 'law'],
+  'removed in 0.9 (a parse error that names the replacement)': ['gene', 'constraint', 'evolves', 'exegesis', 'has', 'is', 'derives', 'from', 'emits', 'matches', 'never', 'each', 'all', 'no'],
   evolution: ['adds', 'deprecates', 'removes', 'because'],
   tests: ['test', 'given', 'when', 'then', 'always'],
 }
@@ -108,7 +108,7 @@ export default function DOLReference() {
           <div className="mb-12">
             <h3 className="text-xl font-normal mb-4" style={{ color: 'var(--spore-purple)' }}>Invariants</h3>
             <p className="mb-4" style={{ color: 'var(--text-secondary)' }}>
-              An invariant is something that must always hold. In DOL {DOL_VERSION}, write it as a function that returns <code>bool</code>, so you can run it. <code>rule name {'{'} holds {'{'} … {'}'} {'}'}</code>, which checks a rule on every tick of a world, comes with the next DOL release; a <code>rule</code> without <code>holds</code> checks nothing.
+              An invariant is something that must always hold. Write it as a function that returns <code>bool</code>, so you can run it. In a world, <code>rule name {'{'} holds {'{'} … {'}'} {'}'}</code> checks it after every tick (see <Link to={pathAddress("006-traits-constraints") ?? "/dol/tutorials/006-traits-constraints"}>lesson 6</Link>).
             </p>
             <div className="rounded-xl overflow-hidden" style={{ backgroundColor: 'var(--bg-secondary)', border: '1px solid var(--border-subtle)' }}>
               <Dol src="pages/reference/feasibility" />
