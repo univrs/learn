@@ -3,3 +3,7 @@ gen Point {
     x: f64
     y: f64
 }
+
+docs {
+  A point in the plane.
+}

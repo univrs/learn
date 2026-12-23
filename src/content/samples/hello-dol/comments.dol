@@ -6,3 +6,7 @@
 gen Note {
   text: string
 }
+
+docs {
+  A short note: one line of free text.
+}

@@ -4,3 +4,7 @@ pub gen Message {
   sender: string
   timestamp: u64
 }
+
+docs {
+  A message with its sender and the time it was sent.
+}

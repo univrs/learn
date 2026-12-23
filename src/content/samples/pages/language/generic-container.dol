@@ -3,3 +3,7 @@ gen Container<T> {
     items: Vec<T>
     capacity: u64
 }
+
+docs {
+  A container for items of any one type.
+}

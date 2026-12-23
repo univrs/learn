@@ -10,8 +10,16 @@ gen TypeInfo {
     fun is_primitive() -> bool
 }
 
+docs {
+  What reflection reports about a type.
+}
+
 gen FieldInfo {
     name: string
     type_name: string
     is_public: bool
+}
+
+docs {
+  What reflection reports about one field.
 }

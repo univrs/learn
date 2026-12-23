@@ -2,3 +2,7 @@
 gen Message {
   // fields go here, one per line: name: type
 }
+
+docs {
+  A message that one person sends to another.
+}

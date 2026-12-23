@@ -4,3 +4,7 @@ gen Message {
   content: string
   sent_at: i64
 }
+
+docs {
+  A message: who sent it, what it says, and when.
+}
