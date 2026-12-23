@@ -49,7 +49,7 @@ function lessonBlocks() {
 
 const RULE = /^\s*(pub\s+)?(rule|constraint)\s+[\w.]+[^{]*\{/
 const PROSE =
-  /^\s*(forall\s+\w+\s+|each\s+)?[A-Za-z_][\w.]*\s+(is|derives\s+from|requires|never|matches|emits)\s+[A-Za-z_][\w.]*\s*(\}|`|$)/
+  /^\s*((adds|deprecates)\s+)?(forall\s+\w+\s+|each\s+)?[A-Za-z_][\w.]*\s+(is|derives\s+from|requires|never|matches|emits)\s+[A-Za-z_][\w.]*\s*(\}|`|$)/
 const NOT_YET = /^\s*(uses\s+[A-Za-z_][\w.]*\s*$|law\s+\w+)/
 const PLACEHOLDER = /\b(Type1|Type2|ReturnType|GeneName|function_name|param1|param2|field1|field2|value1|value2|variableName)\b/
 
