@@ -10,7 +10,7 @@ pub gen Change {
     /// Field renamed
     Renamed { old_name: string, new_name: string }
   }
-  has span: Span
+  span: Span
 }
 
 docs {

@@ -9,19 +9,13 @@ concepts: ["primitive types", "typed fields", "generics", "type annotations"]
 
 # Values and Types
 
-In the previous lesson, we declared properties without specifying their types. DOL supports a rich type system that lets you be precise about what values your specifications expect.
+In the previous lesson, every field had a type: `content: string`, `sent_at: i64`. This lesson covers the types DOL offers, so your specifications can say exactly what values they expect.
 
-## Simple vs Typed Genes
+## A Typed Gene
 
-DOL has two syntactic styles:
-
-**Simple DOL** - untyped properties:
-<Dol src="values-types/simple" />
-
-**Typed (Full DOL)** - with type annotations:
 <Dol src="values-types/typed" />
 
-Typed genes provide stronger guarantees and enable code generation to target languages like Rust.
+Types give stronger guarantees and let the compiler generate code for targets like WebAssembly and Rust.
 
 ## Primitive Types
 
@@ -44,16 +38,16 @@ The older PascalCase names (`Int64`, `String`, `Bool`, `Void`, ...) still parse 
 
 <Dol src="values-types/cast" />
 
-## Typed Gene Example
+## A Gene from the DOL Codebase
 
-Here's a typed gen from the DOL codebase:
+Here is a gen from the DOL compiler itself:
 
 <Dol src="values-types/span" />
 
-Note the differences from simple genes:
+Things to notice:
 - `module ... @ version` declares the module and version
 - `pub` marks the gen as public (note: in DOL 0.8.5 the parser accepts `pub` but does not yet record it in the AST)
-- Fields use `has name: Type` syntax
+- Fields use `name: Type` syntax
 - `///` provides inline documentation
 
 ## Collection Types
@@ -111,12 +105,12 @@ Inside genes and traits, `Self` refers to the current type. The compiler reads m
 
 ## Key Takeaways
 
-- DOL has two styles: simple (untyped) and full (typed)
+- Every field has a type: `name: Type`
 - Primitive types: integers, floats, strings, booleans
 - Collection types: `Vec<T>`, `Map<K,V>`, `Option<T>`
 - Define enums with `type: enum { ... }`
 - Generic parameters (`gen Name<T> { ... }`) parse, but are not yet enforced in DOL 0.8.5
-- Default values: `has field: Type = default`
+- Default values: `field: Type = default`
 - Recursive types use `Box<T>`
 
 ## Practice Exercise

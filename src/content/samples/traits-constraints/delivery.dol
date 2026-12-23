@@ -1,14 +1,14 @@
 // lesson: checks
 trait message.delivery {
-  uses hello.world
+  uses Message
 
   message is pending
   message is delivered
   message is failed
   message is retrying
 
-  delivery has attempts
-  delivery has last_error
+  attempts: i64
+  last_error: string
 }
 
 docs {

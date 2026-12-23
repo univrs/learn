@@ -16,7 +16,7 @@ pub gen TypeExpr {
     /// Optional: T?
     Optional { inner: Box<TypeExpr> }
   }
-  has span: Span
+  span: Span
 }
 
 docs {

@@ -1,6 +1,6 @@
 // lesson: planned
 gen Account {
-  has balance: u64
+  balance: u64
 }
 
 fun withdraw(acct: Account, amount: u64) -> u64

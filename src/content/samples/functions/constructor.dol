@@ -1,7 +1,7 @@
 // lesson: planned
 pub gen Point {
-  has x: i64
-  has y: i64
+  x: i64
+  y: i64
 }
 
 /// Create the point where the axes cross

@@ -5,10 +5,10 @@ use dol.token.{ Span }
 use dol.types.{ TypeExpr, TypeParam }
 
 pub gen GeneDecl {
-  has name: string
-  has type_params: Vec<TypeParam>
-  has fields: Vec<Field>
-  has span: Span
+  name: string
+  type_params: Vec<TypeParam>
+  fields: Vec<Field>
+  span: Span
 
   docs {
     A gen declaration with type parameters and fields.

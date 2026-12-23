@@ -13,12 +13,12 @@ const square = 'pub fun square(x: i64) -> i64 { x * x }'
 const cube = 'pub fun cube(x: i64) -> i64 { x * square(x) }'
 const add = 'pub fun add(a: i64, b: i64) -> i64 { a + b }'
 const area = 'pub fun area(radius: f64) -> f64 { 3.14159 * radius * radius }'
-const point = 'gen Point { has x: i64  has y: i64 }'
+const point = 'gen Point { x: i64  y: i64 }'
 const getX = `pub fun getX() -> i64 {
     let p = Point { x: 42, y: 100 }
     p.x
 }`
-const vector = 'gen Vector2D { has dx: f64  has dy: f64 }'
+const vector = 'gen Vector2D { dx: f64  dy: f64 }'
 const vectorSum = `pub fun vectorSum() -> f64 {
     let v = Vector2D { dx: 3.0, dy: 4.0 }
     v.dx + v.dy
@@ -54,10 +54,10 @@ const all = {
   vector: { source: vector, expect: 'checked' },
   vectorSum: { source: vectorSum, prelude: vector, expect: 'checked' },
   callVectorSum: { source: 'vectorSum()', prelude: `${vector}\n${vectorSum}`, expect: '7.0' },
-  rectangle: { source: 'gen Rectangle { has width: i64  has height: i64 }', expect: 'checked' },
+  rectangle: { source: 'gen Rectangle { width: i64  height: i64 }', expect: 'checked' },
   circle: {
     source: `// Step 1: Define the Circle gene
-gen Circle { has radius: f64 }
+gen Circle { radius: f64 }
 
 // Step 2: Write your functions below`,
     expect: 'checked',
@@ -88,9 +88,9 @@ fun main() -> string {
   user: {
     source: `// Define a User gen with typed fields
 pub gen User {
-  has id: i64
-  has name: string
-  has age: i64
+  id: i64
+  name: string
+  age: i64
 }
 
 docs {
@@ -105,10 +105,10 @@ fun main() -> string {
   },
   rule: {
     source: `// Rules declare invariants (rule replaces the deprecated constraint keyword)
-gen product.exists {
-  product has id
-  product has name
-  product has price
+gen Product {
+  id: i64
+  name: string
+  price: f64
 }
 
 docs {
@@ -152,12 +152,12 @@ module order.system @ 1.0.0
 
 // Core gen definition
 pub gen Order {
-  has id: u64
-  has customer_id: u64
-  has items: Vec<OrderItem>
-  has status: OrderStatus
-  has created_at: i64
-  has total_amount: f64
+  id: u64
+  customer_id: u64
+  items: Vec<OrderItem>
+  status: OrderStatus
+  created_at: i64
+  total_amount: f64
 }
 
 // Enum-style gen for status
@@ -173,8 +173,8 @@ pub gen OrderStatus {
 
 // Trait for orderable items
 trait order.valid {
-  uses order.exists
-  order has items
+  uses Order
+  items: Vec<OrderItem>
   items never empty
   total never negative
 }
@@ -184,7 +184,7 @@ system order.service @1.0.0 {
   requires order.valid >= 0.0.1
 
   uses Order
-  service has persistence.strategy
+  persistence: string
 }
 
 docs {

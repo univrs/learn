@@ -1,7 +1,7 @@
 // lesson: planned
 pub gen Rectangle {
-  has width: i64
-  has height: i64
+  width: i64
+  height: i64
 
   fun area() -> i64 {
     return this.width * this.height

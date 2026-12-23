@@ -1,7 +1,7 @@
 // lesson: runs = 12
 pub gen Rectangle {
-  has width: i64
-  has height: i64
+  width: i64
+  height: i64
 }
 
 fun main() -> i64 {

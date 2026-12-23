@@ -7,7 +7,7 @@ docs {
 
 /// Source location information
 pub gen Span {
-  has start: u32
-  has end: u32
-  has file_id: u32
+  start: u32
+  end: u32
+  file_id: u32
 }

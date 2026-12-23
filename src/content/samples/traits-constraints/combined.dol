@@ -1,10 +1,10 @@
 // lesson: checks
-gen container.exists {
-  container has identity
-  container has status
-  container has boundaries
-  container has resources
-  container has image
+gen Container {
+  id: string
+  status: string
+  image: string
+  cpu_millis: i64
+  memory_mb: i64
 }
 
 docs {
@@ -12,7 +12,7 @@ docs {
 }
 
 trait container.lifecycle {
-  uses container.exists
+  uses Container
 
   container is created
   container is starting
@@ -31,7 +31,7 @@ docs {
 
 rule container.integrity {
   state matches declared
-  identity never changes
+  id never changes
   boundaries never expand
   resources never exceeds
 }
