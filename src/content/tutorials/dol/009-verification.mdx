@@ -43,9 +43,9 @@ Returning a `prop` where a `bool` is expected is a type error. For a function th
 
 ## Rules that run: `holds`
 
-> **Coming in the next DOL release** ([RFC 0007](https://github.com/univrs/dol/pull/120), roadmap step L3). DOL 0.8.5 does not accept `holds`, and a `rule` without it checks nothing, so this page shows no rule code until the release is out.
+Since DOL 0.9.0 ([RFC 0007](https://github.com/univrs/dol/pull/120), roadmap step L3), a rule carries checks written as `holds { ... }`. Each one is a `bool` expression over the world's state, such as `COUNT >= 0`, and the rule holds when all of them hold:
 
-A rule will carry checks written as `holds { ... }`. Each one is a `bool` expression over the world's state, such as `COUNT >= 0`, and the rule holds when all of them hold.
+<Dol src="verification/rule-holds" />
 
 The world calls `check_rules(TICK)` after every tick it commits. A broken rule is written into the world's log as a *rule violation* at that tick, and the world keeps running. A check that crashes or runs too long is logged as a *rule failure* instead. Either way, anyone who replays the run sees the same events at the same ticks.
 

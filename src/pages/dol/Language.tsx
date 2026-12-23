@@ -231,7 +231,7 @@ use system.orchestration.{ scheduler, allocator }`}
                 rule
               </h3>
               <p className="text-sm mb-3" style={{ color: 'var(--text-secondary)' }}>
-                Named invariants checked by <code>holds {'{'} … {'}'}</code>, coming with the next DOL release. Until then, write an invariant as a function that returns <code>bool</code>.
+                Named invariants checked by <code>holds {'{'} … {'}'}</code> after every tick of a world. A rule needs at least one <code>holds</code> check and a <code>docs</code> block.
               </p>
               <code className="text-xs" style={{ color: 'var(--soft-gray)' }}>
                 rule name &#123; holds &#123; expr &#125; &#125;

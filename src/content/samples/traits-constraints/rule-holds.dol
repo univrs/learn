@@ -1,0 +1,10 @@
+// lesson: needs 0.9.0
+sex var COUNT: i64 = 0
+
+rule counter.in_range {
+  holds { COUNT >= 0 && COUNT < 10 }
+}
+
+docs {
+  COUNT stays a single digit: from 0 to 9.
+}

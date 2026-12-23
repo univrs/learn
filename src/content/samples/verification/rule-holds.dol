@@ -1,0 +1,19 @@
+// lesson: needs 0.9.0
+sex var TICK: i64 = 0
+sex var COUNT: i64 = 0
+
+rule counter.in_range {
+  holds { COUNT >= 0 && COUNT < 10 }
+}
+
+docs {
+  COUNT stays a single digit. The world checks this after every tick.
+}
+
+rule counter.nonnegative {
+  holds { COUNT >= 0 }
+}
+
+docs {
+  COUNT never goes below zero.
+}
