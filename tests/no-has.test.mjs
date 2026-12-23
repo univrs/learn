@@ -37,7 +37,18 @@ test('no DOL on learn uses the prose form subject has property', () => {
   assert.deepEqual(hits, [])
 })
 
+// `has` named as a keyword in a legend or list, e.g. `has, is`.
+const keyword = /^\s*has\s*(,|$)/
+
+test('no keyword legend on learn lists has', () => {
+  const hits = sources.flatMap((f) =>
+    readFileSync(f, 'utf8').split('\n').flatMap((line, i) => (keyword.test(line) ? [`${f}:${i + 1}: ${line.trim()}`] : [])))
+  assert.deepEqual(hits, [])
+})
+
 test('the checks catch both forms', () => {
+  assert.ok(keyword.test('    has, is'))
+  assert.ok(!keyword.test('  has a unique identifier.'))
   assert.ok(field.test('  has content: string'))
   assert.ok(field.test("gen Point { has x: i64 }"))
   assert.ok(prose.test('  message has content'))

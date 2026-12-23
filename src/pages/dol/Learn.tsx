@@ -357,7 +357,7 @@ docs {
 }`}
                         </pre>
                     </div>
-                    <div className="mt-6 grid md:grid-cols-3 gap-4 text-sm">
+                    <div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
                         <div
                             className="p-4 rounded-lg"
                             style={{ backgroundColor: "var(--bg-tertiary)" }}
@@ -366,13 +366,13 @@ docs {
                                 className="text-xs"
                                 style={{ color: "var(--glow-cyan)" }}
                             >
-                                gene
+                                gen
                             </code>
                             <p
                                 className="mt-1"
                                 style={{ color: "var(--text-secondary)" }}
                             >
-                                Declares an atomic ontological unit
+                                Declares a kind of thing and its fields
                             </p>
                         </div>
                         <div
@@ -383,13 +383,13 @@ docs {
                                 className="text-xs"
                                 style={{ color: "var(--glow-gold)" }}
                             >
-                                exegesis ...
+                                id: string
                             </code>
                             <p
                                 className="mt-1"
                                 style={{ color: "var(--text-secondary)" }}
                             >
-                                Exegesis (required documentation)
+                                A field: a name and its type
                             </p>
                         </div>
                         <div
@@ -400,13 +400,30 @@ docs {
                                 className="text-xs"
                                 style={{ color: "var(--spore-purple)" }}
                             >
-                                has, is
+                                container is entity
                             </code>
                             <p
                                 className="mt-1"
                                 style={{ color: "var(--text-secondary)" }}
                             >
-                                Predicates define properties
+                                States a fact that always holds for it
+                            </p>
+                        </div>
+                        <div
+                            className="p-4 rounded-lg"
+                            style={{ backgroundColor: "var(--bg-tertiary)" }}
+                        >
+                            <code
+                                className="text-xs"
+                                style={{ color: "var(--glow-gold)" }}
+                            >
+                                docs {"{ … }"}
+                            </code>
+                            <p
+                                className="mt-1"
+                                style={{ color: "var(--text-secondary)" }}
+                            >
+                                Says in plain words what the gen means
                             </p>
                         </div>
                     </div>
