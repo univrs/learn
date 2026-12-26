@@ -1,11 +1,11 @@
 {
   "repo": "https://github.com/univrs/vudo.univrs.io",
-  "commit": "88de5185b728efa37d734e954af80996139e553b",
+  "commit": "a0dd7fa221822ab22ce287db7c4637f89224253e",
   "files": {
     "dol_wasm.js": "a0ad42cbc1a3cf83235d155f45b40f09442ac48a5883cc651c34c94054e33607",
     "dol_wasm.d.ts": "a78a73914d129da0548b78fb8523e45b552a208f3304c22ebd401008a160339b",
-    "dol_wasm_bg.wasm": "6270736bb51e201021e376bdc278809d526100ffc2c7512bea04d1ff3b6403f4",
-    "build-info.json": "e57bfe9d9b2389fc229c1c135064a8f48881267572626552f5a1402cf005e5da",
+    "dol_wasm_bg.wasm": "030d56c53e2f12df301a2cd39533d309642c26955ae86d91395c56945382505f",
+    "build-info.json": "ce083312bffc97709f85d09c6649800f3100fded370fbe1f8c03367c6d2f711d",
     "vudo-host.ts": "6c7a515f5074c6968d9fd304147b53e15d1ac709567775cabcd40f470e08e767"
   }
 }
