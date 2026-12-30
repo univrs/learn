@@ -11,7 +11,7 @@ concepts: ["List", "Map", "Option", "functional methods", "iterators"]
 
 DOL provides powerful collection types and functional operations for working with data. This lesson covers lists, maps, and the functional programming patterns used throughout DOL.
 
-> **What runs today:** lists of numbers, `len()`, reading an item by its index, and `for` loops. Methods such as `push`, `map`, `filter` and `reduce` don't run yet, and neither do `Map` and `Option`. Each section shows what works now, then the planned form.
+> **What runs today:** lists of numbers, `len()`, reading an item by its index, and `for` loops. Methods such as `push`, `map`, `filter` and `reduce` don't run yet, and neither does `Map`. `Option` runs: a function can return `Some` or `None`, and `match` takes it apart. Each section shows what works now, then the planned form.
 
 ## List
 
@@ -111,7 +111,8 @@ The planned methods can be chained:
 
 - `Vec<T>` is an ordered list. `len()`, `items[0]` and `for` work today
 - Use a `for` loop to transform, filter, total or search a list
-- `Map<K, V>` and `Option<T>` can be declared as fields, but can't be used in running code yet
+- `Option<T>` runs: return `Some` or `None`, and `match` on it
+- `Map<K, V>` can be declared as a field, but can't be used in running code yet
 - `push`, `map`, `filter` and `reduce` are planned
 
 ## Practice Exercise
